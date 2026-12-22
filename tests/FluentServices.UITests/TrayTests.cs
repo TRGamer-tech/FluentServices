@@ -112,13 +112,13 @@ public class TrayTests
             $"The icon's tooltip does not say that the pinned service is down: '{IconName(app)}'");
         NotificationAreaIcon.SavePicture(app, "one-down");
 
-        ChooseFromIconsMenu(app, "Watched service: Stopped", "Start");
+        ChooseFromIconsMenu(app, "Watched service (Stopped)", "Start");
         Assert.True(AppSession.Eventually(() => WindowsServices.StateOf(name) == "RUNNING"), "Start in the icon's menu did not start the service.");
         Assert.True(AppSession.Eventually(() => IconName(app) is { Length: > 0 } tooltip && !tooltip.Contains("Not running"), 40),
             $"The icon's tooltip still says that the service is down: '{IconName(app)}'");
 
         // Stopping is something to ask about, which takes the window.
-        ChooseFromIconsMenu(app, "Watched service: Running", "Stop");
+        ChooseFromIconsMenu(app, "Watched service (Running)", "Stop");
         Assert.True(AppSession.Eventually(() => app.IsWindowVisible), "Stop in the icon's menu did not bring up the window.");
         app.Require("PrimaryButton", 20000);
         app.Snapshot("asked");

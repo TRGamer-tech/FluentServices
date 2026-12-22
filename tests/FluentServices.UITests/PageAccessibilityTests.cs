@@ -24,7 +24,7 @@ public sealed class PageAccessibilityTests(AccessibilityApp shared)
     public void TheList_WithSeveralServicesSelected_BreaksNoAccessibilityRule()
     {
         AppSession app = shared.ShowServices();
-        foreach (string service in new[] { AccessibilityApp.Runs, AccessibilityApp.IsDown }) app.FindByName("Select " + service, ControlType.CheckBox)!.AsCheckBox().Toggle();
+        ToggleBoth();
         try
         {
             app.Require("BatchStartButton");
@@ -33,7 +33,12 @@ public sealed class PageAccessibilityTests(AccessibilityApp shared)
         }
         finally
         {
-            app.Require("ClearSelectionButton").Press();
+            ToggleBoth();
+        }
+
+        void ToggleBoth()
+        {
+            foreach (string service in new[] { AccessibilityApp.Runs, AccessibilityApp.IsDown }) app.FindByName("Select " + service, ControlType.CheckBox)!.AsCheckBox().Toggle();
         }
     }
 

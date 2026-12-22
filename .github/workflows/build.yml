@@ -17,9 +17,14 @@ permissions:
   contents: read
 
 jobs:
-  # Unit tests plus the tests that install real services on the runner.
+  # Unit tests plus the tests that install real services on the runner: on Windows Server, and on
+  # Windows 11, which is what most people have.
   test:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -43,7 +48,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: test-results
+          name: test-results-${{ matrix.runner }}
           path: test-results/
 
   # Publishes the app the way a release does, then drives the published exe through its UI.
@@ -109,6 +114,15 @@ jobs:
             if (-not (Test-Path $setting.Key)) { New-Item -Path $setting.Key -Force | Out-Null }
             Set-ItemProperty -Path $setting.Key -Name $setting.Name -Value $setting.Value -Type DWord
           }
+
+      # The tests that run the app without administrator rights have it ask for them. Nobody is there
+      # to answer, so Windows is told to grant them at once, which a build machine can afford.
+      - name: Let Windows grant administrator rights without asking
+        shell: pwsh
+        run: |
+          $policies = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
+          Set-ItemProperty -Path $policies -Name ConsentPromptBehaviorAdmin -Value 0 -Type DWord
+          Get-ItemProperty -Path $policies | Format-List EnableLUA, ConsentPromptBehaviorAdmin, FilterAdministratorToken
 
       - name: Run UI tests
         env:

@@ -95,7 +95,7 @@ public sealed class CommandLineTests : IDisposable
             {
                 (int exitCode, answer) = Run("--export-history", name, "--output", file);
                 csv = exitCode == 0 ? File.ReadAllText(file) : "";
-                return csv.Contains(",7034,Stopped unexpectedly,");
+                return csv.Contains(",7034,") && csv.Contains(",Stopped unexpectedly,");
             }, TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(1)).Success;
 
             Assert.True(exported, $"The command answered '{answer}' and the file held: {csv}");

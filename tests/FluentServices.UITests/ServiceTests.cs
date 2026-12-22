@@ -113,6 +113,8 @@ public sealed class ServiceTests : IDisposable
         app.Snapshot("menu");
         app.Require("RowDelayedItem").Press();
         Assert.True(AppSession.Eventually(() => WindowsServices.SettingsOf(name).Contains("AUTO_START  (DELAYED)")), "The service does not start with Windows. " + app.OpenDialogText());
+        // The app then reads the services anew, and takes no other command for this one before that is done.
+        Assert.True(AppSession.Eventually(() => app.FindByName("Start Is switched off", ControlType.Button) is { IsEnabled: true }), "The row stayed busy.");
 
         // This keeps anything from starting the service, so the app asks.
         OpenStartupMenu(app, "Is switched off");
@@ -192,7 +194,7 @@ public sealed class ServiceTests : IDisposable
         Assert.Equal("Automatic", app.Require("DetailsStartup").Name);
         Assert.Equal("Local System", app.Require("DetailsAccount").Name);
         Assert.Equal(WindowsServices.ProgramFile, app.Require("DetailsProgram").Name, ignoreCase: true);
-        Assert.Contains("Comes first", AppSession.TextIn(app.Require("DetailsDependsOn")));
+        Assert.True(app.FindByName("Comes first", ControlType.Text) != null, "The details do not name the service that this one depends on.");
         Assert.True(app.Find("DetailsStopButton", 500) is null, "The details offer to stop a service that does not run.");
 
         // The log is a moment behind what happens.

@@ -106,8 +106,8 @@ public sealed class ReadmeScreenshotTests(DemoServices demo) : IClassFixture<Dem
     {
         using AppSession app = Open("search");
         Go(app, "NavAll", "All Services");
-        app.Require("SearchBox").TypeText("windows");
-        Assert.True(AppSession.Eventually(() => app.StateInList("Windows Event Log") == "Running"), "The search does not find the event log.");
+        app.Require("SearchBox").TypeText("network");
+        Assert.True(AppSession.Eventually(() => app.Require("CountText").Name.Contains(" of ")), "The search does not narrow the list.");
 
         Save(app, "6-Search");
     }

@@ -97,7 +97,14 @@ public sealed class AppSession : IDisposable
     /// </summary>
     /// <param name="scenario">Names the folder the screenshots go to.</param>
     /// <param name="settingsJson">Content of settings.json to start with; by default <see cref="FirstRunDone"/>, which skips the first-run dialogs.</param>
-    public static AppSession Launch(string scenario, string? settingsJson = null)
+    public static AppSession Launch(string scenario, string? settingsJson = null) =>
+        Launch(scenario, settingsJson, data => Application.Launch(StartInfo(data)));
+
+    /// <summary>The same without administrator rights, see <see cref="LimitedRights"/>.</summary>
+    public static AppSession LaunchWithLimitedRights(string scenario, string? settingsJson = null) =>
+        Launch(scenario, settingsJson, data => Application.Attach(LimitedRights.StartApp(ExePath, DataFolderVariable, data)));
+
+    private static AppSession Launch(string scenario, string? settingsJson, Func<string, Application> start)
     {
         string artifacts = Path.Combine(
             Environment.GetEnvironmentVariable("FS_UI_ARTIFACTS") ?? Path.Combine(AppContext.BaseDirectory, "artifacts"),
@@ -110,7 +117,7 @@ public sealed class AppSession : IDisposable
 
         string data = NewDataFolder(settingsJson ?? FirstRunDone());
 
-        var app = Application.Launch(StartInfo(data));
+        Application app = start(data);
         var automation = new UIA3Automation();
         try
         {
