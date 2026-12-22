@@ -8,7 +8,7 @@ internal static class Program
     {
         try
         {
-            return args is ["end", string app] && RunningApp.End(app, TimeSpan.FromSeconds(15)) ? 0 : 1;
+            return args.Length == 2 && args[0] == "end" && RunningApp.End(args[1], TimeSpan.FromSeconds(15)) ? 0 : 1;
         }
         catch (Exception ex)
         {
