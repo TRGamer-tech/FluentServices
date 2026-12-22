@@ -13,7 +13,7 @@ public sealed class ServicesChangedEventArgs(IReadOnlyDictionary<string, Service
 /// The services of this computer as the whole app sees them, kept up to date. It looks at what all
 /// of them are doing every few seconds, which Windows answers in one go, so a service that anything
 /// on the computer starts, stops, installs or removes shows up by itself. How a service is set up
-/// takes several questions each and is only read when the service is new and when somebody asks for it
+/// takes several questions each and is only read while the service is new and when somebody asks for it
 /// with <see cref="ReloadAsync"/>.
 /// </summary>
 public sealed class ServiceCatalog : IDisposable
@@ -29,6 +29,10 @@ public sealed class ServiceCatalog : IDisposable
     private readonly SemaphoreSlim _looking = new(1, 1);
     private volatile IReadOnlyDictionary<string, ServiceInfo> _services = new Dictionary<string, ServiceInfo>(StringComparer.OrdinalIgnoreCase);
     private volatile string? _problem;
+
+    // Services that were there for the first time at the last look. Only touched while looking.
+    private HashSet<string> _new = new(StringComparer.OrdinalIgnoreCase);
+
     private volatile bool _isWatched = true;
     private volatile bool _started;
     private volatile bool _disposed;
@@ -139,11 +143,16 @@ public sealed class ServiceCatalog : IDisposable
     {
         var now = new Dictionary<string, ServiceInfo>(statuses.Count, StringComparer.OrdinalIgnoreCase);
         bool changed = statuses.Count != before.Count;
+
+        // An installer makes a service first and says more about it a moment later: what it is for, or
+        // that it is to start delayed. So how a new one is set up is read once more at the next look.
+        HashSet<string> readAgain = _new;
+        _new = new HashSet<string>(before.Count == 0 ? [] : statuses.Select(status => status.Name).Where(name => !before.ContainsKey(name)), StringComparer.OrdinalIgnoreCase);
         foreach (ServiceStatus status in statuses)
         {
             ServiceInfo? known = before.GetValueOrDefault(status.Name);
             ServiceInfo info;
-            if (known is null || alsoConfiguration)
+            if (known is null || alsoConfiguration || readAgain.Contains(status.Name))
             {
                 ServiceConfiguration configuration = ConfigurationOf(status.Name);
                 info = new ServiceInfo(status, configuration, _programs.Find(status.Name, configuration.CommandLine));

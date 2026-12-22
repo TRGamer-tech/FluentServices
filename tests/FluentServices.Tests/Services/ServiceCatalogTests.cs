@@ -94,6 +94,26 @@ public sealed class ServiceCatalogTests : IDisposable
         Assert.Equal(StartupType.Manual, _catalog.Services["New"].Startup);
     }
 
+    /// <summary>Installers say what a service is for, and that it is to start delayed, a moment after they made it.</summary>
+    [Fact]
+    public async Task HowANewServiceIsSetUp_IsReadOnceMore_AtTheNextLook()
+    {
+        _store.Add("Old");
+        await _catalog.LookAsync();
+        _store.Add("New");
+        await _catalog.LookAsync();
+        Assert.Equal(StartupType.Automatic, _catalog.Services["New"].Startup);
+        _store.Configure("New", setup => setup with { Startup = StartupType.AutomaticDelayed, Description = "Said later." });
+
+        await _catalog.LookAsync();
+        Assert.Equal((StartupType.AutomaticDelayed, "Said later."), (_catalog.Services["New"].Startup, _catalog.Services["New"].Configuration.Description));
+        Assert.Equal(3, _store.ConfigurationsRead);
+
+        // And that is that: from now on it is a service like any other.
+        await _catalog.LookAsync();
+        Assert.Equal(3, _store.ConfigurationsRead);
+    }
+
     [Fact]
     public async Task HowAServiceIsSetUp_IsReadAgainOnRequest()
     {

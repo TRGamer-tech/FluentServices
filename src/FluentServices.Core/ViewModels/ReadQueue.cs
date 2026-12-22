@@ -2,7 +2,7 @@ namespace FluentServices.ViewModels;
 
 /// <summary>
 /// The reads a view model asked for, done one at a time and in the order they
-/// were asked for. A slow read of all tasks then cannot overwrite what a later read found.
+/// were asked for. A slow read of seven days then cannot overwrite what a later read found.
 /// </summary>
 internal sealed class ReadQueue
 {
