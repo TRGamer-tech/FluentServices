@@ -14,9 +14,10 @@
                         <Setter Target="Icon.Foreground" Value="{ThemeResource SystemFillColorSuccessBrush}"/>
                     </VisualState.Setters>
                 </VisualState>
+                <!-- A ring: the square that otherwise stands for "stop" reads as a second check box next to the one in the row. -->
                 <VisualState x:Name="Stopped">
                     <VisualState.Setters>
-                        <Setter Target="Icon.Glyph" Value="&#xE71A;"/>
+                        <Setter Target="Icon.Glyph" Value="&#xEA3A;"/>
                         <Setter Target="Icon.Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}"/>
                     </VisualState.Setters>
                 </VisualState>

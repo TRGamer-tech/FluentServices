@@ -129,7 +129,7 @@
                 </StackPanel>
 
                 <!-- What can be done with the service. Each closes the dialog and is carried out by the list. -->
-                <StackPanel Orientation="Horizontal" Spacing="8">
+                <controls:WrapRow>
                     <Button x:Name="DetailsStartButton" Tag="Start" Click="Request_Click" Style="{StaticResource AccentButtonStyle}"
                             Content="{x:Bind l:Loc.Get('Service.Start')}" Visibility="{x:Bind ViewModel.Row.CanStart, Mode=OneWay}"/>
                     <Button x:Name="DetailsResumeButton" Tag="Resume" Click="Request_Click" Style="{StaticResource AccentButtonStyle}"
@@ -141,7 +141,7 @@
                     <Button x:Name="DetailsPauseButton" Tag="Pause" Click="Request_Click"
                             Content="{x:Bind l:Loc.Get('Service.Pause')}" Visibility="{x:Bind ViewModel.Row.CanPause, Mode=OneWay}"/>
                     <Button x:Name="DetailsEditButton" Tag="Edit" Click="Request_Click" Content="{x:Bind l:Loc.Get('Service.Edit')}"/>
-                </StackPanel>
+                </controls:WrapRow>
 
                 <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}"/>
 
@@ -161,14 +161,14 @@
                         <ComboBoxItem Content="{x:Bind l:Loc.Get('Details.Period.Everything')}"/>
                     </ComboBox>
                 </Grid>
-                <StackPanel Orientation="Horizontal" Spacing="8">
+                <controls:WrapRow>
                     <Button x:Name="DetailsReloadButton" Content="{x:Bind l:Loc.Get('Details.History.Reload')}"
                             Command="{x:Bind ViewModel.LoadHistoryCommand}"/>
                     <Button x:Name="DetailsExportCsvButton" Content="{x:Bind l:Loc.Get('Details.History.ExportCsv')}"
                             Command="{x:Bind ViewModel.ExportCsvCommand}"/>
                     <Button x:Name="DetailsCopyButton" Content="{x:Bind l:Loc.Get('Details.History.Copy')}"
                             Command="{x:Bind ViewModel.CopyCommand}"/>
-                </StackPanel>
+                </controls:WrapRow>
 
                 <!-- Collapsed as well as closed while it has nothing to say: a closed bar would still take the panel's spacing. -->
                 <InfoBar x:Name="DetailsProblem" Severity="Error" IsClosable="False"
@@ -194,15 +194,17 @@
                             <Grid ColumnSpacing="12">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="150"/>
-                                    <ColumnDefinition Width="190"/>
+                                    <ColumnDefinition Width="160"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <controls:EventIcon Kind="{x:Bind Event.Kind}" IsProblem="{x:Bind IsProblem}" VerticalAlignment="Top"/>
                                 <TextBlock Grid.Column="1" Text="{x:Bind Time}" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock Grid.Column="2" Text="{x:Bind Label}" TextWrapping="Wrap"/>
-                                <TextBlock Grid.Column="3" Text="{x:Bind Details}" TextWrapping="Wrap"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="{x:Bind Label}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{x:Bind Details}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                               Visibility="{x:Bind local:ServiceDetailsDialog.VisibleIfText(Details)}"/>
+                                </StackPanel>
                             </Grid>
                         </DataTemplate>
                     </ListView.ItemTemplate>

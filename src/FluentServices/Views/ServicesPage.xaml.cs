@@ -52,6 +52,9 @@ public sealed partial class ServicesPage : Page
     public static Visibility VisibleIfStopped(ServiceState state) => state == ServiceState.Stopped ? Visibility.Visible : Visibility.Collapsed;
     public static Visibility VisibleUnlessStopped(ServiceState state) => state == ServiceState.Stopped ? Visibility.Collapsed : Visibility.Visible;
 
+    /// <summary>For x:Bind: a filled pin for a service that is pinned, so that not only the colour says so.</summary>
+    public static string PinGlyph(bool isPinned) => isPinned ? "\uE842" : "\uE718";
+
     /// <summary>For x:Bind: what a screen reader calls a control of a row, with the name of the service, e.g. "Start Print Spooler".</summary>
     public static string Named(string format, string service) => Loc.Format(format, service);
 

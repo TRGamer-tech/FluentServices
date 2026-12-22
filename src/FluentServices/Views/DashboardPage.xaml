@@ -67,26 +67,15 @@
 
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Button x:Name="DashboardRefreshButton" Margin="24,0,24,8" HorizontalAlignment="Right" VerticalAlignment="Center"
-                Command="{x:Bind ViewModel.LoadCommand}"
-                ToolTipService.ToolTip="{x:Bind l:Loc.Get('Main.Toolbar.Refresh')}"
-                AutomationProperties.Name="{x:Bind l:Loc.Get('Main.Toolbar.Refresh')}">
-            <Button.KeyboardAccelerators>
-                <KeyboardAccelerator Key="F5"/>
-            </Button.KeyboardAccelerators>
-            <SymbolIcon Symbol="Refresh"/>
-        </Button>
-
-        <InfoBar x:Name="ProblemBar" Grid.Row="1" Margin="24,0,24,8" Severity="Error" IsClosable="False"
+        <InfoBar x:Name="ProblemBar" Margin="24,0,24,8" Severity="Error" IsClosable="False"
                  IsOpen="{x:Bind ViewModel.HasProblem, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasProblem, Mode=OneWay}"
                  Message="{x:Bind ViewModel.Problem, Mode=OneWay}"/>
 
-        <ScrollViewer x:Name="DashboardScroller" Grid.Row="2" Visibility="{x:Bind ViewModel.HasFigures, Mode=OneWay}">
-            <StackPanel Padding="24,4,24,24" Spacing="12">
+        <ScrollViewer x:Name="DashboardScroller" Grid.Row="1" Visibility="{x:Bind ViewModel.HasFigures, Mode=OneWay}">
+            <StackPanel Padding="24,16,24,24" Spacing="12">
 
                 <!-- Four tiles in a row where they fit, two by two where they do not. The gaps are
                      the tiles' margins, so that the columns the narrow layout leaves empty take no room. -->
@@ -178,7 +167,17 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Text="{x:Bind l:Loc.Get('Dashboard.Log.Title')}" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="{x:Bind l:Loc.Get('Dashboard.Log.Title')}" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center"/>
+                    <!-- The page keeps itself up to date. This reads everything on it anew, for whoever wants to be sure. -->
+                    <Button x:Name="DashboardRefreshButton" HorizontalAlignment="Right" Style="{StaticResource SubtleButtonStyle}"
+                            Command="{x:Bind ViewModel.LoadCommand}"
+                            ToolTipService.ToolTip="{x:Bind l:Loc.Get('Main.Toolbar.Refresh')}"
+                            AutomationProperties.Name="{x:Bind l:Loc.Get('Main.Toolbar.Refresh')}">
+                        <Button.KeyboardAccelerators>
+                            <KeyboardAccelerator Key="F5"/>
+                        </Button.KeyboardAccelerators>
+                        <SymbolIcon Symbol="Refresh"/>
+                    </Button>
                     <SelectorBar x:Name="LogFilterBar" Grid.Row="1" Margin="-12,0,0,0" SelectionChanged="LogFilter_SelectionChanged">
                         <SelectorBarItem x:Name="LogFilterAll" Text="{x:Bind l:Loc.Get('Dashboard.Filter.All')}" IsSelected="True"/>
                         <SelectorBarItem x:Name="LogFilterProblems" Text="{x:Bind l:Loc.Get('Dashboard.Filter.Problems')}"/>
@@ -221,7 +220,7 @@
         </ScrollViewer>
 
         <!-- After the figures, so that it shows above them while they are read anew. -->
-        <ProgressBar Grid.Row="2" VerticalAlignment="Top" IsIndeterminate="True"
+        <ProgressBar Grid.Row="1" VerticalAlignment="Top" IsIndeterminate="True"
                      Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}"/>
     </Grid>
 </Page>

@@ -44,9 +44,7 @@
             <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
         </Style>
         <!-- The buttons in a row stay in the background until the pointer is over them. -->
-        <Style x:Key="RowButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
+        <Style x:Key="RowButtonStyle" TargetType="Button" BasedOn="{StaticResource SubtleButtonStyle}">
             <Setter Property="Width" Value="36"/>
             <Setter Property="Height" Value="36"/>
             <Setter Property="Padding" Value="0"/>
@@ -185,6 +183,37 @@
                   KeyboardAcceleratorPlacementMode="Hidden"
                   ItemClick="ServiceList_ItemClick" SelectionChanged="ServiceList_SelectionChanged"
                   AutomationProperties.Name="{x:Bind l:Loc.Get('View.All')}">
+            <ListView.Resources>
+                <!-- A pin that is set shows as a filled pin in the accent colour. The way WinUI marks a
+                     button that is switched on, a list of pinned services is a column of coloured boxes.
+                     The colours are those WinUI has for text in the accent colour and for subtle
+                     buttons; high contrast keeps its own. -->
+                <ResourceDictionary>
+                    <ResourceDictionary.ThemeDictionaries>
+                        <ResourceDictionary x:Key="Default">
+                            <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="{ThemeResource SystemAccentColorLight3}"/>
+                            <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="{ThemeResource SystemAccentColorLight3}"/>
+                            <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="{ThemeResource SystemAccentColorLight2}"/>
+                            <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#0FFFFFFF"/>
+                            <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="#0AFFFFFF"/>
+                            <SolidColorBrush x:Key="ToggleButtonBackgroundPointerOver" Color="#0FFFFFFF"/>
+                            <SolidColorBrush x:Key="ToggleButtonBackgroundPressed" Color="#0AFFFFFF"/>
+                        </ResourceDictionary>
+                        <ResourceDictionary x:Key="Light">
+                            <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="{ThemeResource SystemAccentColorDark2}"/>
+                            <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="{ThemeResource SystemAccentColorDark2}"/>
+                            <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="{ThemeResource SystemAccentColorDark1}"/>
+                            <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#09000000"/>
+                            <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="#06000000"/>
+                            <SolidColorBrush x:Key="ToggleButtonBackgroundPointerOver" Color="#09000000"/>
+                            <SolidColorBrush x:Key="ToggleButtonBackgroundPressed" Color="#06000000"/>
+                        </ResourceDictionary>
+                        <ResourceDictionary x:Key="HighContrast"/>
+                    </ResourceDictionary.ThemeDictionaries>
+                </ResourceDictionary>
+            </ListView.Resources>
             <ListView.KeyboardAccelerators>
                 <!-- Scoped to the list: in the search box these keys mean what they mean in every text box. -->
                 <KeyboardAccelerator Key="Enter" Modifiers="Control" ScopeOwner="{x:Bind ServiceList}" Invoked="StartAccelerator_Invoked"/>
@@ -272,7 +301,7 @@
                             <ToggleButton Style="{StaticResource RowToggleStyle}" IsChecked="{x:Bind PinSwitch, Mode=TwoWay}"
                                           ToolTipService.ToolTip="{x:Bind l:Loc.Get('Service.Pin')}"
                                           AutomationProperties.Name="{x:Bind local:ServicesPage.Named('Services.PinFormat', DisplayName), Mode=OneWay}">
-                                <FontIcon Glyph="&#xE718;" FontSize="16"/>
+                                <FontIcon Glyph="{x:Bind local:ServicesPage.PinGlyph(IsPinned), Mode=OneWay}" FontSize="16"/>
                             </ToggleButton>
                         </StackPanel>
                     </Grid>
