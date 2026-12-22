@@ -62,4 +62,14 @@ public class ProgramPathTests
 
     [Fact]
     public void NothingComesOfNothing() => Assert.Equal("", Of("  "));
+
+    [Theory]
+    [InlineData(@"C:\Windows\System32\svchost.exe -k netsvcs -p", "svchost.exe")]
+    [InlineData("\"C:\\Program Files\\App\\app.exe\" --config \"D:\\Data\\app.json\"", "app.exe")]
+    [InlineData(@"C:\Windows\System32\lsass", "lsass")]
+    [InlineData(@"C:\Windows\System32\lsass -x", "lsass")]
+    [InlineData("service.exe", "service.exe")]
+    [InlineData("", "")]
+    public void TheNameOfTheProgram_HasNeitherFolderNorArguments(string commandLine, string expected) =>
+        Assert.Equal(expected, ProgramPath.NameIn(commandLine));
 }

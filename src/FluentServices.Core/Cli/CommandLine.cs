@@ -172,7 +172,7 @@ public sealed class CommandLine(IServiceStore store, ServiceCommandRunner runner
 
         var service = new ServiceInfo(status, ServiceConfiguration.Unreadable, ServiceProgram.Unknown);
         IReadOnlyList<ServiceEvent> events = history.GetEvents(MostEventsExported, since: null, service);
-        File.WriteAllBytes(file, HistoryText.ToCsv(events, TimeZoneInfo.Local));
+        File.WriteAllBytes(file, HistoryText.ToCsv(events, service.Name, TimeZoneInfo.Local));
         output.WriteLine($"Exported {events.Count} events of {service.Name} to {Path.GetFullPath(file)}");
         if (events.Count == MostEventsExported) output.WriteLine("That is the most one export holds: older events were left out.");
         return Success;

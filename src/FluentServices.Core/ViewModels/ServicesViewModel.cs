@@ -392,9 +392,16 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
         if (!fits) return false;
 
         string search = SearchText.Trim();
-        return search.Length == 0 || Has(row.DisplayName) || Has(row.Name) || Has(row.Description) || Has(row.Info.Configuration.CommandLine)
+        return search.Length == 0 || Has(row.DisplayName) || Has(row.Name) || Has(row.Description) || IsInProgram(row.Info)
             // The number of a process, as Task Manager shows it, finds the services in it.
             || row.Info.Status.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture) == search;
+
+        // What can be seen of a service is what counts. Folders and arguments do so only for somebody who
+        // types a path: "windows" would find nearly every service otherwise, and "network" all that share
+        // a host process of that name.
+        bool IsInProgram(ServiceInfo info) => search.Contains('\\')
+            ? Has(info.Configuration.CommandLine) || Has(info.Program.File)
+            : Has(ProgramPath.NameIn(info.Configuration.CommandLine)) || Has(info.Program.File[(info.Program.File.LastIndexOf('\\') + 1)..]);
 
         bool Has(string text) => text.Contains(search, StringComparison.CurrentCultureIgnoreCase);
     }

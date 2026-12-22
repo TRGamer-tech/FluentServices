@@ -36,6 +36,9 @@ If you like what this project is for, I would really appreciate a (optional!) do
   <img src="Assets/7-Settings.png" width="400" alt="Settings">
 </p>
 
+The pictures come from the machine that builds the app. It runs Windows Server, which keeps a longer
+history of its services than Windows 10 and 11 do (see [Details](#details)).
+
 ## Installation
 
 The app runs on Windows 10 version 1809 (build 17763) or later, on x64 and ARM64. It brings its own
@@ -64,8 +67,9 @@ Windows asks for administrator rights before the update is installed.
   resumes services that can be paused, changes the startup type and copies the name.
 - Select several services to start, stop, restart or pin them at once, or to change their startup
   type.
-- Search by name, description, command line or process number. The process number is the one Task
-  Manager shows, so this also answers which services are in a certain `svchost.exe`.
+- Search by name, description, program or process number. The process number is the one Task Manager
+  shows, so this also answers which services are in a certain `svchost.exe`. Folders and
+  arguments of a program only count when you type a path, with a backslash in it.
 - Show only services that are running, stopped or paused, or only those with a certain startup type.
 - Sort by name, status, startup type or account. Choosing the same order again reverses it.
 - The list looks at the services every two seconds while a window is open. What other programs
@@ -99,8 +103,9 @@ Clicking a service opens its details:
   service in it;
 - the services it depends on and those that depend on it;
 - its history from the event log for today, the last 7 or 30 days or all that Windows kept, up to
-  the newest 500 events: starts, stops, crashes, failed starts, changes of the startup type. It can
-  be saved as a CSV file or copied.
+  the newest 500 events: crashes, failed starts, errors, changes of the startup type. Windows Server
+  also writes down every start and stop, Windows 10 and 11 usually do not. The history can be saved
+  as a CSV file or copied.
 
 ### Startup and recovery
 - **Startup type**: automatic, automatic (delayed), manual or disabled.

@@ -26,14 +26,15 @@ public static class HistoryText
         _ => Value(e, 0)
     };
 
-    /// <summary>The events as a CSV file, in the order given. Times are ISO 8601 with their offset from UTC.</summary>
-    public static byte[] ToCsv(IEnumerable<ServiceEvent> events, TimeZoneInfo zone) => Csv.Write(
+    /// <summary>The events of one service as a CSV file, in the order given. Times are ISO 8601 with their offset from UTC.</summary>
+    /// <param name="service">The name that identifies the service. The events themselves have now this name of it and now the other.</param>
+    public static byte[] ToCsv(IEnumerable<ServiceEvent> events, string service, TimeZoneInfo zone) => Csv.Write(
         ["Time", "EventId", "Service", "Event", "Details"],
         events.Select(e => new[]
         {
             TimeZoneInfo.ConvertTime(e.Time, zone).ToString("yyyy-MM-dd'T'HH:mm:ss.fffzzz", CultureInfo.InvariantCulture),
             e.EventId.ToString(CultureInfo.InvariantCulture),
-            e.Name.Length > 0 ? e.Name : e.Service,
+            service,
             Label(e),
             Detail(e)
         }));

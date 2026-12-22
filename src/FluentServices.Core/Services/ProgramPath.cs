@@ -38,6 +38,15 @@ public static class ProgramPath
         string? Existing(string path) => exists(path) ? path : exists(path + ".exe") ? path + ".exe" : null;
     }
 
+    /// <summary>The name of the program that a command line starts, without its folder and its arguments, e.g. "svchost.exe".</summary>
+    public static string NameIn(string commandLine)
+    {
+        string text = commandLine.Trim().TrimStart('"');
+        int end = text.IndexOf(".exe", StringComparison.OrdinalIgnoreCase) is >= 0 and var extension ? extension + 4 : text.IndexOf(' ');
+        if (end < 0) end = text.Length;
+        return text[(text.LastIndexOf('\\', Math.Max(0, end - 1)) + 1)..end];
+    }
+
     // Windows also knows paths that Explorer does not: relative to its own folder, or with a prefix of the kernel's.
     private static string Full(string path)
     {

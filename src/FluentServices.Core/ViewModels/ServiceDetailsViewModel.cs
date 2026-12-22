@@ -192,7 +192,7 @@ public sealed partial class ServiceDetailsViewModel : ObservableObject, IDisposa
         if (await _files.PickSaveFileAsync(Loc.Get("Details.History.ExportTitle"), "CSV", "csv", Row.Name + "_history") is not { } file) return;
         try
         {
-            await File.WriteAllBytesAsync(file, HistoryText.ToCsv(Entries.Select(entry => entry.Event), _time.LocalTimeZone));
+            await File.WriteAllBytesAsync(file, HistoryText.ToCsv(Entries.Select(entry => entry.Event), Row.Name, _time.LocalTimeZone));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

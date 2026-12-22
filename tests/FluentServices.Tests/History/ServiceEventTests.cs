@@ -169,11 +169,12 @@ public sealed class ServiceEventTests : IDisposable
     [Fact]
     public void AsCsv_EventsReadTheSameEverywhere()
     {
-        byte[] csv = HistoryText.ToCsv([Read(7034, ["Print Spooler", "1"]), Read(7036, ["Say \"hi\", service", "stopped"], "Hi/1")], TimeZoneInfo.Utc);
+        // One event calls the service by its name for people, the other by the one that identifies it.
+        byte[] csv = HistoryText.ToCsv([Read(7034, ["Print Spooler", "1"]), Read(7036, ["Print Spooler", "stopped"], "Spooler/1")], "Spooler", TimeZoneInfo.Utc);
 
         string[] lines = System.Text.Encoding.UTF8.GetString(csv).TrimStart('\uFEFF').Split("\r\n");
         Assert.Equal("Time,EventId,Service,Event,Details", lines[0]);
-        Assert.StartsWith("2026-12-20T08:30:00.000+00:00,7034,Print Spooler,Stopped unexpectedly,", lines[1]);
-        Assert.Equal("2026-12-20T08:30:00.000+00:00,7036,Hi,Stopped,", lines[2]);
+        Assert.StartsWith("2026-12-20T08:30:00.000+00:00,7034,Spooler,Stopped unexpectedly,", lines[1]);
+        Assert.Equal("2026-12-20T08:30:00.000+00:00,7036,Spooler,Stopped,", lines[2]);
     }
 }

@@ -114,6 +114,26 @@ public sealed class ServicesViewModelTests : IDisposable
         Assert.Equal("Services.CountOfFormat", list.CountText);
     }
 
+    /// <summary>Nearly every service of Windows is somewhere in C:\Windows. Who types "windows" does not mean that.</summary>
+    [Theory]
+    [InlineData("windows", new[] { "Update" })]
+    [InlineData("system32", new string[0])]
+    [InlineData("netsvcs", new string[0])]
+    [InlineData("svchost", new[] { "Task", "Update" })]
+    [InlineData(@"c:\windows", new[] { "Task", "Update" })]
+    [InlineData(@"D:\Tools", new[] { "Mine" })]
+    public async Task WhereAProgramIsAndItsArguments_CountOnlyForSomebodyWhoTypesAPath(string search, string[] expected)
+    {
+        const string host = @"C:\Windows\System32\svchost.exe -k netsvcs -p";
+        _store.Add("Update", displayName: "Windows Update", commandLine: host).Add("Task", displayName: "Task Scheduler", commandLine: host)
+            .Add("Mine", displayName: "My tool", commandLine: "\"D:\\Tools\\tool.exe\"");
+        ServicesViewModel list = await LoadedListAsync();
+
+        list.SearchText = search;
+
+        Assert.Equal(expected, Names(list).Order());
+    }
+
     [Fact]
     public async Task TheNumberOfAProcess_FindsTheServicesInIt()
     {
