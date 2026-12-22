@@ -1,0 +1,137 @@
+name: Build
+
+on:
+  push:
+    branches: [main, 'feature/**', 'fix/**', 'bugfix/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      x64-runner:
+        description: Where the x64 UI tests run. windows-2022 is built on Windows 10, the nearest thing to it that GitHub hosts.
+        type: choice
+        options: [windows-latest, windows-2022]
+        default: windows-latest
+
+permissions:
+  contents: read
+
+jobs:
+  # Unit tests plus the tests that install real services on the runner.
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Run tests
+        run: >
+          dotnet test tests/FluentServices.Tests
+          -c Release
+          --logger "trx;LogFileName=test-results.trx"
+          --collect:"XPlat Code Coverage"
+          --blame
+          --results-directory test-results
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: test-results/
+
+  # Publishes the app the way a release does, then drives the published exe through its UI.
+  app:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: x64
+            rid: win-x64
+            # Only a run started by hand has the input.
+            runner: ${{ inputs.x64-runner || 'windows-latest' }}
+          - platform: ARM64
+            rid: win-arm64
+            runner: windows-11-arm
+
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish
+        run: >
+          dotnet publish src/FluentServices
+          -c Release
+          -p:Platform=${{ matrix.platform }}
+          -o publish
+
+      - name: Upload app
+        uses: actions/upload-artifact@v7
+        with:
+          name: FluentServices-${{ matrix.rid }}
+          path: publish/
+
+      # The hosted runner's desktop defaults to 1024x768, smaller than the app's default window.
+      # Only Windows Server has the command to change that; the ARM64 runner runs Windows 11.
+      - name: Set screen resolution
+        shell: pwsh
+        run: |
+          if (Get-Command Set-DisplayResolution -ErrorAction SilentlyContinue) {
+            Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          } else {
+            'This runner cannot change its screen resolution; the UI tests run at 1024x768.'
+          }
+
+      # Windows shows notifications of its own above the notification area, where the tests
+      # click the app's icon: AutoPlay's about a drive came up over it on the ARM64 build machine.
+      # None of the tests needs one.
+      - name: Turn off Windows' notifications
+        shell: pwsh
+        run: |
+          foreach ($setting in @(
+              @{ Key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\PushNotifications'; Name = 'ToastEnabled'; Value = 0 },
+              @{ Key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers'; Name = 'DisableAutoplay'; Value = 1 })) {
+            # New-Item -Force on a key that exists would empty it.
+            if (-not (Test-Path $setting.Key)) { New-Item -Path $setting.Key -Force | Out-Null }
+            Set-ItemProperty -Path $setting.Key -Name $setting.Name -Value $setting.Value -Type DWord
+          }
+
+      - name: Run UI tests
+        env:
+          FS_APP_EXE: ${{ github.workspace }}\publish\FluentServices.exe
+          FS_UI_ARTIFACTS: ${{ github.workspace }}\ui-artifacts
+          # A fresh runner can show Windows' first sign-in screens on top of everything.
+          FS_UI_CLOSE_COVERING_WINDOWS: 1
+          # The pictures of the README need more room than the screen of the ARM64 runner has.
+          FS_README_SCREENSHOTS: ${{ matrix.platform == 'x64' && '1' || '0' }}
+          # The tests that change the display scaling need the room of the larger screen, which only the x64 runner has.
+          FS_UI_CHANGE_DISPLAY_SCALING: ${{ matrix.platform == 'x64' && '1' || '0' }}
+        # A test held up by a dialog or by an app that stopped answering is ended after ten
+        # minutes instead of holding the runner for hours. No dump: nothing would upload it.
+        run: >
+          dotnet test tests/FluentServices.UITests
+          -c Release
+          --logger "console;verbosity=detailed"
+          --blame-hang-timeout 10m
+          --blame-hang-dump-type none
+
+      - name: Upload UI screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-artifacts-${{ matrix.rid }}
+          path: ui-artifacts/
