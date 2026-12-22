@@ -38,7 +38,8 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <controls:ServiceStateIcon VerticalAlignment="Center" State="{x:Bind State}" AutomationProperties.AccessibilityView="Raw"/>
+                <controls:ServiceStateIcon VerticalAlignment="Center" State="{x:Bind State}" ShouldBeRunning="{x:Bind ShouldBeRunning}"
+                                           AutomationProperties.AccessibilityView="Raw"/>
                 <StackPanel Grid.Column="1">
                     <TextBlock Text="{x:Bind DisplayName}" TextTrimming="CharacterEllipsis"/>
                     <TextBlock Text="{x:Bind Text}" Style="{StaticResource NoteStyle}" TextTrimming="CharacterEllipsis"/>

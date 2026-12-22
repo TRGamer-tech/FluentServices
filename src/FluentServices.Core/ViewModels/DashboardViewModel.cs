@@ -17,8 +17,9 @@ public enum LogFilter
 }
 
 /// <summary>A service in one of the dashboard's lists.</summary>
+/// <param name="ShouldBeRunning">It is stopped, although it starts with Windows.</param>
 /// <param name="Text">What there is to say about it in that list.</param>
-public sealed record ServiceLine(string Name, string DisplayName, ServiceState State, string Text)
+public sealed record ServiceLine(string Name, string DisplayName, ServiceState State, bool ShouldBeRunning, string Text)
 {
     /// <summary>What a screen reader announces for the line.</summary>
     public override string ToString() => $"{DisplayName}, {Text}";
@@ -246,7 +247,7 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
         _ => true
     };
 
-    private static ServiceLine LineOf(ServiceInfo service, string text) => new(service.Name, service.DisplayName, service.State, text);
+    private static ServiceLine LineOf(ServiceInfo service, string text) => new(service.Name, service.DisplayName, service.State, service.ShouldBeRunning, text);
 
     private LogEntry EntryOf(ServiceEvent e, IReadOnlyDictionary<string, ServiceInfo> services, ILookup<string, ServiceInfo> byDisplayName)
     {

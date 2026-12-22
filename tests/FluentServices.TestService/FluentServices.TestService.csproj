@@ -12,6 +12,9 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <!-- The library for event logs, which the package needs, is part of this framework. So the program
+             does not ask for a copy of it next to itself, which the folder of the UI tests has not got. -->
+        <FrameworkReference Include="Microsoft.WindowsDesktop.App" PrivateAssets="all" />
         <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.15" />
     </ItemGroup>
 

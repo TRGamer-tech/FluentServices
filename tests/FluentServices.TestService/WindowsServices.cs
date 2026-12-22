@@ -116,6 +116,13 @@ public sealed partial class WindowsServices : IDisposable
         WaitFor(name, "STOPPED");
     }
 
+    /// <summary>Pauses the service from outside the code under test.</summary>
+    public static void Pause(string name)
+    {
+        Require(["pause", name]);
+        WaitFor(name, "PAUSED");
+    }
+
     /// <summary>Waits until the service is in the given state, in the words of sc.exe.</summary>
     public static void WaitFor(string name, string state)
     {
