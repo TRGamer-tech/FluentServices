@@ -203,6 +203,41 @@ public sealed class CommandLineTests : IDisposable
     }
 
     /// <summary>
+    /// The way a batch file keeps an answer. The app may borrow the console it was started from only
+    /// where nobody takes its output, as Windows would turn that to the console otherwise.
+    /// </summary>
+    [Fact]
+    public void InABatchFile_TheAnswerGoesWhereItIsSent_AndTheExitCodeIsThere()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "FsUiTests_" + Guid.NewGuid().ToString("N")[..8]);
+        Directory.CreateDirectory(folder);
+        try
+        {
+            string script = Path.Combine(folder, "script.cmd"), file = Path.Combine(folder, "answer.txt"), piped = Path.Combine(folder, "piped.txt");
+            File.WriteAllLines(script,
+            [
+                "@echo off",
+                $"\"{AppSession.ExePath}\" --help > \"{file}\"",
+                "if not %ERRORLEVEL% == 0 exit /b 11",
+                $"\"{AppSession.ExePath}\" --help | find \"usage\" > \"{piped}\"",
+                $"\"{AppSession.ExePath}\" --start FsTests_NoSuchService >> \"{file}\"",
+                "exit /b %ERRORLEVEL%"
+            ]);
+            using var shell = Process.Start(new ProcessStartInfo("cmd.exe", ["/d", "/c", script]) { UseShellExecute = false, CreateNoWindow = true })!;
+            Assert.True(shell.WaitForExit(TimeSpan.FromSeconds(60)), "The batch file did not come to an end.");
+
+            Assert.Equal(1, shell.ExitCode);
+            Assert.Contains("--set-startup", File.ReadAllText(file));
+            Assert.Contains("Service not found: FsTests_NoSuchService", File.ReadAllText(file));
+            Assert.Contains("usage", File.ReadAllText(piped));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    /// <summary>
     /// The app is a windowed program, and those have no console. Started from one, it has to
     /// borrow it, or its answer goes nowhere.
     /// </summary>

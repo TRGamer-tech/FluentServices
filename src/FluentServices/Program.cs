@@ -144,9 +144,10 @@ public static class Program
 
     private static int RunCommandLine(string[] args)
     {
-        // A windowed program has no console of its own, so it borrows the one it was started
-        // from. Output that is redirected to a file or a pipe goes there either way.
-        AttachConsole(ParentProcess);
+        // A windowed program has no console of its own, so it borrows the one it was started from.
+        // Not while its output goes to a file or a pipe: Windows would turn that to the console as
+        // well, and "--list > services.json" in a batch file would leave an empty file.
+        if (!IsOutputTaken()) AttachConsole(ParentProcess);
 
         // An exported history names its events. The names come from the app's resources, in English
         // like everything else the command line says, and are only opened when they are asked for.
@@ -159,9 +160,22 @@ public static class Program
         return exitCode;
     }
 
+    /// <summary>Whether whoever started the app takes its output. Console.IsOutputRedirected also says so when there is no output at all.</summary>
+    private static bool IsOutputTaken() => GetFileType(GetStdHandle(StandardOutput)) is DiskFile or Pipe;
+
     private const int ParentProcess = -1;
+    private const int StandardOutput = -11;
+    private const int DiskFile = 1, Pipe = 3;
 
     [DllImport("kernel32.dll")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     private static extern bool AttachConsole(int processId);
+
+    [DllImport("kernel32.dll")]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern nint GetStdHandle(int which);
+
+    [DllImport("kernel32.dll")]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int GetFileType(nint file);
 }
