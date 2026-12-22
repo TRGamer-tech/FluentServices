@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="View.All" xml:space="preserve"><value>所有服务</value></data>
+  <data name="View.Pinned" xml:space="preserve"><value>已固定</value></data>
+  <data name="View.NotRunning" xml:space="preserve"><value>应运行但已停止</value></data>
+  <data name="View.NotMicrosoft" xml:space="preserve"><value>非 Microsoft</value></data>
+  <data name="State.Unknown" xml:space="preserve"><value>状态未知</value></data>
+  <data name="State.Stopped" xml:space="preserve"><value>已停止</value></data>
+  <data name="State.Starting" xml:space="preserve"><value>正在启动</value></data>
+  <data name="State.Stopping" xml:space="preserve"><value>正在停止</value></data>
+  <data name="State.Running" xml:space="preserve"><value>正在运行</value></data>
+  <data name="State.Resuming" xml:space="preserve"><value>正在恢复</value></data>
+  <data name="State.Pausing" xml:space="preserve"><value>正在暂停</value></data>
+  <data name="State.Paused" xml:space="preserve"><value>已暂停</value></data>
+  <data name="Startup.Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="Startup.Automatic" xml:space="preserve"><value>自动</value></data>
+  <data name="Startup.AutomaticDelayed" xml:space="preserve"><value>自动（延迟启动）</value></data>
+  <data name="Startup.Manual" xml:space="preserve"><value>手动</value></data>
+  <data name="Startup.Disabled" xml:space="preserve"><value>禁用</value></data>
+  <data name="Account.LocalSystem" xml:space="preserve"><value>本地系统</value></data>
+  <data name="Account.LocalService" xml:space="preserve"><value>本地服务</value></data>
+  <data name="Account.NetworkService" xml:space="preserve"><value>网络服务</value></data>
+  <data name="Account.SignedInUser" xml:space="preserve"><value>已登录的用户</value></data>
+  <data name="Service.Start" xml:space="preserve"><value>启动</value></data>
+  <data name="Service.Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Service.Restart" xml:space="preserve"><value>重新启动</value></data>
+  <data name="Service.Pause" xml:space="preserve"><value>暂停</value></data>
+  <data name="Service.Resume" xml:space="preserve"><value>恢复运行</value></data>
+  <data name="Service.Details" xml:space="preserve"><value>详细信息</value></data>
+  <data name="Service.Edit" xml:space="preserve"><value>启动和恢复...</value></data>
+  <data name="Service.Pin" xml:space="preserve"><value>固定</value></data>
+  <data name="Service.Unpin" xml:space="preserve"><value>取消固定</value></data>
+  <data name="Service.CopyName" xml:space="preserve"><value>复制名称</value></data>
+  <data name="Services.SearchPlaceholder" xml:space="preserve"><value>搜索服务...</value></data>
+  <data name="Services.StartupType" xml:space="preserve"><value>启动类型</value></data>
+  <data name="Services.TriggerStart" xml:space="preserve"><value>触发器启动</value></data>
+  <data name="Services.ShouldBeRunning" xml:space="preserve"><value>该服务随 Windows 启动，本应正在运行</value></data>
+  <data name="Services.ProcessFormat" xml:space="preserve"><value>进程 {0}</value></data>
+  <data name="Services.OwnErrorFormat" xml:space="preserve"><value>服务自身的错误 {0}</value></data>
+  <data name="Services.CountFormat" xml:space="preserve"><value>{0} 个服务</value></data>
+  <data name="Services.CountOfFormat" xml:space="preserve"><value>{0} 个服务，共 {1} 个</value></data>
+  <data name="Services.SelectFormat" xml:space="preserve"><value>选择 {0}</value></data>
+  <data name="Services.StartFormat" xml:space="preserve"><value>启动 {0}</value></data>
+  <data name="Services.StopFormat" xml:space="preserve"><value>停止 {0}</value></data>
+  <data name="Services.RestartFormat" xml:space="preserve"><value>重新启动 {0}</value></data>
+  <data name="Services.PinFormat" xml:space="preserve"><value>固定 {0}</value></data>
+  <data name="Services.Badge.PerUser" xml:space="preserve"><value>每用户</value></data>
+  <data name="Services.Badge.PerUserTooltip" xml:space="preserve"><value>Windows 会为每个登录的用户创建此服务的副本。</value></data>
+  <data name="Services.Badge.Unreadable" xml:space="preserve"><value>无法读取</value></data>
+  <data name="Services.Badge.UnreadableTooltip" xml:space="preserve"><value>Windows 不允许应用读取此服务的配置。</value></data>
+  <data name="Services.LoadError.Title" xml:space="preserve"><value>无法读取服务</value></data>
+  <data name="Services.Empty.Filtered" xml:space="preserve"><value>此处没有可显示的服务。</value></data>
+  <data name="Services.Empty.Pinned" xml:space="preserve"><value>尚未固定任何服务。使用服务旁边的图钉，即可在此处和系统托盘中随时关注它。</value></data>
+  <data name="Services.Empty.NotRunning" xml:space="preserve"><value>一切正常：所有随 Windows 启动的服务都在运行或已完成工作。</value></data>
+  <data name="Services.Error.Denied" xml:space="preserve"><value>“{0}”：此操作需要管理员权限。请以管理员身份重启应用后重试。</value></data>
+  <data name="Services.Error.Protected" xml:space="preserve"><value>“{0}”受到保护：即使具有管理员权限，Windows 也拒绝了访问。</value></data>
+  <data name="Services.Error.Gone" xml:space="preserve"><value>“{0}”已不存在。</value></data>
+  <data name="Services.Error.TimedOut" xml:space="preserve"><value>“{0}”未及时响应。它可能仍在处理；列表会显示最终结果。</value></data>
+  <data name="Services.Error.Disabled" xml:space="preserve"><value>“{0}”已被禁用，无法启动。请先更改其启动类型。</value></data>
+  <data name="Services.Error.DependencyFailed" xml:space="preserve"><value>“{0}”未启动，因为它所依赖的服务无法启动。</value></data>
+  <data name="Services.Error.LogonFailed" xml:space="preserve"><value>“{0}”：其账户无法登录。密码可能已更改。</value></data>
+  <data name="Services.Error.Busy" xml:space="preserve"><value>“{0}”目前无法执行此操作。请稍后重试。</value></data>
+  <data name="Services.Error.EndedAgain" xml:space="preserve"><value>“{0}”启动后立即又停止了。有些服务在无事可做时会这样。</value></data>
+  <data name="Services.Error.Unspecified" xml:space="preserve"><value>“{0}”：操作失败，Windows 未说明原因。</value></data>
+  <data name="Services.Error.OtherFormat" xml:space="preserve"><value>“{0}”：{1}</value></data>
+  <data name="Services.Error.OthersFormat" xml:space="preserve"><value>另有 {0} 个服务也失败了。列表会显示它们的状态。</value></data>
+  <data name="Filter.State.All" xml:space="preserve"><value>所有状态</value></data>
+  <data name="Filter.Startup.All" xml:space="preserve"><value>所有启动类型</value></data>
+  <data name="Main.Nav.Dashboard" xml:space="preserve"><value>仪表盘</value></data>
+  <data name="Main.Nav.Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="Main.Toolbar.Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="Main.Toolbar.SortActiveFormat" xml:space="preserve"><value>排序 {0} {1}</value></data>
+  <data name="Main.Toolbar.SortedByFormat" xml:space="preserve"><value>按{0}排序（{1}）</value></data>
+  <data name="Main.Toolbar.ExportList" xml:space="preserve"><value>导出列表</value></data>
+  <data name="Main.Toolbar.RestartElevated" xml:space="preserve"><value>以管理员身份重启</value></data>
+  <data name="Main.Sort.Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Main.Sort.State" xml:space="preserve"><value>状态</value></data>
+  <data name="Main.Sort.Startup" xml:space="preserve"><value>启动类型</value></data>
+  <data name="Main.Sort.Account" xml:space="preserve"><value>登录为</value></data>
+  <data name="Main.Sort.Ascending" xml:space="preserve"><value>升序</value></data>
+  <data name="Main.Sort.Descending" xml:space="preserve"><value>降序</value></data>
+  <data name="Main.Batch.SelectedCountFormat" xml:space="preserve"><value>已选择 {0} 项</value></data>
+  <data name="Main.Batch.ClearSelectionTooltip" xml:space="preserve"><value>清除选择</value></data>
+  <data name="Main.ShortcutsDialog.Title" xml:space="preserve"><value>键盘快捷键</value></data>
+  <data name="Details.Program" xml:space="preserve"><value>程序</value></data>
+  <data name="Details.CommandLine" xml:space="preserve"><value>命令行</value></data>
+  <data name="Details.LastError" xml:space="preserve"><value>上次错误</value></data>
+  <data name="Details.DependsOn" xml:space="preserve"><value>依赖于</value></data>
+  <data name="Details.NeededBy" xml:space="preserve"><value>被以下服务依赖</value></data>
+  <data name="Details.History.Title" xml:space="preserve"><value>历史记录</value></data>
+  <data name="Details.History.Reload" xml:space="preserve"><value>刷新</value></data>
+  <data name="Details.History.ExportCsv" xml:space="preserve"><value>导出 CSV</value></data>
+  <data name="Details.History.Copy" xml:space="preserve"><value>复制</value></data>
+  <data name="Details.History.ExportTitle" xml:space="preserve"><value>导出历史记录</value></data>
+  <data name="Details.History.Empty" xml:space="preserve"><value>此时间段内没有记录。</value></data>
+  <data name="Details.History.Unavailable" xml:space="preserve"><value>无法读取历史记录：{0}</value></data>
+  <data name="Details.Period.Today" xml:space="preserve"><value>今天</value></data>
+  <data name="Details.Period.LastSevenDays" xml:space="preserve"><value>最近 7 天</value></data>
+  <data name="Details.Period.LastThirtyDays" xml:space="preserve"><value>最近 30 天</value></data>
+  <data name="Details.Period.Everything" xml:space="preserve"><value>全部时间</value></data>
+  <data name="Event.Started" xml:space="preserve"><value>已启动</value></data>
+  <data name="Event.Stopped" xml:space="preserve"><value>已停止</value></data>
+  <data name="Event.StateChanged" xml:space="preserve"><value>状态已更改</value></data>
+  <data name="Event.Crashed" xml:space="preserve"><value>意外停止</value></data>
+  <data name="Event.EndedWithError" xml:space="preserve"><value>因错误停止</value></data>
+  <data name="Event.CouldNotStart" xml:space="preserve"><value>无法启动</value></data>
+  <data name="Event.DidNotAnswer" xml:space="preserve"><value>未及时响应</value></data>
+  <data name="Event.CouldNotLogOn" xml:space="preserve"><value>账户无法登录</value></data>
+  <data name="Event.RecoveryFailed" xml:space="preserve"><value>恢复失败</value></data>
+  <data name="Event.StartupChanged" xml:space="preserve"><value>启动类型已更改</value></data>
+  <data name="Event.Installed" xml:space="preserve"><value>已安装</value></data>
+  <data name="Event.Detail.NeedsFormat" xml:space="preserve"><value>它需要“{0}”。</value></data>
+  <data name="Event.Detail.AccountFormat" xml:space="preserve"><value>账户：{0}。</value></data>
+  <data name="Event.Detail.CrashFormat" xml:space="preserve"><value>第 {0} 次失败。</value></data>
+  <data name="Event.Detail.WaitedFormat" xml:space="preserve"><value>Windows 等待了 {0} 秒。</value></data>
+  <data name="Event.Detail.ChangedFormat" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="Editor.TitleFormat" xml:space="preserve"><value>启动和恢复：{0}</value></data>
+  <data name="Editor.PerUserNote" xml:space="preserve"><value>这是为当前登录用户创建的服务副本。在此处所做的更改会在下次登录后丢失。</value></data>
+  <data name="Editor.Error.ProgramMissing" xml:space="preserve"><value>请输入要让 Windows 运行的程序。</value></data>
+  <data name="Recovery.Title" xml:space="preserve"><value>服务失败时</value></data>
+  <data name="Recovery.Description" xml:space="preserve"><value>当服务在未被要求的情况下终止时，Windows 要执行的操作。</value></data>
+  <data name="Recovery.First" xml:space="preserve"><value>第一次失败</value></data>
+  <data name="Recovery.Second" xml:space="preserve"><value>第二次失败</value></data>
+  <data name="Recovery.Later" xml:space="preserve"><value>后续失败</value></data>
+  <data name="Recovery.Action.Nothing" xml:space="preserve"><value>无操作</value></data>
+  <data name="Recovery.Action.RestartService" xml:space="preserve"><value>重新启动服务</value></data>
+  <data name="Recovery.Action.RunProgram" xml:space="preserve"><value>运行一个程序</value></data>
+  <data name="Recovery.Action.RestartComputer" xml:space="preserve"><value>重新启动计算机</value></data>
+  <data name="Recovery.Action.RestartInOwnProcess" xml:space="preserve"><value>在单独的进程中重新启动服务</value></data>
+  <data name="Recovery.RestartDelay" xml:space="preserve"><value>在此时间后重新启动服务（分钟）</value></data>
+  <data name="Recovery.Program" xml:space="preserve"><value>要运行的程序</value></data>
+  <data name="Recovery.ProgramPlaceholder" xml:space="preserve"><value>例如 "C:\Tools\alert.exe" /service</value></data>
+  <data name="Recovery.ForgetAfter" xml:space="preserve"><value>在此时间后重置失败计数（天）</value></data>
+  <data name="Recovery.Never" xml:space="preserve"><value>从不</value></data>
+  <data name="Recovery.AlsoAfterErrors" xml:space="preserve"><value>不仅在服务崩溃时执行，也在服务因错误停止时执行</value></data>
+  <data name="Dashboard.Total.Title" xml:space="preserve"><value>服务</value></data>
+  <data name="Dashboard.Total.NoteFormat" xml:space="preserve"><value>{0} 个正在运行，{1} 个未运行</value></data>
+  <data name="Dashboard.NotRunning.Title" xml:space="preserve"><value>应运行但已停止</value></data>
+  <data name="Dashboard.NotRunning.Note" xml:space="preserve"><value>随 Windows 启动，但已停止</value></data>
+  <data name="Dashboard.Pinned.Title" xml:space="preserve"><value>已固定的服务</value></data>
+  <data name="Dashboard.Pinned.ValueFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Dashboard.Pinned.None" xml:space="preserve"><value>尚未固定</value></data>
+  <data name="Dashboard.Pinned.AllRunning" xml:space="preserve"><value>全部正在运行</value></data>
+  <data name="Dashboard.Pinned.SomeStopped" xml:space="preserve"><value>正在运行</value></data>
+  <data name="Dashboard.Problems.Title" xml:space="preserve"><value>最近 7 天的问题</value></data>
+  <data name="Dashboard.Problems.NoteFormat" xml:space="preserve"><value>受影响的服务：{0}</value></data>
+  <data name="Dashboard.Log.Title" xml:space="preserve"><value>最近 7 天的事件</value></data>
+  <data name="Dashboard.Log.Empty" xml:space="preserve"><value>最近 7 天内 Windows 没有此类记录。</value></data>
+  <data name="Dashboard.Filter.All" xml:space="preserve"><value>全部</value></data>
+  <data name="Dashboard.Filter.Problems" xml:space="preserve"><value>问题</value></data>
+  <data name="Dashboard.Filter.Changes" xml:space="preserve"><value>更改</value></data>
+  <data name="Dialog.Common.OK" xml:space="preserve"><value>确定</value></data>
+  <data name="Dialog.Common.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Dialog.Common.Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Dialog.Common.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Dialog.Common.Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Dialog.Common.Later" xml:space="preserve"><value>稍后</value></data>
+  <data name="Dialog.Common.On" xml:space="preserve"><value>开</value></data>
+  <data name="Dialog.Common.Off" xml:space="preserve"><value>关</value></data>
+  <data name="Dialog.Error.Title" xml:space="preserve"><value>错误</value></data>
+  <data name="Dialog.Stop.Title" xml:space="preserve"><value>停止服务</value></data>
+  <data name="Dialog.Stop.OneFormat" xml:space="preserve"><value>要停止“{0}”吗？</value></data>
+  <data name="Dialog.Stop.SeveralFormat" xml:space="preserve"><value>要停止 {0} 个服务吗？</value></data>
+  <data name="Dialog.Stop.Also" xml:space="preserve"><value>以下正在运行的服务依赖于它，也会一并停止：</value></data>
+  <data name="Dialog.Stop.Confirm" xml:space="preserve"><value>停止</value></data>
+  <data name="Dialog.Restart.Title" xml:space="preserve"><value>重新启动服务</value></data>
+  <data name="Dialog.Restart.OneFormat" xml:space="preserve"><value>要重新启动“{0}”吗？</value></data>
+  <data name="Dialog.Restart.SeveralFormat" xml:space="preserve"><value>要重新启动 {0} 个服务吗？</value></data>
+  <data name="Dialog.Restart.Also" xml:space="preserve"><value>以下正在运行的服务依赖于它，也会一并重新启动：</value></data>
+  <data name="Dialog.Restart.Confirm" xml:space="preserve"><value>重新启动</value></data>
+  <data name="Dialog.Disable.Title" xml:space="preserve"><value>禁用服务</value></data>
+  <data name="Dialog.Disable.OneFormat" xml:space="preserve"><value>要禁用“{0}”吗？禁用后，任何程序（包括 Windows）都无法启动它。如果它正在运行，则会继续运行直到被停止。</value></data>
+  <data name="Dialog.Disable.SeveralFormat" xml:space="preserve"><value>要禁用 {0} 个服务吗？禁用后，任何程序（包括 Windows）都无法启动它们。正在运行的服务会继续运行直到被停止。</value></data>
+  <data name="Dialog.Disable.Confirm" xml:space="preserve"><value>禁用</value></data>
+  <data name="Dialog.AndMoreFormat" xml:space="preserve"><value>以及另外 {0} 个</value></data>
+  <data name="Dialog.Crash.Title" xml:space="preserve"><value>出现问题</value></data>
+  <data name="Dialog.Crash.Message" xml:space="preserve"><value>应用遇到了无法处理的错误。以下详细信息也已写入崩溃日志；报告问题时请附上这些信息。</value></data>
+  <data name="Dialog.Crash.Copy" xml:space="preserve"><value>复制到剪贴板</value></data>
+  <data name="Dialog.UpdateAvailable.Title" xml:space="preserve"><value>有可用更新</value></data>
+  <data name="Dialog.UpdateAvailable.ContentFormat" xml:space="preserve"><value>版本 {0} 已下载并可安装。
+是否立即重启以应用更新？</value></data>
+  <data name="Dialog.UpdateAvailable.NeedsAdministrator" xml:space="preserve"><value>此应用是为所有用户安装的，因此 Windows 会请求管理员权限。</value></data>
+  <data name="Dialog.UpdateAvailable.RestartNow" xml:space="preserve"><value>立即重启</value></data>
+  <data name="Dialog.Next" xml:space="preserve"><value>下一步</value></data>
+  <data name="Dialog.GetStarted" xml:space="preserve"><value>开始使用</value></data>
+  <data name="Clipboard.Busy" xml:space="preserve"><value>未能复制：另一个程序正在使用剪贴板。请稍后重试。</value></data>
+  <data name="File.AllFiles" xml:space="preserve"><value>所有文件</value></data>
+  <data name="File.WriteFailedFormat" xml:space="preserve"><value>无法写入文件：{0}</value></data>
+  <data name="Tour.Title" xml:space="preserve"><value>欢迎使用 FluentServices</value></data>
+  <data name="Tour.Back" xml:space="preserve"><value>上一步</value></data>
+  <data name="Tour.Welcome.Title" xml:space="preserve"><value>在一处管理所有 Windows 服务</value></data>
+  <data name="Tour.Welcome.Body" xml:space="preserve"><value>FluentServices 为 Windows 服务提供了现代化的界面。服务是在后台工作的程序，即使没有人登录也会运行。这里显示的服务与 Windows 自带的管理控制台中的服务相同。</value></data>
+  <data name="Tour.Control.Title" xml:space="preserve"><value>启动、停止、重新启动</value></data>
+  <data name="Tour.Control.Body" xml:space="preserve"><value>每一行都有相应的按钮。如果有其他正在运行的服务依赖于它，应用会在停止之前列出这些服务，重新启动时也会让它们恢复运行。右键单击服务可更改启动类型等。</value></data>
+  <data name="Tour.Pin.Title" xml:space="preserve"><value>固定你关心的服务</value></data>
+  <data name="Tour.Pin.Body" xml:space="preserve"><value>固定你关心的少数服务。应用运行时，如果其中某个服务自行停止，会通知你。系统托盘中的图标会显示有多少个已停止，你也可以在那里启动和停止它们。</value></data>
+  <data name="Tour.History.Title" xml:space="preserve"><value>查看发生了什么</value></data>
+  <data name="Tour.History.Body" xml:space="preserve"><value>选择一个服务，即可查看它的程序、依赖关系以及 Windows 记录的启动、停止和失败情况。仪表盘会汇总所有服务的情况。</value></data>
+  <data name="Tour.Admin.Title" xml:space="preserve"><value>仅在需要时使用管理员权限</value></data>
+  <data name="Tour.Admin.Body" xml:space="preserve"><value>浏览不需要特殊权限。更改服务时，Windows 只会为该次更改请求管理员权限。若要减少提示，请在工具栏菜单中选择“以管理员身份重启”。</value></data>
+  <data name="Tour.Settings.Title" xml:space="preserve"><value>按你的喜好设置</value></data>
+  <data name="Tour.Settings.Body" xml:space="preserve"><value>在设置中，你可以选择主题和语言、接收哪些通知、应用是否随 Windows 启动等等。应用启动时会检查更新。你可以随时在“设置”的“关于”中再次查看此导览。</value></data>
+  <data name="Tray.Open" xml:space="preserve"><value>打开 FluentServices</value></data>
+  <data name="Tray.NewWindow" xml:space="preserve"><value>新建窗口</value></data>
+  <data name="Tray.ExitAll" xml:space="preserve"><value>退出</value></data>
+  <data name="Tray.ShowWindowFormat" xml:space="preserve"><value>显示 {0}</value></data>
+  <data name="Tray.CloseWindowFormat" xml:space="preserve"><value>关闭 {0}</value></data>
+  <data name="Tray.ShowInList" xml:space="preserve"><value>在列表中显示</value></data>
+  <data name="Tray.NothingPinned" xml:space="preserve"><value>没有已固定的服务</value></data>
+  <data name="Tray.NotRunningFormat" xml:space="preserve"><value>未运行：{0}</value></data>
+  <data name="Toast.HiddenToTray.Title" xml:space="preserve"><value>FluentServices 仍在运行</value></data>
+  <data name="Toast.HiddenToTray.Body" xml:space="preserve"><value>窗口已隐藏到系统托盘。选择托盘中的应用图标即可恢复窗口。</value></data>
+  <data name="Toast.ServiceStopped.Title" xml:space="preserve"><value>服务已停止：{0}</value></data>
+  <data name="Toast.ServiceStopped.Body" xml:space="preserve"><value>这不是在此应用中执行的操作。服务的详细信息会显示 Windows 的相关记录。</value></data>
+  <data name="Toast.ServiceRunsAgain.Title" xml:space="preserve"><value>已恢复运行：{0}</value></data>
+  <data name="Toast.ServiceRunsAgain.Body" xml:space="preserve"><value>该服务已重新启动。</value></data>
+  <data name="Shortcuts.Search" xml:space="preserve"><value>搜索</value></data>
+  <data name="Shortcuts.Start" xml:space="preserve"><value>启动所选服务</value></data>
+  <data name="Shortcuts.Stop" xml:space="preserve"><value>停止所选服务</value></data>
+  <data name="Shortcuts.Restart" xml:space="preserve"><value>重新启动所选服务</value></data>
+  <data name="Shortcuts.Edit" xml:space="preserve"><value>更改所选服务的启动和恢复设置</value></data>
+  <data name="Shortcuts.Pin" xml:space="preserve"><value>固定或取消固定所选服务</value></data>
+  <data name="Shortcuts.Refresh" xml:space="preserve"><value>刷新列表</value></data>
+  <data name="Shortcuts.Help" xml:space="preserve"><value>显示此概览</value></data>
+  <data name="Shortcuts.Key.Ctrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="Shortcuts.Key.Shift" xml:space="preserve"><value>Shift</value></data>
+  <data name="Shortcuts.Key.Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="App.WindowTitle" xml:space="preserve"><value>FluentServices</value></data>
+  <data name="App.WindowTitleSuffixFormat" xml:space="preserve"><value>窗口 {0}</value></data>
+  <data name="Text.DetailFormat" xml:space="preserve"><value>{0}（{1}）</value></data>
+  <data name="Text.ListSeparator" xml:space="preserve"><value>、</value></data>
+  <data name="WhatsNew.TitleFormat" xml:space="preserve"><value>版本 {0} 的更新内容</value></data>
+  <data name="WhatsNew.ViewRelease" xml:space="preserve"><value>在 GitHub 上查看此版本</value></data>
+  <data name="Settings.Notif.Pinned.Title" xml:space="preserve"><value>已固定的服务</value></data>
+  <data name="Settings.Notif.Pinned.Desc" xml:space="preserve"><value>当已固定的服务自行停止以及恢复运行时通知你。</value></data>
+  <data name="Settings.Adv.Confirm.Title" xml:space="preserve"><value>停止前确认</value></data>
+  <data name="Settings.Adv.Confirm.Desc" xml:space="preserve"><value>在停止、重新启动或禁用服务之前询问。如果有其他正在运行的服务依赖于它，应用始终会询问。</value></data>
+  <data name="Settings.Sys.Tray.Desc" xml:space="preserve"><value>关闭窗口时将其隐藏到系统托盘并保持应用运行，以便持续关注已固定的服务。</value></data>
+  <data name="Settings.Data.Delete.Desc" xml:space="preserve"><value>从此计算机中删除你的设置、固定的服务和日志。卸载应用时会保留这些数据。</value></data>
+  <data name="Settings.Data.Delete.Confirm.Content" xml:space="preserve"><value>此操作会从此计算机中删除你的设置、固定的服务和日志，并关闭应用。应用不再随 Windows 启动。服务本身保持不变。</value></data>
+  <data name="Settings.About.Update.Unavailable" xml:space="preserve"><value>此应用副本无法自行更新。请从 GitHub 下载最新版本。</value></data>
+  <data name="Settings.Section.Appearance" xml:space="preserve"><value>外观</value></data>
+  <data name="Settings.Section.Notifications" xml:space="preserve"><value>通知</value></data>
+  <data name="Settings.Section.System" xml:space="preserve"><value>系统</value></data>
+  <data name="Settings.Section.Advanced" xml:space="preserve"><value>高级</value></data>
+  <data name="Settings.Section.Data" xml:space="preserve"><value>数据</value></data>
+  <data name="Settings.Section.About" xml:space="preserve"><value>关于</value></data>
+  <data name="Settings.Appearance.Language.Title" xml:space="preserve"><value>语言</value></data>
+  <data name="Settings.Appearance.Language.Description" xml:space="preserve"><value>选择应用显示语言。</value></data>
+  <data name="Settings.Export.Success.Title" xml:space="preserve"><value>导出成功</value></data>
+  <data name="Settings.Export.Success.ContentFormat" xml:space="preserve"><value>设置已导出到：
+{0}</value></data>
+  <data name="Settings.Export.Failed.Title" xml:space="preserve"><value>导出失败</value></data>
+  <data name="Settings.Import.Success.Title" xml:space="preserve"><value>导入成功</value></data>
+  <data name="Settings.Import.Success.Content" xml:space="preserve"><value>设置已恢复。</value></data>
+  <data name="Settings.Import.Failed.Title" xml:space="preserve"><value>导入失败</value></data>
+  <data name="Settings.WhatsNew.Title" xml:space="preserve"><value>更新内容</value></data>
+  <data name="Settings.WhatsNew.FetchFailed" xml:space="preserve"><value>无法从 GitHub 获取发行说明。请检查网络连接，或在项目的发布页面上查看。</value></data>
+  <data name="Settings.UpdateError.ContentFormat" xml:space="preserve"><value>检查更新时发生错误：
+{0}</value></data>
+  <data name="Settings.UpToDate.Content" xml:space="preserve"><value>当前已是最新版本。</value></data>
+  <data name="Settings.Appearance.Theme.Title" xml:space="preserve"><value>应用主题</value></data>
+  <data name="Settings.Appearance.Theme.Description" xml:space="preserve"><value>选择浅色或深色，或使用 Windows 的设置。</value></data>
+  <data name="Settings.Appearance.Mica.Title" xml:space="preserve"><value>云母效果</value></data>
+  <data name="Settings.Appearance.Mica.Description" xml:space="preserve"><value>使用云母半透明背景材质。</value></data>
+  <data name="Settings.Appearance.Oled.Title" xml:space="preserve"><value>OLED 模式</value></data>
+  <data name="Settings.Appearance.Oled.Description" xml:space="preserve"><value>纯黑背景，以便在 OLED 显示器上省电。需要深色主题。</value></data>
+  <data name="Settings.Sys.Startup.Title" xml:space="preserve"><value>随 Windows 启动</value></data>
+  <data name="Settings.Sys.Startup.Desc" xml:space="preserve"><value>登录 Windows 时自动启动应用。</value></data>
+  <data name="Settings.Sys.Tray.Title" xml:space="preserve"><value>关闭时隐藏到托盘</value></data>
+  <data name="Settings.Sys.Smooth.Title" xml:space="preserve"><value>平滑滚动</value></data>
+  <data name="Settings.Sys.Smooth.Desc" xml:space="preserve"><value>在整个应用中启用惯性滚动。</value></data>
+  <data name="Settings.Adv.Logging.Title" xml:space="preserve"><value>应用日志记录</value></data>
+  <data name="Settings.Adv.Logging.Desc" xml:space="preserve"><value>将应用的运行情况和遇到的错误写入日志文件，以便排查问题。崩溃始终会被记录。</value></data>
+  <data name="Settings.Adv.SepLogs.Title" xml:space="preserve"><value>独立日志文件</value></data>
+  <data name="Settings.Adv.SepLogs.Desc" xml:space="preserve"><value>将错误写入单独的文件，而不是主日志。</value></data>
+  <data name="Settings.Adv.OpenLog" xml:space="preserve"><value>应用日志</value></data>
+  <data name="Settings.Adv.ErrorLog" xml:space="preserve"><value>错误日志</value></data>
+  <data name="Settings.Adv.CrashLog" xml:space="preserve"><value>崩溃日志</value></data>
+  <data name="Settings.Data.Export.Title" xml:space="preserve"><value>导出设置</value></data>
+  <data name="Settings.Data.Export.Desc" xml:space="preserve"><value>将当前设置保存到 JSON 文件。</value></data>
+  <data name="Settings.Data.ExportBtn" xml:space="preserve"><value>导出...</value></data>
+  <data name="Settings.Data.Import.Title" xml:space="preserve"><value>导入设置</value></data>
+  <data name="Settings.Data.Import.Desc" xml:space="preserve"><value>从之前导出的文件恢复设置。</value></data>
+  <data name="Settings.Data.ImportBtn" xml:space="preserve"><value>导入...</value></data>
+  <data name="Settings.About.Update.Title" xml:space="preserve"><value>检查更新</value></data>
+  <data name="Settings.About.Update.Desc" xml:space="preserve"><value>检查是否有更新版本可用。</value></data>
+  <data name="Settings.About.CheckBtn" xml:space="preserve"><value>检查</value></data>
+  <data name="Settings.About.Onboard.Title" xml:space="preserve"><value>欢迎导览</value></data>
+  <data name="Settings.About.Onboard.Desc" xml:space="preserve"><value>再次查看首次启动时的导览。</value></data>
+  <data name="Settings.About.VersionFormat" xml:space="preserve"><value>版本 {0}</value></data>
+  <data name="Settings.Theme.Light" xml:space="preserve"><value>浅色</value></data>
+  <data name="Settings.Theme.Dark" xml:space="preserve"><value>深色</value></data>
+  <data name="Settings.Theme.System" xml:space="preserve"><value>使用 Windows 的设置</value></data>
+  <data name="Settings.UpdateApplyFailed.Content" xml:space="preserve"><value>无法安装更新。请查看日志了解详细信息，或稍后重试。</value></data>
+  <data name="Settings.Appearance.Language.Windows" xml:space="preserve"><value>使用 Windows 的语言</value></data>
+  <data name="Settings.Sys.Startup.Failed" xml:space="preserve"><value>Windows 未接受此更改。开机启动设置可能由你的组织管理。</value></data>
+  <data name="Settings.Sys.MinimizeToTray.Title" xml:space="preserve"><value>最小化时隐藏到托盘</value></data>
+  <data name="Settings.Sys.MinimizeToTray.Desc" xml:space="preserve"><value>最小化窗口时也将其隐藏到系统托盘。</value></data>
+  <data name="Settings.Adv.OpenLogDesc" xml:space="preserve"><value>应用的运行记录，包括警告。</value></data>
+  <data name="Settings.Adv.ErrorLogDesc" xml:space="preserve"><value>失败的操作记录。</value></data>
+  <data name="Settings.Adv.CrashLogDesc" xml:space="preserve"><value>应用未能处理的意外错误。</value></data>
+  <data name="Settings.Adv.DataFolder.Title" xml:space="preserve"><value>数据文件夹</value></data>
+  <data name="Settings.Adv.DataFolder.Desc" xml:space="preserve"><value>打开存放应用设置、日志文件和其他数据的文件夹。</value></data>
+  <data name="Settings.Adv.Logs.Empty" xml:space="preserve"><value>此日志中尚无任何记录。</value></data>
+  <data name="Settings.Data.FileType" xml:space="preserve"><value>设置文件</value></data>
+  <data name="Settings.Export.Failed.ContentFormat" xml:space="preserve"><value>无法将设置写入：
+{0}
+
+{1}</value></data>
+  <data name="Settings.Import.Failed.ContentFormat" xml:space="preserve"><value>无法读取文件：
+{0}
+
+{1}</value></data>
+  <data name="Settings.Import.Failed.NotSettingsFormat" xml:space="preserve"><value>此文件不包含 FluentServices 的设置：
+{0}</value></data>
+  <data name="Settings.OpenFailedFormat" xml:space="preserve"><value>Windows 无法打开：
+{0}</value></data>
+  <data name="Settings.About.ReleaseNotes.Desc" xml:space="preserve"><value>查看此版本的更改内容。</value></data>
+  <data name="Settings.About.Update.Checking" xml:space="preserve"><value>正在检查更新...</value></data>
+  <data name="Settings.About.Update.ReadyFormat" xml:space="preserve"><value>版本 {0} 已下载。同意重启应用后即会安装；如果推迟，应用会在下次启动时再次询问。</value></data>
+  <data name="Settings.About.Repository.Title" xml:space="preserve"><value>GitHub 上的源代码</value></data>
+  <data name="Settings.About.Repository.Desc" xml:space="preserve"><value>FluentServices 是开源软件。可以查看源代码并获取新版本。</value></data>
+  <data name="Settings.About.Issue.Title" xml:space="preserve"><value>报告问题</value></data>
+  <data name="Settings.About.Issue.Desc" xml:space="preserve"><value>报告错误或提出改进建议。</value></data>
+  <data name="Settings.Data.Delete.Title" xml:space="preserve"><value>删除应用数据</value></data>
+  <data name="Settings.Data.DeleteBtn" xml:space="preserve"><value>删除...</value></data>
+  <data name="Settings.Data.Delete.Confirm.Title" xml:space="preserve"><value>要删除应用数据吗？</value></data>
+</root>

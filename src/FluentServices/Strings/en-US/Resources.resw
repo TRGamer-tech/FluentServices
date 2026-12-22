@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="View.All" xml:space="preserve"><value>All Services</value></data>
+  <data name="View.Pinned" xml:space="preserve"><value>Pinned</value></data>
+  <data name="View.NotRunning" xml:space="preserve"><value>Should Be Running</value></data>
+  <data name="View.NotMicrosoft" xml:space="preserve"><value>Not from Microsoft</value></data>
+  <data name="State.Unknown" xml:space="preserve"><value>State unknown</value></data>
+  <data name="State.Stopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="State.Starting" xml:space="preserve"><value>Starting</value></data>
+  <data name="State.Stopping" xml:space="preserve"><value>Stopping</value></data>
+  <data name="State.Running" xml:space="preserve"><value>Running</value></data>
+  <data name="State.Resuming" xml:space="preserve"><value>Resuming</value></data>
+  <data name="State.Pausing" xml:space="preserve"><value>Pausing</value></data>
+  <data name="State.Paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="Startup.Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Startup.Automatic" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Startup.AutomaticDelayed" xml:space="preserve"><value>Automatic (delayed)</value></data>
+  <data name="Startup.Manual" xml:space="preserve"><value>Manual</value></data>
+  <data name="Startup.Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Account.LocalSystem" xml:space="preserve"><value>Local System</value></data>
+  <data name="Account.LocalService" xml:space="preserve"><value>Local Service</value></data>
+  <data name="Account.NetworkService" xml:space="preserve"><value>Network Service</value></data>
+  <data name="Account.SignedInUser" xml:space="preserve"><value>The signed-in user</value></data>
+  <data name="Service.Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Service.Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Service.Restart" xml:space="preserve"><value>Restart</value></data>
+  <data name="Service.Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Service.Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Service.Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Service.Edit" xml:space="preserve"><value>Startup and Recovery...</value></data>
+  <data name="Service.Pin" xml:space="preserve"><value>Pin</value></data>
+  <data name="Service.Unpin" xml:space="preserve"><value>Unpin</value></data>
+  <data name="Service.CopyName" xml:space="preserve"><value>Copy Name</value></data>
+  <data name="Services.SearchPlaceholder" xml:space="preserve"><value>Search services...</value></data>
+  <data name="Services.StartupType" xml:space="preserve"><value>Startup type</value></data>
+  <data name="Services.TriggerStart" xml:space="preserve"><value>trigger start</value></data>
+  <data name="Services.ShouldBeRunning" xml:space="preserve"><value>it starts with Windows and should be running</value></data>
+  <data name="Services.ProcessFormat" xml:space="preserve"><value>Process {0}</value></data>
+  <data name="Services.OwnErrorFormat" xml:space="preserve"><value>Error {0} of the service itself</value></data>
+  <data name="Services.CountFormat" xml:space="preserve"><value>{0} services</value></data>
+  <data name="Services.CountOfFormat" xml:space="preserve"><value>{0} of {1} services</value></data>
+  <data name="Services.SelectFormat" xml:space="preserve"><value>Select {0}</value></data>
+  <data name="Services.StartFormat" xml:space="preserve"><value>Start {0}</value></data>
+  <data name="Services.StopFormat" xml:space="preserve"><value>Stop {0}</value></data>
+  <data name="Services.RestartFormat" xml:space="preserve"><value>Restart {0}</value></data>
+  <data name="Services.PinFormat" xml:space="preserve"><value>Pin {0}</value></data>
+  <data name="Services.Badge.PerUser" xml:space="preserve"><value>Per user</value></data>
+  <data name="Services.Badge.PerUserTooltip" xml:space="preserve"><value>Windows makes a copy of this service for each user who signs in.</value></data>
+  <data name="Services.Badge.Unreadable" xml:space="preserve"><value>Unreadable</value></data>
+  <data name="Services.Badge.UnreadableTooltip" xml:space="preserve"><value>Windows does not let the app read how this service is set up.</value></data>
+  <data name="Services.LoadError.Title" xml:space="preserve"><value>The services could not be read</value></data>
+  <data name="Services.Empty.Filtered" xml:space="preserve"><value>No services to show here.</value></data>
+  <data name="Services.Empty.Pinned" xml:space="preserve"><value>Nothing is pinned yet. Use the pin next to a service to keep an eye on it here and in the system tray.</value></data>
+  <data name="Services.Empty.NotRunning" xml:space="preserve"><value>All good: every service that starts with Windows is running or has done its work.</value></data>
+  <data name="Services.Error.Denied" xml:space="preserve"><value>'{0}': this needs administrator rights. Restart the app as administrator and try again.</value></data>
+  <data name="Services.Error.Protected" xml:space="preserve"><value>'{0}' is protected: Windows denied access, even with administrator rights.</value></data>
+  <data name="Services.Error.Gone" xml:space="preserve"><value>'{0}' no longer exists.</value></data>
+  <data name="Services.Error.TimedOut" xml:space="preserve"><value>'{0}' did not respond in time. It may still get there; the list shows what becomes of it.</value></data>
+  <data name="Services.Error.Disabled" xml:space="preserve"><value>'{0}' cannot be started because it is disabled. Change its startup type first.</value></data>
+  <data name="Services.Error.DependencyFailed" xml:space="preserve"><value>'{0}' was not started because a service it depends on could not be started.</value></data>
+  <data name="Services.Error.LogonFailed" xml:space="preserve"><value>'{0}': its account could not log on. The password may have changed.</value></data>
+  <data name="Services.Error.Busy" xml:space="preserve"><value>'{0}' cannot do that right now. Try again in a moment.</value></data>
+  <data name="Services.Error.EndedAgain" xml:space="preserve"><value>'{0}' started and stopped again right away. Some services do that when there is nothing for them to do.</value></data>
+  <data name="Services.Error.Unspecified" xml:space="preserve"><value>'{0}': that did not work, and Windows did not say why.</value></data>
+  <data name="Services.Error.OtherFormat" xml:space="preserve"><value>'{0}': {1}</value></data>
+  <data name="Services.Error.OthersFormat" xml:space="preserve"><value>Other services that failed as well: {0}. The list shows what they are doing.</value></data>
+  <data name="Filter.State.All" xml:space="preserve"><value>All states</value></data>
+  <data name="Filter.Startup.All" xml:space="preserve"><value>All startup types</value></data>
+  <data name="Main.Nav.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Main.Nav.Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Main.Toolbar.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Main.Toolbar.SortActiveFormat" xml:space="preserve"><value>Sort {0} {1}</value></data>
+  <data name="Main.Toolbar.SortedByFormat" xml:space="preserve"><value>Sorted by {0}, {1}</value></data>
+  <data name="Main.Toolbar.ExportList" xml:space="preserve"><value>Export List</value></data>
+  <data name="Main.Toolbar.RestartElevated" xml:space="preserve"><value>Restart as Administrator</value></data>
+  <data name="Main.Sort.Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Main.Sort.State" xml:space="preserve"><value>Status</value></data>
+  <data name="Main.Sort.Startup" xml:space="preserve"><value>Startup Type</value></data>
+  <data name="Main.Sort.Account" xml:space="preserve"><value>Log On As</value></data>
+  <data name="Main.Sort.Ascending" xml:space="preserve"><value>ascending</value></data>
+  <data name="Main.Sort.Descending" xml:space="preserve"><value>descending</value></data>
+  <data name="Main.Batch.SelectedCountFormat" xml:space="preserve"><value>{0} selected</value></data>
+  <data name="Main.Batch.ClearSelectionTooltip" xml:space="preserve"><value>Clear Selection</value></data>
+  <data name="Main.ShortcutsDialog.Title" xml:space="preserve"><value>Keyboard Shortcuts</value></data>
+  <data name="Details.Program" xml:space="preserve"><value>Program</value></data>
+  <data name="Details.CommandLine" xml:space="preserve"><value>Command line</value></data>
+  <data name="Details.LastError" xml:space="preserve"><value>Last error</value></data>
+  <data name="Details.DependsOn" xml:space="preserve"><value>Depends on</value></data>
+  <data name="Details.NeededBy" xml:space="preserve"><value>Needed by</value></data>
+  <data name="Details.History.Title" xml:space="preserve"><value>History</value></data>
+  <data name="Details.History.Reload" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Details.History.ExportCsv" xml:space="preserve"><value>Export CSV</value></data>
+  <data name="Details.History.Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Details.History.ExportTitle" xml:space="preserve"><value>Export history</value></data>
+  <data name="Details.History.Empty" xml:space="preserve"><value>Nothing was recorded in this period.</value></data>
+  <data name="Details.History.Unavailable" xml:space="preserve"><value>The history could not be read: {0}</value></data>
+  <data name="Details.Period.Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Details.Period.LastSevenDays" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="Details.Period.LastThirtyDays" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="Details.Period.Everything" xml:space="preserve"><value>All time</value></data>
+  <data name="Event.Started" xml:space="preserve"><value>Started</value></data>
+  <data name="Event.Stopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="Event.StateChanged" xml:space="preserve"><value>Status changed</value></data>
+  <data name="Event.Crashed" xml:space="preserve"><value>Stopped unexpectedly</value></data>
+  <data name="Event.EndedWithError" xml:space="preserve"><value>Stopped with an error</value></data>
+  <data name="Event.CouldNotStart" xml:space="preserve"><value>Could not be started</value></data>
+  <data name="Event.DidNotAnswer" xml:space="preserve"><value>Did not respond in time</value></data>
+  <data name="Event.CouldNotLogOn" xml:space="preserve"><value>Account could not log on</value></data>
+  <data name="Event.RecoveryFailed" xml:space="preserve"><value>Recovery failed</value></data>
+  <data name="Event.StartupChanged" xml:space="preserve"><value>Startup type changed</value></data>
+  <data name="Event.Installed" xml:space="preserve"><value>Installed</value></data>
+  <data name="Event.Detail.NeedsFormat" xml:space="preserve"><value>It needs '{0}'.</value></data>
+  <data name="Event.Detail.AccountFormat" xml:space="preserve"><value>Account: {0}.</value></data>
+  <data name="Event.Detail.CrashFormat" xml:space="preserve"><value>Failure number {0}.</value></data>
+  <data name="Event.Detail.WaitedFormat" xml:space="preserve"><value>Windows waited {0} seconds.</value></data>
+  <data name="Event.Detail.ChangedFormat" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="Editor.TitleFormat" xml:space="preserve"><value>Startup and Recovery: {0}</value></data>
+  <data name="Editor.PerUserNote" xml:space="preserve"><value>This is the copy of the service for the user who is signed in. What you change here is gone after the next sign-in.</value></data>
+  <data name="Editor.Error.ProgramMissing" xml:space="preserve"><value>Enter the program that Windows is to run.</value></data>
+  <data name="Recovery.Title" xml:space="preserve"><value>When the service fails</value></data>
+  <data name="Recovery.Description" xml:space="preserve"><value>What Windows does when the service ends without having been asked to.</value></data>
+  <data name="Recovery.First" xml:space="preserve"><value>First failure</value></data>
+  <data name="Recovery.Second" xml:space="preserve"><value>Second failure</value></data>
+  <data name="Recovery.Later" xml:space="preserve"><value>Subsequent failures</value></data>
+  <data name="Recovery.Action.Nothing" xml:space="preserve"><value>Take no action</value></data>
+  <data name="Recovery.Action.RestartService" xml:space="preserve"><value>Restart the service</value></data>
+  <data name="Recovery.Action.RunProgram" xml:space="preserve"><value>Run a program</value></data>
+  <data name="Recovery.Action.RestartComputer" xml:space="preserve"><value>Restart the computer</value></data>
+  <data name="Recovery.Action.RestartInOwnProcess" xml:space="preserve"><value>Restart the service in a process of its own</value></data>
+  <data name="Recovery.RestartDelay" xml:space="preserve"><value>Restart the service after (minutes)</value></data>
+  <data name="Recovery.Program" xml:space="preserve"><value>Program to run</value></data>
+  <data name="Recovery.ProgramPlaceholder" xml:space="preserve"><value>e.g., "C:\Tools\alert.exe" /service</value></data>
+  <data name="Recovery.ForgetAfter" xml:space="preserve"><value>Reset the failure count after (days)</value></data>
+  <data name="Recovery.Never" xml:space="preserve"><value>Never</value></data>
+  <data name="Recovery.AlsoAfterErrors" xml:space="preserve"><value>Also when the service stops with an error, not only when it crashes</value></data>
+  <data name="Dashboard.Total.Title" xml:space="preserve"><value>Services</value></data>
+  <data name="Dashboard.Total.NoteFormat" xml:space="preserve"><value>{0} running, {1} not</value></data>
+  <data name="Dashboard.NotRunning.Title" xml:space="preserve"><value>Should be running</value></data>
+  <data name="Dashboard.NotRunning.Note" xml:space="preserve"><value>They start with Windows and are stopped</value></data>
+  <data name="Dashboard.Pinned.Title" xml:space="preserve"><value>Pinned services</value></data>
+  <data name="Dashboard.Pinned.ValueFormat" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="Dashboard.Pinned.None" xml:space="preserve"><value>None pinned yet</value></data>
+  <data name="Dashboard.Pinned.AllRunning" xml:space="preserve"><value>All of them are running</value></data>
+  <data name="Dashboard.Pinned.SomeStopped" xml:space="preserve"><value>are running</value></data>
+  <data name="Dashboard.Problems.Title" xml:space="preserve"><value>Problems in the last 7 days</value></data>
+  <data name="Dashboard.Problems.NoteFormat" xml:space="preserve"><value>Services affected: {0}</value></data>
+  <data name="Dashboard.Log.Title" xml:space="preserve"><value>What happened in the last 7 days</value></data>
+  <data name="Dashboard.Log.Empty" xml:space="preserve"><value>Windows recorded nothing like this in the last 7 days.</value></data>
+  <data name="Dashboard.Filter.All" xml:space="preserve"><value>All</value></data>
+  <data name="Dashboard.Filter.Problems" xml:space="preserve"><value>Problems</value></data>
+  <data name="Dashboard.Filter.Changes" xml:space="preserve"><value>Changes</value></data>
+  <data name="Dialog.Common.OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog.Common.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Dialog.Common.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Dialog.Common.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Dialog.Common.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Dialog.Common.Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Dialog.Common.On" xml:space="preserve"><value>On</value></data>
+  <data name="Dialog.Common.Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Dialog.Error.Title" xml:space="preserve"><value>Error</value></data>
+  <data name="Dialog.Stop.Title" xml:space="preserve"><value>Stop Service</value></data>
+  <data name="Dialog.Stop.OneFormat" xml:space="preserve"><value>Do you want to stop '{0}'?</value></data>
+  <data name="Dialog.Stop.SeveralFormat" xml:space="preserve"><value>Do you want to stop {0} services?</value></data>
+  <data name="Dialog.Stop.Also" xml:space="preserve"><value>These running services depend on it and will be stopped as well:</value></data>
+  <data name="Dialog.Stop.Confirm" xml:space="preserve"><value>Stop</value></data>
+  <data name="Dialog.Restart.Title" xml:space="preserve"><value>Restart Service</value></data>
+  <data name="Dialog.Restart.OneFormat" xml:space="preserve"><value>Do you want to restart '{0}'?</value></data>
+  <data name="Dialog.Restart.SeveralFormat" xml:space="preserve"><value>Do you want to restart {0} services?</value></data>
+  <data name="Dialog.Restart.Also" xml:space="preserve"><value>These running services depend on it and will be restarted as well:</value></data>
+  <data name="Dialog.Restart.Confirm" xml:space="preserve"><value>Restart</value></data>
+  <data name="Dialog.Disable.Title" xml:space="preserve"><value>Disable Service</value></data>
+  <data name="Dialog.Disable.OneFormat" xml:space="preserve"><value>Do you want to disable '{0}'? Nothing can start it then, not even Windows. If it is running, it keeps running until it is stopped.</value></data>
+  <data name="Dialog.Disable.SeveralFormat" xml:space="preserve"><value>Do you want to disable {0} services? Nothing can start them then, not even Windows. Those that are running keep running until they are stopped.</value></data>
+  <data name="Dialog.Disable.Confirm" xml:space="preserve"><value>Disable</value></data>
+  <data name="Dialog.AndMoreFormat" xml:space="preserve"><value>and {0} more</value></data>
+  <data name="Dialog.Crash.Title" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="Dialog.Crash.Message" xml:space="preserve"><value>The app ran into an error it could not handle. The details below are also in the crash log; please include them if you report the problem.</value></data>
+  <data name="Dialog.Crash.Copy" xml:space="preserve"><value>Copy to Clipboard</value></data>
+  <data name="Dialog.UpdateAvailable.Title" xml:space="preserve"><value>Update Available</value></data>
+  <data name="Dialog.UpdateAvailable.ContentFormat" xml:space="preserve"><value>Version {0} has been downloaded and is ready to install.
+Restart now to apply the update?</value></data>
+  <data name="Dialog.UpdateAvailable.NeedsAdministrator" xml:space="preserve"><value>The app is installed for all users, so Windows will ask for administrator rights.</value></data>
+  <data name="Dialog.UpdateAvailable.RestartNow" xml:space="preserve"><value>Restart Now</value></data>
+  <data name="Dialog.Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Dialog.GetStarted" xml:space="preserve"><value>Get Started</value></data>
+  <data name="Clipboard.Busy" xml:space="preserve"><value>Nothing was copied: another program is using the clipboard. Try again in a moment.</value></data>
+  <data name="File.AllFiles" xml:space="preserve"><value>All files</value></data>
+  <data name="File.WriteFailedFormat" xml:space="preserve"><value>The file could not be written: {0}</value></data>
+  <data name="Tour.Title" xml:space="preserve"><value>Welcome to FluentServices</value></data>
+  <data name="Tour.Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Tour.Welcome.Title" xml:space="preserve"><value>Your Windows services in one place</value></data>
+  <data name="Tour.Welcome.Body" xml:space="preserve"><value>FluentServices is a modern front end for the services of Windows: the programs that work in the background, even while nobody is signed in. They are the same services that Windows' own console shows.</value></data>
+  <data name="Tour.Control.Title" xml:space="preserve"><value>Start, stop, restart</value></data>
+  <data name="Tour.Control.Body" xml:space="preserve"><value>Every row has buttons for that. If other running services depend on one, the app names them before it stops them, and a restart brings them back. Right-click a service for its startup type and more.</value></data>
+  <data name="Tour.Pin.Title" xml:space="preserve"><value>Pin what matters to you</value></data>
+  <data name="Tour.Pin.Body" xml:space="preserve"><value>Pin the few services you care about. While the app runs, it tells you when one of them stops by itself. Its icon in the system tray shows how many are down, and you can start and stop them from there.</value></data>
+  <data name="Tour.History.Title" xml:space="preserve"><value>See what happened</value></data>
+  <data name="Tour.History.Body" xml:space="preserve"><value>Select a service to see its program, what it depends on, and what Windows wrote down about it: starts, stops and failures. The Dashboard sums this up for all services.</value></data>
+  <data name="Tour.Admin.Title" xml:space="preserve"><value>Administrator rights only when needed</value></data>
+  <data name="Tour.Admin.Body" xml:space="preserve"><value>Looking around needs no special rights. When you change a service, Windows asks for administrator rights for that one change. To be asked less often, choose Restart as Administrator in the menu of the toolbar.</value></data>
+  <data name="Tour.Settings.Title" xml:space="preserve"><value>Make it yours</value></data>
+  <data name="Tour.Settings.Body" xml:space="preserve"><value>In Settings you choose the theme and the language, what you are notified about, whether the app starts with Windows, and more. The app looks for updates when it starts. You can take this tour again in Settings, under About.</value></data>
+  <data name="Tray.Open" xml:space="preserve"><value>Open FluentServices</value></data>
+  <data name="Tray.NewWindow" xml:space="preserve"><value>New Window</value></data>
+  <data name="Tray.ExitAll" xml:space="preserve"><value>Exit</value></data>
+  <data name="Tray.ShowWindowFormat" xml:space="preserve"><value>Show {0}</value></data>
+  <data name="Tray.CloseWindowFormat" xml:space="preserve"><value>Close {0}</value></data>
+  <data name="Tray.ShowInList" xml:space="preserve"><value>Show in the List</value></data>
+  <data name="Tray.NothingPinned" xml:space="preserve"><value>No pinned services</value></data>
+  <data name="Tray.NotRunningFormat" xml:space="preserve"><value>Not running: {0}</value></data>
+  <data name="Toast.HiddenToTray.Title" xml:space="preserve"><value>FluentServices is still running</value></data>
+  <data name="Toast.HiddenToTray.Body" xml:space="preserve"><value>The window was hidden in the system tray. Select the app's icon there to bring it back.</value></data>
+  <data name="Toast.ServiceStopped.Title" xml:space="preserve"><value>Service stopped: {0}</value></data>
+  <data name="Toast.ServiceStopped.Body" xml:space="preserve"><value>It was not stopped in this app. Its details show what Windows recorded about it.</value></data>
+  <data name="Toast.ServiceRunsAgain.Title" xml:space="preserve"><value>Running again: {0}</value></data>
+  <data name="Toast.ServiceRunsAgain.Body" xml:space="preserve"><value>The service has been started again.</value></data>
+  <data name="Shortcuts.Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Shortcuts.Start" xml:space="preserve"><value>Start the selected services</value></data>
+  <data name="Shortcuts.Stop" xml:space="preserve"><value>Stop the selected services</value></data>
+  <data name="Shortcuts.Restart" xml:space="preserve"><value>Restart the selected services</value></data>
+  <data name="Shortcuts.Edit" xml:space="preserve"><value>Change startup and recovery of the selected service</value></data>
+  <data name="Shortcuts.Pin" xml:space="preserve"><value>Pin or unpin the selected services</value></data>
+  <data name="Shortcuts.Refresh" xml:space="preserve"><value>Refresh the list</value></data>
+  <data name="Shortcuts.Help" xml:space="preserve"><value>Show this overview</value></data>
+  <data name="Shortcuts.Key.Ctrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="Shortcuts.Key.Shift" xml:space="preserve"><value>Shift</value></data>
+  <data name="Shortcuts.Key.Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="App.WindowTitle" xml:space="preserve"><value>FluentServices</value></data>
+  <data name="App.WindowTitleSuffixFormat" xml:space="preserve"><value>Window {0}</value></data>
+  <data name="Text.DetailFormat" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Text.ListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="WhatsNew.TitleFormat" xml:space="preserve"><value>What's new in version {0}</value></data>
+  <data name="WhatsNew.ViewRelease" xml:space="preserve"><value>View this release on GitHub</value></data>
+  <data name="Settings.Notif.Pinned.Title" xml:space="preserve"><value>Pinned Services</value></data>
+  <data name="Settings.Notif.Pinned.Desc" xml:space="preserve"><value>Tell you when a pinned service stops by itself, and when it runs again.</value></data>
+  <data name="Settings.Adv.Confirm.Title" xml:space="preserve"><value>Confirm Before Stopping</value></data>
+  <data name="Settings.Adv.Confirm.Desc" xml:space="preserve"><value>Ask before a service is stopped, restarted or disabled. If other running services depend on it, the app always asks.</value></data>
+  <data name="Settings.Sys.Tray.Desc" xml:space="preserve"><value>Closing the window hides it to the system tray and keeps the app running, so that it can keep an eye on your pinned services.</value></data>
+  <data name="Settings.Data.Delete.Desc" xml:space="preserve"><value>Remove your settings, your pins and the logs from this computer. Uninstalling the app keeps them.</value></data>
+  <data name="Settings.Data.Delete.Confirm.Content" xml:space="preserve"><value>This removes your settings, your pins and the logs from this computer and closes the app. The app no longer starts with Windows. The services themselves stay as they are.</value></data>
+  <data name="Settings.About.Update.Unavailable" xml:space="preserve"><value>This copy of the app cannot update itself. Download the latest version from GitHub.</value></data>
+  <data name="Settings.Section.Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings.Section.Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Settings.Section.System" xml:space="preserve"><value>System</value></data>
+  <data name="Settings.Section.Advanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="Settings.Section.Data" xml:space="preserve"><value>Data</value></data>
+  <data name="Settings.Section.About" xml:space="preserve"><value>About</value></data>
+  <data name="Settings.Appearance.Language.Title" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings.Appearance.Language.Description" xml:space="preserve"><value>Choose the display language for the app.</value></data>
+  <data name="Settings.Export.Success.Title" xml:space="preserve"><value>Export Successful</value></data>
+  <data name="Settings.Export.Success.ContentFormat" xml:space="preserve"><value>Settings exported to:
+{0}</value></data>
+  <data name="Settings.Export.Failed.Title" xml:space="preserve"><value>Export Failed</value></data>
+  <data name="Settings.Import.Success.Title" xml:space="preserve"><value>Import Successful</value></data>
+  <data name="Settings.Import.Success.Content" xml:space="preserve"><value>The settings have been restored.</value></data>
+  <data name="Settings.Import.Failed.Title" xml:space="preserve"><value>Import Failed</value></data>
+  <data name="Settings.WhatsNew.Title" xml:space="preserve"><value>What's New</value></data>
+  <data name="Settings.WhatsNew.FetchFailed" xml:space="preserve"><value>Could not fetch release notes from GitHub. Check your internet connection, or read them on the project's releases page.</value></data>
+  <data name="Settings.UpdateError.ContentFormat" xml:space="preserve"><value>An error occurred while checking for updates:
+{0}</value></data>
+  <data name="Settings.UpToDate.Content" xml:space="preserve"><value>You're already running the latest version.</value></data>
+  <data name="Settings.Appearance.Theme.Title" xml:space="preserve"><value>App Theme</value></data>
+  <data name="Settings.Appearance.Theme.Description" xml:space="preserve"><value>Choose Light or Dark, or use the Windows setting.</value></data>
+  <data name="Settings.Appearance.Mica.Title" xml:space="preserve"><value>Mica Effect</value></data>
+  <data name="Settings.Appearance.Mica.Description" xml:space="preserve"><value>Apply the Mica translucent background material.</value></data>
+  <data name="Settings.Appearance.Oled.Title" xml:space="preserve"><value>OLED Mode</value></data>
+  <data name="Settings.Appearance.Oled.Description" xml:space="preserve"><value>Pure black background to save power on OLED displays. Requires Dark theme.</value></data>
+  <data name="Settings.Sys.Startup.Title" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="Settings.Sys.Startup.Desc" xml:space="preserve"><value>Automatically launch the app when you sign in to Windows.</value></data>
+  <data name="Settings.Sys.Tray.Title" xml:space="preserve"><value>Close to Tray</value></data>
+  <data name="Settings.Sys.Smooth.Title" xml:space="preserve"><value>Smooth Scrolling</value></data>
+  <data name="Settings.Sys.Smooth.Desc" xml:space="preserve"><value>Enable inertia-based scrolling throughout the app.</value></data>
+  <data name="Settings.Adv.Logging.Title" xml:space="preserve"><value>Application Logging</value></data>
+  <data name="Settings.Adv.Logging.Desc" xml:space="preserve"><value>Write what the app does and the errors it runs into to log files, for troubleshooting. A crash is always recorded.</value></data>
+  <data name="Settings.Adv.SepLogs.Title" xml:space="preserve"><value>Separate Log Files</value></data>
+  <data name="Settings.Adv.SepLogs.Desc" xml:space="preserve"><value>Write errors to a file of their own instead of the main log.</value></data>
+  <data name="Settings.Adv.OpenLog" xml:space="preserve"><value>App Log</value></data>
+  <data name="Settings.Adv.ErrorLog" xml:space="preserve"><value>Error Log</value></data>
+  <data name="Settings.Adv.CrashLog" xml:space="preserve"><value>Crash Log</value></data>
+  <data name="Settings.Data.Export.Title" xml:space="preserve"><value>Export Settings</value></data>
+  <data name="Settings.Data.Export.Desc" xml:space="preserve"><value>Save your current settings to a JSON file.</value></data>
+  <data name="Settings.Data.ExportBtn" xml:space="preserve"><value>Export...</value></data>
+  <data name="Settings.Data.Import.Title" xml:space="preserve"><value>Import Settings</value></data>
+  <data name="Settings.Data.Import.Desc" xml:space="preserve"><value>Restore settings from a previously exported file.</value></data>
+  <data name="Settings.Data.ImportBtn" xml:space="preserve"><value>Import...</value></data>
+  <data name="Settings.About.Update.Title" xml:space="preserve"><value>Check for Updates</value></data>
+  <data name="Settings.About.Update.Desc" xml:space="preserve"><value>Check if a newer version is available.</value></data>
+  <data name="Settings.About.CheckBtn" xml:space="preserve"><value>Check</value></data>
+  <data name="Settings.About.Onboard.Title" xml:space="preserve"><value>Welcome Tour</value></data>
+  <data name="Settings.About.Onboard.Desc" xml:space="preserve"><value>Take the tour shown at the first start again.</value></data>
+  <data name="Settings.Theme.Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Settings.Theme.Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Settings.Theme.System" xml:space="preserve"><value>Use the Windows setting</value></data>
+  <data name="Settings.About.VersionFormat" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Settings.UpdateApplyFailed.Content" xml:space="preserve"><value>The update could not be installed. Check the log for details, or try again later.</value></data>
+  <data name="Settings.Appearance.Language.Windows" xml:space="preserve"><value>Use the Windows language</value></data>
+  <data name="Settings.Sys.Startup.Failed" xml:space="preserve"><value>Windows did not accept the change. Starting with Windows may be managed by your organization.</value></data>
+  <data name="Settings.Sys.MinimizeToTray.Title" xml:space="preserve"><value>Minimize to Tray</value></data>
+  <data name="Settings.Sys.MinimizeToTray.Desc" xml:space="preserve"><value>Minimizing the window hides it to the system tray as well.</value></data>
+  <data name="Settings.Adv.OpenLogDesc" xml:space="preserve"><value>What the app did, including its warnings.</value></data>
+  <data name="Settings.Adv.ErrorLogDesc" xml:space="preserve"><value>Operations that failed.</value></data>
+  <data name="Settings.Adv.CrashLogDesc" xml:space="preserve"><value>Unexpected errors the app could not handle.</value></data>
+  <data name="Settings.Adv.DataFolder.Title" xml:space="preserve"><value>Data Folder</value></data>
+  <data name="Settings.Adv.DataFolder.Desc" xml:space="preserve"><value>Open the folder that holds the app's settings, log files and other data.</value></data>
+  <data name="Settings.Adv.Logs.Empty" xml:space="preserve"><value>Nothing has been recorded in this log yet.</value></data>
+  <data name="Settings.Data.FileType" xml:space="preserve"><value>Settings file</value></data>
+  <data name="Settings.Export.Failed.ContentFormat" xml:space="preserve"><value>The settings could not be written to:
+{0}
+
+{1}</value></data>
+  <data name="Settings.Import.Failed.ContentFormat" xml:space="preserve"><value>The file could not be read:
+{0}
+
+{1}</value></data>
+  <data name="Settings.Import.Failed.NotSettingsFormat" xml:space="preserve"><value>This file does not contain FluentServices settings:
+{0}</value></data>
+  <data name="Settings.OpenFailedFormat" xml:space="preserve"><value>Windows could not open:
+{0}</value></data>
+  <data name="Settings.About.ReleaseNotes.Desc" xml:space="preserve"><value>See what changed in this version.</value></data>
+  <data name="Settings.About.Update.Checking" xml:space="preserve"><value>Checking for updates...</value></data>
+  <data name="Settings.About.Update.ReadyFormat" xml:space="preserve"><value>Version {0} has been downloaded. It is installed when you agree to restart the app; if you put that off, the app asks again the next time it starts.</value></data>
+  <data name="Settings.About.Repository.Title" xml:space="preserve"><value>Source Code on GitHub</value></data>
+  <data name="Settings.About.Repository.Desc" xml:space="preserve"><value>FluentServices is open source. See how it is made and get new releases.</value></data>
+  <data name="Settings.About.Issue.Title" xml:space="preserve"><value>Report a Problem</value></data>
+  <data name="Settings.About.Issue.Desc" xml:space="preserve"><value>Tell the developers about a bug or suggest an improvement.</value></data>
+  <data name="Settings.Data.Delete.Title" xml:space="preserve"><value>Delete App Data</value></data>
+  <data name="Settings.Data.DeleteBtn" xml:space="preserve"><value>Delete...</value></data>
+  <data name="Settings.Data.Delete.Confirm.Title" xml:space="preserve"><value>Delete the app's data?</value></data>
+</root>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="256" height="256">
+  <title>FluentServices</title>
+  <!-- AppIcon.svg for 20 pixels: fewer parts, and every edge on a whole pixel of that size, which is 2.4 units wide. -->
+  <defs>
+    <linearGradient id="body" x1="0.07" y1="0.25" x2="0.93" y2="0.75">
+      <stop offset="0" stop-color="#479EF5"/>
+      <stop offset="1" stop-color="#1F78D1"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0.07" y1="0.25" x2="0.93" y2="0.75">
+      <stop offset="0" stop-color="#0F6CBD"/>
+      <stop offset="1" stop-color="#0C4E8C"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0.07" y1="0.25" x2="0.93" y2="0.75">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCEBFC"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0.07" y1="0.25" x2="0.93" y2="0.75">
+      <stop offset="0" stop-color="#115EA3"/>
+      <stop offset="1" stop-color="#0A3A66"/>
+    </linearGradient>
+  </defs>
+
+  <!-- The panel -->
+  <rect x="2.4" y="4.8" width="36" height="33.6" rx="2.4" fill="url(#body)"/>
+  <path d="M4.8 4.8H36a2.4 2.4 0 0 1 2.4 2.4V12H2.4V7.2a2.4 2.4 0 0 1 2.4 -2.4z" fill="url(#header)"/>
+
+  <!-- The breakers, the white one tripped -->
+  <rect x="7.2" y="16.8" width="7.2" height="14.4" rx="0.792" fill="#FFFFFF"/>
+  <rect x="7.2" y="24" width="7.2" height="7.2" rx="0.792" fill="#0F6CBD"/>
+
+  <!-- The breaker up close, which is on -->
+  <rect x="21.6" y="19.2" width="21.6" height="28.8" rx="3.192" fill="url(#rim)"/>
+  <rect x="24" y="21.6" width="16.8" height="24" rx="0.792" fill="url(#face)"/>
+  <rect x="28.8" y="26.4" width="7.2" height="7.2" rx="0.792" fill="#0F6CBD"/>
+</svg>

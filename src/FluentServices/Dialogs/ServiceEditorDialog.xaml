@@ -1,0 +1,69 @@
+<ContentDialog
+    x:Class="FluentServices.Dialogs.ServiceEditorDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:FluentServices.Localization"
+    Title="{x:Bind ViewModel.Heading}"
+    PrimaryButtonText="{x:Bind l:Loc.Get('Dialog.Common.Save')}"
+    CloseButtonText="{x:Bind l:Loc.Get('Dialog.Common.Cancel')}"
+    DefaultButton="Primary"
+    PrimaryButtonClick="Save_Click">
+
+    <ScrollViewer x:Name="EditorScroller" VerticalScrollBarVisibility="Auto" IsTabStop="False">
+        <StackPanel Spacing="16" Margin="0,0,16,0" MinWidth="420">
+            <!-- Both bars are collapsed as well as closed while they have nothing to say: a closed bar would still take the panel's spacing. -->
+            <InfoBar x:Name="EditorProblem" Severity="Error" IsClosable="False"
+                     IsOpen="{x:Bind ViewModel.HasProblem, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasProblem, Mode=OneWay}"
+                     Message="{x:Bind ViewModel.Problem, Mode=OneWay}"/>
+            <InfoBar Severity="Informational" IsClosable="False"
+                     IsOpen="{x:Bind ViewModel.IsPerUser}" Visibility="{x:Bind ViewModel.IsPerUser}"
+                     Message="{x:Bind l:Loc.Get('Editor.PerUserNote')}"/>
+
+            <ComboBox x:Name="EditorStartup" HorizontalAlignment="Stretch"
+                      Header="{x:Bind l:Loc.Get('Services.StartupType')}"
+                      ItemsSource="{x:Bind ViewModel.StartupNames}"
+                      SelectedIndex="{x:Bind ViewModel.StartupIndex, Mode=TwoWay}"/>
+
+            <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="{x:Bind l:Loc.Get('Recovery.Title')}" Style="{StaticResource BodyStrongTextBlockStyle}"
+                           AutomationProperties.HeadingLevel="Level2"/>
+                <TextBlock Text="{x:Bind l:Loc.Get('Recovery.Description')}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            </StackPanel>
+
+            <ComboBox x:Name="EditorFirst" HorizontalAlignment="Stretch"
+                      Header="{x:Bind l:Loc.Get('Recovery.First')}"
+                      ItemsSource="{x:Bind ViewModel.ActionNames}"
+                      SelectedIndex="{x:Bind ViewModel.FirstIndex, Mode=TwoWay}"/>
+            <ComboBox x:Name="EditorSecond" HorizontalAlignment="Stretch"
+                      Header="{x:Bind l:Loc.Get('Recovery.Second')}"
+                      ItemsSource="{x:Bind ViewModel.ActionNames}"
+                      SelectedIndex="{x:Bind ViewModel.SecondIndex, Mode=TwoWay}"/>
+            <ComboBox x:Name="EditorLater" HorizontalAlignment="Stretch"
+                      Header="{x:Bind l:Loc.Get('Recovery.Later')}"
+                      ItemsSource="{x:Bind ViewModel.ActionNames}"
+                      SelectedIndex="{x:Bind ViewModel.LaterIndex, Mode=TwoWay}"/>
+
+            <!-- Only while one of the actions above has a use for them. -->
+            <NumberBox x:Name="EditorRestartDelay" Minimum="0" Maximum="10000" SmallChange="1" SpinButtonPlacementMode="Compact"
+                       Header="{x:Bind l:Loc.Get('Recovery.RestartDelay')}"
+                       Value="{x:Bind ViewModel.RestartDelay, Mode=TwoWay}"
+                       Visibility="{x:Bind ViewModel.RestartsService, Mode=OneWay}"/>
+            <TextBox x:Name="EditorProgram"
+                     Header="{x:Bind l:Loc.Get('Recovery.Program')}"
+                     PlaceholderText="{x:Bind l:Loc.Get('Recovery.ProgramPlaceholder')}"
+                     Text="{x:Bind ViewModel.Program, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     Visibility="{x:Bind ViewModel.RunsProgram, Mode=OneWay}"/>
+
+            <NumberBox x:Name="EditorForgetAfter" Minimum="0" Maximum="20000" SmallChange="1" SpinButtonPlacementMode="Compact"
+                       Header="{x:Bind l:Loc.Get('Recovery.ForgetAfter')}"
+                       PlaceholderText="{x:Bind l:Loc.Get('Recovery.Never')}"
+                       Value="{x:Bind ViewModel.ForgetAfterDays, Mode=TwoWay}"/>
+            <CheckBox x:Name="EditorAlsoAfterErrors" IsChecked="{x:Bind ViewModel.AlsoAfterErrors, Mode=TwoWay}">
+                <TextBlock Text="{x:Bind l:Loc.Get('Recovery.AlsoAfterErrors')}" TextWrapping="Wrap"/>
+            </CheckBox>
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

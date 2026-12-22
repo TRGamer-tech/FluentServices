@@ -1,0 +1,283 @@
+<Page
+    x:Class="FluentServices.Views.ServicesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:FluentServices.Controls"
+    xmlns:l="using:FluentServices.Localization"
+    xmlns:local="using:FluentServices.Views"
+    xmlns:vm="using:FluentServices.ViewModels">
+
+    <Page.Resources>
+        <!-- One menu for all rows; it finds out which row it was opened for when it opens. -->
+        <MenuFlyout x:Key="RowMenu" x:Name="RowMenu" Opening="RowMenu_Opening">
+            <MenuFlyoutItem x:Name="RowDetailsItem" Text="{x:Bind l:Loc.Get('Service.Details')}" Click="RowDetails_Click">
+                <MenuFlyoutItem.Icon>
+                    <FontIcon Glyph="&#xE946;"/>
+                </MenuFlyoutItem.Icon>
+            </MenuFlyoutItem>
+            <MenuFlyoutItem x:Name="RowEditItem" Text="{x:Bind l:Loc.Get('Service.Edit')}" Icon="Edit" Click="RowEdit_Click"/>
+            <MenuFlyoutSeparator/>
+            <MenuFlyoutItem x:Name="RowStartItem" Text="{x:Bind l:Loc.Get('Service.Start')}" Icon="Play" Click="RowStart_Click"/>
+            <MenuFlyoutItem x:Name="RowStopItem" Text="{x:Bind l:Loc.Get('Service.Stop')}" Icon="Stop" Click="RowStop_Click"/>
+            <MenuFlyoutItem x:Name="RowRestartItem" Text="{x:Bind l:Loc.Get('Service.Restart')}" Icon="Refresh" Click="RowRestart_Click"/>
+            <MenuFlyoutItem x:Name="RowPauseItem" Text="{x:Bind l:Loc.Get('Service.Pause')}" Icon="Pause" Click="RowPause_Click"/>
+            <MenuFlyoutItem x:Name="RowResumeItem" Text="{x:Bind l:Loc.Get('Service.Resume')}" Icon="Play" Click="RowResume_Click"/>
+            <MenuFlyoutSeparator/>
+            <MenuFlyoutSubItem x:Name="RowStartupMenu" Text="{x:Bind l:Loc.Get('Services.StartupType')}" Icon="Clock">
+                <RadioMenuFlyoutItem x:Name="RowAutomaticItem" Tag="Automatic" Text="{x:Bind l:Loc.Get('Startup.Automatic')}" Click="RowStartup_Click"/>
+                <RadioMenuFlyoutItem x:Name="RowDelayedItem" Tag="AutomaticDelayed" Text="{x:Bind l:Loc.Get('Startup.AutomaticDelayed')}" Click="RowStartup_Click"/>
+                <RadioMenuFlyoutItem x:Name="RowManualItem" Tag="Manual" Text="{x:Bind l:Loc.Get('Startup.Manual')}" Click="RowStartup_Click"/>
+                <RadioMenuFlyoutItem x:Name="RowDisabledItem" Tag="Disabled" Text="{x:Bind l:Loc.Get('Startup.Disabled')}" Click="RowStartup_Click"/>
+            </MenuFlyoutSubItem>
+            <MenuFlyoutItem x:Name="RowPinItem" Icon="Pin" Click="RowPin_Click"/>
+            <MenuFlyoutItem x:Name="RowCopyItem" Text="{x:Bind l:Loc.Get('Service.CopyName')}" Icon="Copy" Click="RowCopy_Click"/>
+        </MenuFlyout>
+
+        <Style x:Key="BadgeStyle" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="6,1,6,2"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="SecondaryCaptionStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+        <!-- The buttons in a row stay in the background until the pointer is over them. -->
+        <Style x:Key="RowButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+        <Style x:Key="RowToggleStyle" TargetType="ToggleButton" BasedOn="{StaticResource DefaultToggleButtonStyle}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Padding="24,0,24,0" RowSpacing="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <InfoBar x:Name="LoadErrorBar" Severity="Error" IsClosable="False"
+                 IsOpen="{x:Bind ViewModel.HasLoadError, Mode=OneWay}"
+                 Title="{x:Bind l:Loc.Get('Services.LoadError.Title')}"
+                 Message="{x:Bind ViewModel.LoadError, Mode=OneWay}"/>
+
+        <!-- Search and filters on the left, commands on the right; the command bar moves what does not fit into its menu. -->
+        <Grid Grid.Row="1" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="240" MinWidth="120"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <AutoSuggestBox x:Name="SearchBox" QueryIcon="Find" VerticalAlignment="Center"
+                            PlaceholderText="{x:Bind l:Loc.Get('Services.SearchPlaceholder')}"
+                            AutomationProperties.Name="{x:Bind l:Loc.Get('Services.SearchPlaceholder')}"
+                            Text="{x:Bind ViewModel.SearchText, Mode=TwoWay}"/>
+            <ComboBox x:Name="StateFilterBox" Grid.Column="1" MinWidth="130" VerticalAlignment="Center"
+                      SelectedIndex="{x:Bind ViewModel.StateFilterIndex, Mode=TwoWay}"
+                      AutomationProperties.Name="{x:Bind l:Loc.Get('Main.Sort.State')}">
+                <ComboBoxItem Content="{x:Bind l:Loc.Get('Filter.State.All')}"/>
+                <ComboBoxItem Content="{x:Bind l:Loc.Get('State.Running')}"/>
+                <ComboBoxItem Content="{x:Bind l:Loc.Get('State.Stopped')}"/>
+                <ComboBoxItem Content="{x:Bind l:Loc.Get('State.Paused')}"/>
+            </ComboBox>
+            <ComboBox x:Name="StartupFilterBox" Grid.Column="2" MinWidth="130" VerticalAlignment="Center"
+                      SelectedIndex="{x:Bind ViewModel.StartupFilterIndex, Mode=TwoWay}"
+                      AutomationProperties.Name="{x:Bind l:Loc.Get('Services.StartupType')}">
+                <ComboBoxItem Content="{x:Bind l:Loc.Get('Filter.Startup.All')}"/>
+                <ComboBoxItem Content="{x:Bind l:Loc.Get('Startup.Automatic')}"/>
+                <ComboBoxItem Content="{x:Bind l:Loc.Get('Startup.Manual')}"/>
+                <ComboBoxItem Content="{x:Bind l:Loc.Get('Startup.Disabled')}"/>
+            </ComboBox>
+            <CommandBar Grid.Column="3" DefaultLabelPosition="Right" Background="Transparent" HorizontalAlignment="Right">
+                <AppBarButton x:Name="RefreshButton" Icon="Refresh" Label="{x:Bind l:Loc.Get('Main.Toolbar.Refresh')}" LabelPosition="Collapsed"
+                              Command="{x:Bind ViewModel.ReloadCommand}">
+                    <AppBarButton.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="F5"/>
+                    </AppBarButton.KeyboardAccelerators>
+                </AppBarButton>
+                <AppBarButton x:Name="SortButton" Icon="Sort" Label="{x:Bind ViewModel.SortText, Mode=OneWay}"
+                              ToolTipService.ToolTip="{x:Bind ViewModel.SortDescription, Mode=OneWay}"
+                              AutomationProperties.Name="{x:Bind ViewModel.SortDescription, Mode=OneWay}">
+                    <AppBarButton.Flyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem x:Name="SortByNameItem" Text="{x:Bind l:Loc.Get('Main.Sort.Name')}" Command="{x:Bind ViewModel.SortByCommand}" CommandParameter="{x:Bind vm:ServiceSort.Name}"/>
+                            <MenuFlyoutItem x:Name="SortByStateItem" Text="{x:Bind l:Loc.Get('Main.Sort.State')}" Command="{x:Bind ViewModel.SortByCommand}" CommandParameter="{x:Bind vm:ServiceSort.State}"/>
+                            <MenuFlyoutItem x:Name="SortByStartupItem" Text="{x:Bind l:Loc.Get('Main.Sort.Startup')}" Command="{x:Bind ViewModel.SortByCommand}" CommandParameter="{x:Bind vm:ServiceSort.Startup}"/>
+                            <MenuFlyoutItem x:Name="SortByAccountItem" Text="{x:Bind l:Loc.Get('Main.Sort.Account')}" Command="{x:Bind ViewModel.SortByCommand}" CommandParameter="{x:Bind vm:ServiceSort.Account}"/>
+                        </MenuFlyout>
+                    </AppBarButton.Flyout>
+                </AppBarButton>
+                <CommandBar.SecondaryCommands>
+                    <AppBarButton x:Name="ExportListButton" Icon="Save" Label="{x:Bind l:Loc.Get('Main.Toolbar.ExportList')}" Command="{x:Bind ViewModel.ExportListCommand}"/>
+                    <AppBarButton x:Name="RestartElevatedButton" Label="{x:Bind l:Loc.Get('Main.Toolbar.RestartElevated')}"
+                                  Command="{x:Bind ViewModel.RestartElevatedCommand}"
+                                  Visibility="{x:Bind local:ServicesPage.VisibleUnless(ViewModel.IsElevated)}">
+                        <AppBarButton.Icon>
+                            <FontIcon Glyph="&#xE7EF;"/>
+                        </AppBarButton.Icon>
+                    </AppBarButton>
+                    <AppBarButton x:Name="ShortcutsButton" Icon="Keyboard" Label="{x:Bind l:Loc.Get('Main.ShortcutsDialog.Title')}" Click="Shortcuts_Click">
+                        <AppBarButton.KeyboardAccelerators>
+                            <KeyboardAccelerator Key="F1"/>
+                        </AppBarButton.KeyboardAccelerators>
+                    </AppBarButton>
+                </CommandBar.SecondaryCommands>
+            </CommandBar>
+        </Grid>
+
+        <TextBlock x:Name="CountText" Grid.Row="2" Margin="4,0,0,0" Style="{StaticResource SecondaryCaptionStyle}"
+                   Text="{x:Bind ViewModel.CountText, Mode=OneWay}"
+                   Visibility="{x:Bind local:ServicesPage.VisibleUnless(ViewModel.HasSeveralSelected), Mode=OneWay}"/>
+
+        <!-- What can be done to several selected services at once. -->
+        <Grid Grid.Row="2" ColumnSpacing="8" Padding="12,0,0,0" CornerRadius="4"
+              Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+              BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+              Visibility="{x:Bind ViewModel.HasSeveralSelected, Mode=OneWay}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="SelectionCount" Text="{x:Bind ViewModel.SelectionText, Mode=OneWay}" VerticalAlignment="Center"
+                       Style="{StaticResource BodyStrongTextBlockStyle}"/>
+            <CommandBar Grid.Column="1" DefaultLabelPosition="Right" Background="Transparent" HorizontalAlignment="Right">
+                <AppBarButton x:Name="BatchStartButton" Icon="Play" Label="{x:Bind l:Loc.Get('Service.Start')}" Command="{x:Bind ViewModel.StartCommand}"/>
+                <AppBarButton x:Name="BatchStopButton" Icon="Stop" Label="{x:Bind l:Loc.Get('Service.Stop')}" Command="{x:Bind ViewModel.StopCommand}"/>
+                <AppBarButton x:Name="BatchRestartButton" Icon="Refresh" Label="{x:Bind l:Loc.Get('Service.Restart')}" Command="{x:Bind ViewModel.RestartCommand}"/>
+                <AppBarButton x:Name="BatchStartupButton" Icon="Clock" Label="{x:Bind l:Loc.Get('Services.StartupType')}">
+                    <AppBarButton.Flyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem x:Name="BatchAutomaticItem" Tag="Automatic" Text="{x:Bind l:Loc.Get('Startup.Automatic')}" Click="BatchStartup_Click"/>
+                            <MenuFlyoutItem x:Name="BatchDelayedItem" Tag="AutomaticDelayed" Text="{x:Bind l:Loc.Get('Startup.AutomaticDelayed')}" Click="BatchStartup_Click"/>
+                            <MenuFlyoutItem x:Name="BatchManualItem" Tag="Manual" Text="{x:Bind l:Loc.Get('Startup.Manual')}" Click="BatchStartup_Click"/>
+                            <MenuFlyoutItem x:Name="BatchDisabledItem" Tag="Disabled" Text="{x:Bind l:Loc.Get('Startup.Disabled')}" Click="BatchStartup_Click"/>
+                        </MenuFlyout>
+                    </AppBarButton.Flyout>
+                </AppBarButton>
+                <AppBarButton x:Name="BatchPinButton" Icon="Pin" Label="{x:Bind l:Loc.Get('Service.Pin')}" Command="{x:Bind ViewModel.TogglePinCommand}"/>
+                <AppBarButton x:Name="ClearSelectionButton" Icon="ClearSelection" Label="{x:Bind l:Loc.Get('Main.Batch.ClearSelectionTooltip')}" Click="ClearSelection_Click"/>
+            </CommandBar>
+        </Grid>
+
+        <ProgressBar Grid.Row="3" VerticalAlignment="Top" IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}"/>
+
+        <TextBlock x:Name="EmptyText" Grid.Row="3" Margin="0,48,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                   Text="{x:Bind local:ServicesPage.WhyEmpty(ViewModel.View), Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                   Visibility="{x:Bind ViewModel.ShowsNothing, Mode=OneWay}"/>
+
+        <!-- Hidden: the keys would otherwise show as a tooltip, "Ctrl+E", wherever the pointer rests on the list. -->
+        <ListView x:Name="ServiceList" Grid.Row="3" Margin="-12,4,-12,0"
+                  SelectionMode="Extended" IsItemClickEnabled="True"
+                  ItemsSource="{x:Bind ViewModel.Services}"
+                  KeyboardAcceleratorPlacementMode="Hidden"
+                  ItemClick="ServiceList_ItemClick" SelectionChanged="ServiceList_SelectionChanged"
+                  AutomationProperties.Name="{x:Bind l:Loc.Get('View.All')}">
+            <ListView.KeyboardAccelerators>
+                <!-- Scoped to the list: in the search box these keys mean what they mean in every text box. -->
+                <KeyboardAccelerator Key="Enter" Modifiers="Control" ScopeOwner="{x:Bind ServiceList}" Invoked="StartAccelerator_Invoked"/>
+                <KeyboardAccelerator Key="Enter" Modifiers="Control,Shift" ScopeOwner="{x:Bind ServiceList}" Invoked="StopAccelerator_Invoked"/>
+                <KeyboardAccelerator Key="R" Modifiers="Control" ScopeOwner="{x:Bind ServiceList}" Invoked="RestartAccelerator_Invoked"/>
+                <KeyboardAccelerator Key="E" Modifiers="Control" ScopeOwner="{x:Bind ServiceList}" Invoked="EditAccelerator_Invoked"/>
+                <KeyboardAccelerator Key="D" Modifiers="Control" ScopeOwner="{x:Bind ServiceList}" Invoked="PinAccelerator_Invoked"/>
+            </ListView.KeyboardAccelerators>
+            <ListView.ItemContainerTransitions>
+                <TransitionCollection/>
+            </ListView.ItemContainerTransitions>
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Padding" Value="12,6,12,6"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="vm:ServiceRow">
+                    <Grid ColumnSpacing="12" Background="Transparent" ContextFlyout="{StaticResource RowMenu}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="5*"/>
+                            <ColumnDefinition Width="2*" MaxWidth="200"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Every row has the same controls; a screen reader tells them apart by the name of the service. -->
+                        <CheckBox MinWidth="0" VerticalAlignment="Center" IsChecked="{x:Bind IsSelected, Mode=OneWay}" Click="RowCheckBox_Click"
+                                  AutomationProperties.Name="{x:Bind local:ServicesPage.Named('Services.SelectFormat', DisplayName), Mode=OneWay}"/>
+                        <controls:ServiceStateIcon Grid.Column="1" VerticalAlignment="Center"
+                                                   State="{x:Bind State, Mode=OneWay}" IsChanging="{x:Bind IsChanging, Mode=OneWay}"
+                                                   ShouldBeRunning="{x:Bind ShouldBeRunning, Mode=OneWay}"/>
+
+                        <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
+                            <!-- As wide as the name needs, so that a badge comes right after it, but no wider than there is room. -->
+                            <Grid ColumnSpacing="8" HorizontalAlignment="Left">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{x:Bind DisplayName, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis"/>
+                                <Border Grid.Column="1" Style="{StaticResource BadgeStyle}" Visibility="{x:Bind IsPerUser}"
+                                        ToolTipService.ToolTip="{x:Bind l:Loc.Get('Services.Badge.PerUserTooltip')}">
+                                    <TextBlock Text="{x:Bind l:Loc.Get('Services.Badge.PerUser')}" Style="{StaticResource SecondaryCaptionStyle}"/>
+                                </Border>
+                                <Border Grid.Column="2" Style="{StaticResource BadgeStyle}" Visibility="{x:Bind local:ServicesPage.VisibleUnless(IsReadable), Mode=OneWay}"
+                                        ToolTipService.ToolTip="{x:Bind l:Loc.Get('Services.Badge.UnreadableTooltip')}">
+                                    <TextBlock Text="{x:Bind l:Loc.Get('Services.Badge.Unreadable')}" Style="{StaticResource SecondaryCaptionStyle}"/>
+                                </Border>
+                            </Grid>
+                            <TextBlock Text="{x:Bind Subtitle, Mode=OneWay}" Style="{StaticResource SecondaryCaptionStyle}" TextWrapping="NoWrap"
+                                       ToolTipService.ToolTip="{x:Bind Description, Mode=OneWay}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="3" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Bind StateText, Mode=OneWay}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{x:Bind StartupText, Mode=OneWay}" Style="{StaticResource SecondaryCaptionStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                            <!-- One place for both: a service can be started or stopped, never both. -->
+                            <Grid>
+                                <Button Style="{StaticResource RowButtonStyle}" Click="RowStartButton_Click"
+                                        IsEnabled="{x:Bind CanStart, Mode=OneWay}" Visibility="{x:Bind local:ServicesPage.VisibleIfStopped(State), Mode=OneWay}"
+                                        ToolTipService.ToolTip="{x:Bind l:Loc.Get('Service.Start')}"
+                                        AutomationProperties.Name="{x:Bind local:ServicesPage.Named('Services.StartFormat', DisplayName), Mode=OneWay}">
+                                    <FontIcon Glyph="&#xE768;" FontSize="16"/>
+                                </Button>
+                                <Button Style="{StaticResource RowButtonStyle}" Click="RowStopButton_Click"
+                                        IsEnabled="{x:Bind CanStop, Mode=OneWay}" Visibility="{x:Bind local:ServicesPage.VisibleUnlessStopped(State), Mode=OneWay}"
+                                        ToolTipService.ToolTip="{x:Bind l:Loc.Get('Service.Stop')}"
+                                        AutomationProperties.Name="{x:Bind local:ServicesPage.Named('Services.StopFormat', DisplayName), Mode=OneWay}">
+                                    <FontIcon Glyph="&#xE71A;" FontSize="16"/>
+                                </Button>
+                            </Grid>
+                            <Button Style="{StaticResource RowButtonStyle}" Click="RowRestartButton_Click"
+                                    IsEnabled="{x:Bind CanRestart, Mode=OneWay}"
+                                    ToolTipService.ToolTip="{x:Bind l:Loc.Get('Service.Restart')}"
+                                    AutomationProperties.Name="{x:Bind local:ServicesPage.Named('Services.RestartFormat', DisplayName), Mode=OneWay}">
+                                <FontIcon Glyph="&#xE72C;" FontSize="16"/>
+                            </Button>
+                            <ToggleButton Style="{StaticResource RowToggleStyle}" IsChecked="{x:Bind PinSwitch, Mode=TwoWay}"
+                                          ToolTipService.ToolTip="{x:Bind l:Loc.Get('Service.Pin')}"
+                                          AutomationProperties.Name="{x:Bind local:ServicesPage.Named('Services.PinFormat', DisplayName), Mode=OneWay}">
+                                <FontIcon Glyph="&#xE718;" FontSize="16"/>
+                            </ToggleButton>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

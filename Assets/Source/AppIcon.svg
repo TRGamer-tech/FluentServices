@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="256" height="256">
+  <title>FluentServices</title>
+  <!-- The fuse box of Windows: a row of breakers, one of them tripped, and one up close to flip.
+       A sibling of the FluentTaskScheduler icon: same panel, same light from the top left, same ramp of blue. -->
+  <defs>
+    <linearGradient id="body" x1="0.07" y1="0.25" x2="0.93" y2="0.75">
+      <stop offset="0" stop-color="#479EF5"/>
+      <stop offset="1" stop-color="#1F78D1"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0.07" y1="0.25" x2="0.93" y2="0.75">
+      <stop offset="0" stop-color="#0F6CBD"/>
+      <stop offset="1" stop-color="#0C4E8C"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0.07" y1="0.25" x2="0.93" y2="0.75">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCEBFC"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0.07" y1="0.25" x2="0.93" y2="0.75">
+      <stop offset="0" stop-color="#115EA3"/>
+      <stop offset="1" stop-color="#0A3A66"/>
+    </linearGradient>
+    <linearGradient id="lever" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#479EF5"/>
+      <stop offset="1" stop-color="#1F78D1"/>
+    </linearGradient>
+    <!-- The shadow of the breaker up close falls on the panel only. -->
+    <clipPath id="panelClip"><rect x="4" y="7" width="35" height="33" rx="2"/></clipPath>
+    <filter id="blurA" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="blurB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0.35"/></filter>
+  </defs>
+
+  <!-- The panel -->
+  <rect x="4" y="7" width="35" height="33" rx="2" fill="url(#body)"/>
+  <path d="M6 7h31a2 2 0 0 1 2 2v4H4V9a2 2 0 0 1 2-2z" fill="url(#header)"/>
+
+  <!-- The breakers: two that are on, and the white one in the middle that has tripped -->
+  <g fill="#CFE4FA">
+    <rect x="8.5" y="17" width="6.5" height="16" rx="1.25"/>
+    <rect x="28" y="17" width="6.5" height="16" rx="1.25"/>
+  </g>
+  <rect x="18.25" y="17" width="6.5" height="16" rx="1.25" fill="#FFFFFF"/>
+  <g fill="#0F6CBD">
+    <rect x="9.75" y="19" width="4" height="5.5" rx="0.75"/>
+    <rect x="29.25" y="19" width="4" height="5.5" rx="0.75"/>
+    <rect x="19.5" y="25.5" width="4" height="5.5" rx="0.75"/>
+  </g>
+
+  <g clip-path="url(#panelClip)">
+    <rect x="26" y="21" width="18" height="25" rx="3.5" fill="#062A4D" opacity="0.32" filter="url(#blurA)" transform="translate(0 1)"/>
+    <rect x="26" y="21" width="18" height="25" rx="3.5" fill="#062A4D" opacity="0.28" filter="url(#blurB)" transform="translate(0 0.4)"/>
+  </g>
+
+  <!-- The breaker up close: its lever is up, and the I that breakers carry says that it is on -->
+  <rect x="26" y="21" width="18" height="25" rx="3.5" fill="url(#rim)"/>
+  <rect x="28.25" y="23.25" width="13.5" height="20.5" rx="1.5" fill="url(#face)"/>
+  <rect x="30.25" y="25.25" width="9.5" height="9.5" rx="1.5" fill="#0F548C"/>
+  <rect x="30.25" y="25.25" width="9.5" height="7.25" rx="1.5" fill="url(#lever)"/>
+  <g fill="#0F548C" opacity="0.55">
+    <rect x="32.25" y="27.25" width="5.5" height="0.8" rx="0.4"/>
+    <rect x="32.25" y="28.95" width="5.5" height="0.8" rx="0.4"/>
+    <rect x="32.25" y="30.65" width="5.5" height="0.8" rx="0.4"/>
+  </g>
+  <rect x="34.25" y="37" width="1.5" height="4.25" rx="0.75" fill="#0F6CBD"/>
+</svg>

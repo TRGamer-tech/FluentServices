@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="View.All" xml:space="preserve"><value>すべてのサービス</value></data>
+  <data name="View.Pinned" xml:space="preserve"><value>ピン留め</value></data>
+  <data name="View.NotRunning" xml:space="preserve"><value>停止中の自動サービス</value></data>
+  <data name="View.NotMicrosoft" xml:space="preserve"><value>Microsoft 以外</value></data>
+  <data name="State.Unknown" xml:space="preserve"><value>状態不明</value></data>
+  <data name="State.Stopped" xml:space="preserve"><value>停止</value></data>
+  <data name="State.Starting" xml:space="preserve"><value>開始中</value></data>
+  <data name="State.Stopping" xml:space="preserve"><value>停止中</value></data>
+  <data name="State.Running" xml:space="preserve"><value>実行中</value></data>
+  <data name="State.Resuming" xml:space="preserve"><value>再開中</value></data>
+  <data name="State.Pausing" xml:space="preserve"><value>一時停止処理中</value></data>
+  <data name="State.Paused" xml:space="preserve"><value>一時停止</value></data>
+  <data name="Startup.Unknown" xml:space="preserve"><value>不明</value></data>
+  <data name="Startup.Automatic" xml:space="preserve"><value>自動</value></data>
+  <data name="Startup.AutomaticDelayed" xml:space="preserve"><value>自動 (遅延開始)</value></data>
+  <data name="Startup.Manual" xml:space="preserve"><value>手動</value></data>
+  <data name="Startup.Disabled" xml:space="preserve"><value>無効</value></data>
+  <data name="Account.LocalSystem" xml:space="preserve"><value>Local System</value></data>
+  <data name="Account.LocalService" xml:space="preserve"><value>Local Service</value></data>
+  <data name="Account.NetworkService" xml:space="preserve"><value>Network Service</value></data>
+  <data name="Account.SignedInUser" xml:space="preserve"><value>サインイン中のユーザー</value></data>
+  <data name="Service.Start" xml:space="preserve"><value>開始</value></data>
+  <data name="Service.Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Service.Restart" xml:space="preserve"><value>再起動</value></data>
+  <data name="Service.Pause" xml:space="preserve"><value>一時停止</value></data>
+  <data name="Service.Resume" xml:space="preserve"><value>再開</value></data>
+  <data name="Service.Details" xml:space="preserve"><value>詳細</value></data>
+  <data name="Service.Edit" xml:space="preserve"><value>スタートアップと回復...</value></data>
+  <data name="Service.Pin" xml:space="preserve"><value>ピン留めする</value></data>
+  <data name="Service.Unpin" xml:space="preserve"><value>ピン留めを外す</value></data>
+  <data name="Service.CopyName" xml:space="preserve"><value>名前をコピー</value></data>
+  <data name="Services.SearchPlaceholder" xml:space="preserve"><value>サービスを検索...</value></data>
+  <data name="Services.StartupType" xml:space="preserve"><value>スタートアップの種類</value></data>
+  <data name="Services.TriggerStart" xml:space="preserve"><value>トリガー開始</value></data>
+  <data name="Services.ShouldBeRunning" xml:space="preserve"><value>自動開始のサービスですが実行されていません</value></data>
+  <data name="Services.ProcessFormat" xml:space="preserve"><value>プロセス {0}</value></data>
+  <data name="Services.OwnErrorFormat" xml:space="preserve"><value>サービス固有のエラー {0}</value></data>
+  <data name="Services.CountFormat" xml:space="preserve"><value>{0} 個のサービス</value></data>
+  <data name="Services.CountOfFormat" xml:space="preserve"><value>{1} 個中 {0} 個のサービス</value></data>
+  <data name="Services.SelectFormat" xml:space="preserve"><value>{0} を選択</value></data>
+  <data name="Services.StartFormat" xml:space="preserve"><value>{0} を開始</value></data>
+  <data name="Services.StopFormat" xml:space="preserve"><value>{0} を停止</value></data>
+  <data name="Services.RestartFormat" xml:space="preserve"><value>{0} を再起動</value></data>
+  <data name="Services.PinFormat" xml:space="preserve"><value>{0} をピン留め</value></data>
+  <data name="Services.Badge.PerUser" xml:space="preserve"><value>ユーザーごと</value></data>
+  <data name="Services.Badge.PerUserTooltip" xml:space="preserve"><value>このサービスは、サインインするユーザーごとに Windows が作成するコピーです。</value></data>
+  <data name="Services.Badge.Unreadable" xml:space="preserve"><value>読み取り不可</value></data>
+  <data name="Services.Badge.UnreadableTooltip" xml:space="preserve"><value>このサービスの構成は、Windows によって読み取りが制限されています。</value></data>
+  <data name="Services.LoadError.Title" xml:space="preserve"><value>サービスを読み取れませんでした</value></data>
+  <data name="Services.Empty.Filtered" xml:space="preserve"><value>表示するサービスはありません。</value></data>
+  <data name="Services.Empty.Pinned" xml:space="preserve"><value>ピン留めされたサービスはまだありません。サービスの横にあるピンを使うと、ここやシステム トレイで状態を確認できます。</value></data>
+  <data name="Services.Empty.NotRunning" xml:space="preserve"><value>問題ありません。自動開始のサービスはすべて実行中か、処理を終えています。</value></data>
+  <data name="Services.Error.Denied" xml:space="preserve"><value>'{0}': 管理者権限が必要です。アプリを管理者として再起動して、もう一度お試しください。</value></data>
+  <data name="Services.Error.Protected" xml:space="preserve"><value>'{0}' は保護されています。管理者権限でも Windows によってアクセスが拒否されました。</value></data>
+  <data name="Services.Error.Gone" xml:space="preserve"><value>'{0}' は既に存在しません。</value></data>
+  <data name="Services.Error.TimedOut" xml:space="preserve"><value>'{0}' は時間内に応答しませんでした。処理が続いている可能性があります。結果は一覧で確認できます。</value></data>
+  <data name="Services.Error.Disabled" xml:space="preserve"><value>'{0}' は無効になっているため開始できません。先にスタートアップの種類を変更してください。</value></data>
+  <data name="Services.Error.DependencyFailed" xml:space="preserve"><value>'{0}' が依存するサービスを開始できなかったため、開始されませんでした。</value></data>
+  <data name="Services.Error.LogonFailed" xml:space="preserve"><value>'{0}': サービスのアカウントでログオンできませんでした。パスワードが変更された可能性があります。</value></data>
+  <data name="Services.Error.Busy" xml:space="preserve"><value>'{0}' は現在この操作を受け付けられません。しばらくしてから、もう一度お試しください。</value></data>
+  <data name="Services.Error.EndedAgain" xml:space="preserve"><value>'{0}' は開始後すぐに停止しました。処理することがない場合に自動的に停止するサービスもあります。</value></data>
+  <data name="Services.Error.Unspecified" xml:space="preserve"><value>'{0}': 操作に失敗しました。Windows から理由は示されませんでした。</value></data>
+  <data name="Services.Error.OtherFormat" xml:space="preserve"><value>'{0}': {1}</value></data>
+  <data name="Services.Error.OthersFormat" xml:space="preserve"><value>ほかに失敗したサービス: {0} 個。状態は一覧で確認できます。</value></data>
+  <data name="Filter.State.All" xml:space="preserve"><value>すべての状態</value></data>
+  <data name="Filter.Startup.All" xml:space="preserve"><value>すべての種類</value></data>
+  <data name="Main.Nav.Dashboard" xml:space="preserve"><value>ダッシュボード</value></data>
+  <data name="Main.Nav.Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Main.Toolbar.Refresh" xml:space="preserve"><value>更新</value></data>
+  <data name="Main.Toolbar.SortActiveFormat" xml:space="preserve"><value>{1}で並べ替え {0}</value></data>
+  <data name="Main.Toolbar.SortedByFormat" xml:space="preserve"><value>{0}で並べ替え ({1})</value></data>
+  <data name="Main.Toolbar.ExportList" xml:space="preserve"><value>一覧をエクスポート</value></data>
+  <data name="Main.Toolbar.RestartElevated" xml:space="preserve"><value>管理者として再起動</value></data>
+  <data name="Main.Sort.Name" xml:space="preserve"><value>名前</value></data>
+  <data name="Main.Sort.State" xml:space="preserve"><value>状態</value></data>
+  <data name="Main.Sort.Startup" xml:space="preserve"><value>スタートアップの種類</value></data>
+  <data name="Main.Sort.Account" xml:space="preserve"><value>ログオン</value></data>
+  <data name="Main.Sort.Ascending" xml:space="preserve"><value>昇順</value></data>
+  <data name="Main.Sort.Descending" xml:space="preserve"><value>降順</value></data>
+  <data name="Main.Batch.SelectedCountFormat" xml:space="preserve"><value>{0} 件選択</value></data>
+  <data name="Main.Batch.ClearSelectionTooltip" xml:space="preserve"><value>選択を解除</value></data>
+  <data name="Main.ShortcutsDialog.Title" xml:space="preserve"><value>キーボード ショートカット</value></data>
+  <data name="Details.Program" xml:space="preserve"><value>プログラム</value></data>
+  <data name="Details.CommandLine" xml:space="preserve"><value>コマンド ライン</value></data>
+  <data name="Details.LastError" xml:space="preserve"><value>前回のエラー</value></data>
+  <data name="Details.DependsOn" xml:space="preserve"><value>依存先</value></data>
+  <data name="Details.NeededBy" xml:space="preserve"><value>依存元</value></data>
+  <data name="Details.History.Title" xml:space="preserve"><value>履歴</value></data>
+  <data name="Details.History.Reload" xml:space="preserve"><value>更新</value></data>
+  <data name="Details.History.ExportCsv" xml:space="preserve"><value>CSV をエクスポート</value></data>
+  <data name="Details.History.Copy" xml:space="preserve"><value>コピー</value></data>
+  <data name="Details.History.ExportTitle" xml:space="preserve"><value>履歴をエクスポート</value></data>
+  <data name="Details.History.Empty" xml:space="preserve"><value>この期間の記録はありません。</value></data>
+  <data name="Details.History.Unavailable" xml:space="preserve"><value>履歴を読み取れませんでした: {0}</value></data>
+  <data name="Details.Period.Today" xml:space="preserve"><value>今日</value></data>
+  <data name="Details.Period.LastSevenDays" xml:space="preserve"><value>過去 7 日間</value></data>
+  <data name="Details.Period.LastThirtyDays" xml:space="preserve"><value>過去 30 日間</value></data>
+  <data name="Details.Period.Everything" xml:space="preserve"><value>全期間</value></data>
+  <data name="Event.Started" xml:space="preserve"><value>開始</value></data>
+  <data name="Event.Stopped" xml:space="preserve"><value>停止</value></data>
+  <data name="Event.StateChanged" xml:space="preserve"><value>状態の変更</value></data>
+  <data name="Event.Crashed" xml:space="preserve"><value>予期しない停止</value></data>
+  <data name="Event.EndedWithError" xml:space="preserve"><value>エラーで停止</value></data>
+  <data name="Event.CouldNotStart" xml:space="preserve"><value>開始に失敗</value></data>
+  <data name="Event.DidNotAnswer" xml:space="preserve"><value>応答のタイムアウト</value></data>
+  <data name="Event.CouldNotLogOn" xml:space="preserve"><value>アカウントのログオンに失敗</value></data>
+  <data name="Event.RecoveryFailed" xml:space="preserve"><value>回復に失敗</value></data>
+  <data name="Event.StartupChanged" xml:space="preserve"><value>スタートアップの種類の変更</value></data>
+  <data name="Event.Installed" xml:space="preserve"><value>インストール</value></data>
+  <data name="Event.Detail.NeedsFormat" xml:space="preserve"><value>'{0}' が必要です。</value></data>
+  <data name="Event.Detail.AccountFormat" xml:space="preserve"><value>アカウント: {0}。</value></data>
+  <data name="Event.Detail.CrashFormat" xml:space="preserve"><value>{0} 回目のエラー。</value></data>
+  <data name="Event.Detail.WaitedFormat" xml:space="preserve"><value>Windows は {0} 秒間待機しました。</value></data>
+  <data name="Event.Detail.ChangedFormat" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="Editor.TitleFormat" xml:space="preserve"><value>スタートアップと回復: {0}</value></data>
+  <data name="Editor.PerUserNote" xml:space="preserve"><value>これは、サインイン中のユーザー用に作成されたサービスのコピーです。ここでの変更は、次回のサインイン後に失われます。</value></data>
+  <data name="Editor.Error.ProgramMissing" xml:space="preserve"><value>Windows で実行するプログラムを入力してください。</value></data>
+  <data name="Recovery.Title" xml:space="preserve"><value>サービスのエラー時の動作</value></data>
+  <data name="Recovery.Description" xml:space="preserve"><value>サービスが予期せず終了したときに Windows が行う操作です。</value></data>
+  <data name="Recovery.First" xml:space="preserve"><value>最初のエラー</value></data>
+  <data name="Recovery.Second" xml:space="preserve"><value>次のエラー</value></data>
+  <data name="Recovery.Later" xml:space="preserve"><value>その後のエラー</value></data>
+  <data name="Recovery.Action.Nothing" xml:space="preserve"><value>何もしない</value></data>
+  <data name="Recovery.Action.RestartService" xml:space="preserve"><value>サービスを再起動する</value></data>
+  <data name="Recovery.Action.RunProgram" xml:space="preserve"><value>プログラムを実行する</value></data>
+  <data name="Recovery.Action.RestartComputer" xml:space="preserve"><value>コンピューターを再起動する</value></data>
+  <data name="Recovery.Action.RestartInOwnProcess" xml:space="preserve"><value>サービスを独自のプロセスで再起動する</value></data>
+  <data name="Recovery.RestartDelay" xml:space="preserve"><value>サービスを再起動するまでの時間 (分)</value></data>
+  <data name="Recovery.Program" xml:space="preserve"><value>実行するプログラム</value></data>
+  <data name="Recovery.ProgramPlaceholder" xml:space="preserve"><value>例: "C:\Tools\alert.exe" /service</value></data>
+  <data name="Recovery.ForgetAfter" xml:space="preserve"><value>エラー カウントをリセットするまでの日数</value></data>
+  <data name="Recovery.Never" xml:space="preserve"><value>リセットしない</value></data>
+  <data name="Recovery.AlsoAfterErrors" xml:space="preserve"><value>クラッシュしたときだけでなく、サービスがエラーで停止したときにも実行する</value></data>
+  <data name="Dashboard.Total.Title" xml:space="preserve"><value>サービス</value></data>
+  <data name="Dashboard.Total.NoteFormat" xml:space="preserve"><value>実行中 {0}、それ以外 {1}</value></data>
+  <data name="Dashboard.NotRunning.Title" xml:space="preserve"><value>停止中の自動サービス</value></data>
+  <data name="Dashboard.NotRunning.Note" xml:space="preserve"><value>自動開始ですが停止しています</value></data>
+  <data name="Dashboard.Pinned.Title" xml:space="preserve"><value>ピン留めしたサービス</value></data>
+  <data name="Dashboard.Pinned.ValueFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Dashboard.Pinned.None" xml:space="preserve"><value>ピン留めなし</value></data>
+  <data name="Dashboard.Pinned.AllRunning" xml:space="preserve"><value>すべて実行中です</value></data>
+  <data name="Dashboard.Pinned.SomeStopped" xml:space="preserve"><value>実行中です</value></data>
+  <data name="Dashboard.Problems.Title" xml:space="preserve"><value>過去 7 日間の問題</value></data>
+  <data name="Dashboard.Problems.NoteFormat" xml:space="preserve"><value>影響を受けたサービス: {0}</value></data>
+  <data name="Dashboard.Log.Title" xml:space="preserve"><value>過去 7 日間の出来事</value></data>
+  <data name="Dashboard.Log.Empty" xml:space="preserve"><value>過去 7 日間に該当する記録はありません。</value></data>
+  <data name="Dashboard.Filter.All" xml:space="preserve"><value>すべて</value></data>
+  <data name="Dashboard.Filter.Problems" xml:space="preserve"><value>問題</value></data>
+  <data name="Dashboard.Filter.Changes" xml:space="preserve"><value>変更</value></data>
+  <data name="Dialog.Common.OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog.Common.Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Dialog.Common.Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Dialog.Common.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Dialog.Common.Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Dialog.Common.Later" xml:space="preserve"><value>後で</value></data>
+  <data name="Dialog.Common.On" xml:space="preserve"><value>オン</value></data>
+  <data name="Dialog.Common.Off" xml:space="preserve"><value>オフ</value></data>
+  <data name="Dialog.Error.Title" xml:space="preserve"><value>エラー</value></data>
+  <data name="Dialog.Stop.Title" xml:space="preserve"><value>サービスの停止</value></data>
+  <data name="Dialog.Stop.OneFormat" xml:space="preserve"><value>'{0}' を停止しますか?</value></data>
+  <data name="Dialog.Stop.SeveralFormat" xml:space="preserve"><value>{0} 個のサービスを停止しますか?</value></data>
+  <data name="Dialog.Stop.Also" xml:space="preserve"><value>次の実行中のサービスはこれに依存しているため、同時に停止されます:</value></data>
+  <data name="Dialog.Stop.Confirm" xml:space="preserve"><value>停止</value></data>
+  <data name="Dialog.Restart.Title" xml:space="preserve"><value>サービスの再起動</value></data>
+  <data name="Dialog.Restart.OneFormat" xml:space="preserve"><value>'{0}' を再起動しますか?</value></data>
+  <data name="Dialog.Restart.SeveralFormat" xml:space="preserve"><value>{0} 個のサービスを再起動しますか?</value></data>
+  <data name="Dialog.Restart.Also" xml:space="preserve"><value>次の実行中のサービスはこれに依存しているため、同時に再起動されます:</value></data>
+  <data name="Dialog.Restart.Confirm" xml:space="preserve"><value>再起動</value></data>
+  <data name="Dialog.Disable.Title" xml:space="preserve"><value>サービスの無効化</value></data>
+  <data name="Dialog.Disable.OneFormat" xml:space="preserve"><value>'{0}' を無効にしますか? 無効にすると、Windows を含め、どこからも開始できなくなります。実行中の場合は、停止するまで動作し続けます。</value></data>
+  <data name="Dialog.Disable.SeveralFormat" xml:space="preserve"><value>{0} 個のサービスを無効にしますか? 無効にすると、Windows を含め、どこからも開始できなくなります。実行中のサービスは、停止するまで動作し続けます。</value></data>
+  <data name="Dialog.Disable.Confirm" xml:space="preserve"><value>無効にする</value></data>
+  <data name="Dialog.AndMoreFormat" xml:space="preserve"><value>ほか {0} 個</value></data>
+  <data name="Dialog.Crash.Title" xml:space="preserve"><value>問題が発生しました</value></data>
+  <data name="Dialog.Crash.Message" xml:space="preserve"><value>アプリで処理できないエラーが発生しました。以下の詳細はクラッシュ ログにも記録されています。問題を報告する際は、この詳細を添えてください。</value></data>
+  <data name="Dialog.Crash.Copy" xml:space="preserve"><value>クリップボードにコピー</value></data>
+  <data name="Dialog.UpdateAvailable.Title" xml:space="preserve"><value>アップデートが利用可能です</value></data>
+  <data name="Dialog.UpdateAvailable.ContentFormat" xml:space="preserve"><value>バージョン {0} がダウンロードされ、インストールの準備が整いました。
+今すぐ再起動してアップデートを適用しますか?</value></data>
+  <data name="Dialog.UpdateAvailable.NeedsAdministrator" xml:space="preserve"><value>アプリはすべてのユーザー向けにインストールされているため、Windows が管理者権限を求めます。</value></data>
+  <data name="Dialog.UpdateAvailable.RestartNow" xml:space="preserve"><value>今すぐ再起動</value></data>
+  <data name="Dialog.Next" xml:space="preserve"><value>次へ</value></data>
+  <data name="Dialog.GetStarted" xml:space="preserve"><value>開始する</value></data>
+  <data name="Clipboard.Busy" xml:space="preserve"><value>コピーできませんでした。別のプログラムがクリップボードを使用しています。しばらくしてから、もう一度お試しください。</value></data>
+  <data name="File.AllFiles" xml:space="preserve"><value>すべてのファイル</value></data>
+  <data name="File.WriteFailedFormat" xml:space="preserve"><value>ファイルを書き込めませんでした: {0}</value></data>
+  <data name="Tour.Title" xml:space="preserve"><value>FluentServices へようこそ</value></data>
+  <data name="Tour.Back" xml:space="preserve"><value>戻る</value></data>
+  <data name="Tour.Welcome.Title" xml:space="preserve"><value>Windows のサービスをひとつの場所で</value></data>
+  <data name="Tour.Welcome.Body" xml:space="preserve"><value>FluentServices は、Windows のサービスをモダンな画面で操作するためのアプリです。サービスとは、誰もサインインしていないときもバックグラウンドで動作するプログラムです。表示されるのは、Windows 標準の管理コンソールと同じサービスです。</value></data>
+  <data name="Tour.Control.Title" xml:space="preserve"><value>開始、停止、再起動</value></data>
+  <data name="Tour.Control.Body" xml:space="preserve"><value>各行のボタンで操作できます。実行中の別のサービスが依存している場合は、停止する前にその名前を表示し、再起動するときは依存サービスも元に戻します。スタートアップの種類などは、サービスを右クリックして変更できます。</value></data>
+  <data name="Tour.Pin.Title" xml:space="preserve"><value>大切なサービスをピン留めする</value></data>
+  <data name="Tour.Pin.Body" xml:space="preserve"><value>重要なサービスをピン留めしておくと、アプリの実行中に、そのサービスが勝手に停止したときに通知します。システム トレイのアイコンには停止しているサービスの数が表示され、そこから開始や停止もできます。</value></data>
+  <data name="Tour.History.Title" xml:space="preserve"><value>何が起きたかを確認する</value></data>
+  <data name="Tour.History.Body" xml:space="preserve"><value>サービスを選択すると、そのプログラム、依存関係、そして Windows が記録した開始、停止、エラーの履歴を確認できます。ダッシュボードでは、すべてのサービスの状況をまとめて確認できます。</value></data>
+  <data name="Tour.Admin.Title" xml:space="preserve"><value>管理者権限は必要なときだけ</value></data>
+  <data name="Tour.Admin.Body" xml:space="preserve"><value>閲覧に特別な権限は必要ありません。サービスを変更するときは、その操作に限って Windows が管理者権限を求めます。確認の回数を減らすには、ツール バーのメニューで「管理者として再起動」を選択してください。</value></data>
+  <data name="Tour.Settings.Title" xml:space="preserve"><value>自分好みに設定する</value></data>
+  <data name="Tour.Settings.Body" xml:space="preserve"><value>設定では、テーマや言語、通知の内容、Windows の起動時にアプリを起動するかどうかなどを選べます。アプリは起動時にアップデートを確認します。このツアーは、設定の「バージョン情報」からいつでも表示できます。</value></data>
+  <data name="Tray.Open" xml:space="preserve"><value>FluentServices を開く</value></data>
+  <data name="Tray.NewWindow" xml:space="preserve"><value>新しいウィンドウ</value></data>
+  <data name="Tray.ExitAll" xml:space="preserve"><value>終了</value></data>
+  <data name="Tray.ShowWindowFormat" xml:space="preserve"><value>{0} を表示</value></data>
+  <data name="Tray.CloseWindowFormat" xml:space="preserve"><value>{0} を閉じる</value></data>
+  <data name="Tray.ShowInList" xml:space="preserve"><value>一覧で表示</value></data>
+  <data name="Tray.NothingPinned" xml:space="preserve"><value>ピン留めしたサービスはありません</value></data>
+  <data name="Tray.NotRunningFormat" xml:space="preserve"><value>停止中: {0}</value></data>
+  <data name="Toast.HiddenToTray.Title" xml:space="preserve"><value>FluentServices は引き続き実行中です</value></data>
+  <data name="Toast.HiddenToTray.Body" xml:space="preserve"><value>ウィンドウはシステム トレイに隠れています。そこにあるアプリのアイコンを選択すると元に戻ります。</value></data>
+  <data name="Toast.ServiceStopped.Title" xml:space="preserve"><value>サービスが停止しました: {0}</value></data>
+  <data name="Toast.ServiceStopped.Body" xml:space="preserve"><value>このアプリからの操作ではありません。Windows の記録は、サービスの詳細で確認できます。</value></data>
+  <data name="Toast.ServiceRunsAgain.Title" xml:space="preserve"><value>再び実行中です: {0}</value></data>
+  <data name="Toast.ServiceRunsAgain.Body" xml:space="preserve"><value>サービスが再び開始されました。</value></data>
+  <data name="Shortcuts.Search" xml:space="preserve"><value>検索</value></data>
+  <data name="Shortcuts.Start" xml:space="preserve"><value>選択したサービスを開始</value></data>
+  <data name="Shortcuts.Stop" xml:space="preserve"><value>選択したサービスを停止</value></data>
+  <data name="Shortcuts.Restart" xml:space="preserve"><value>選択したサービスを再起動</value></data>
+  <data name="Shortcuts.Edit" xml:space="preserve"><value>選択したサービスのスタートアップと回復を変更</value></data>
+  <data name="Shortcuts.Pin" xml:space="preserve"><value>選択したサービスのピン留めを切り替え</value></data>
+  <data name="Shortcuts.Refresh" xml:space="preserve"><value>一覧を更新</value></data>
+  <data name="Shortcuts.Help" xml:space="preserve"><value>この一覧を表示</value></data>
+  <data name="Shortcuts.Key.Ctrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="Shortcuts.Key.Shift" xml:space="preserve"><value>Shift</value></data>
+  <data name="Shortcuts.Key.Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="App.WindowTitle" xml:space="preserve"><value>FluentServices</value></data>
+  <data name="App.WindowTitleSuffixFormat" xml:space="preserve"><value>ウィンドウ {0}</value></data>
+  <data name="Text.DetailFormat" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Text.ListSeparator" xml:space="preserve"><value>、</value></data>
+  <data name="WhatsNew.TitleFormat" xml:space="preserve"><value>バージョン {0} の新機能</value></data>
+  <data name="WhatsNew.ViewRelease" xml:space="preserve"><value>GitHub でこのリリースを表示</value></data>
+  <data name="Settings.Notif.Pinned.Title" xml:space="preserve"><value>ピン留めしたサービス</value></data>
+  <data name="Settings.Notif.Pinned.Desc" xml:space="preserve"><value>ピン留めしたサービスが勝手に停止したとき、および再び実行されたときに通知します。</value></data>
+  <data name="Settings.Adv.Confirm.Title" xml:space="preserve"><value>停止前に確認</value></data>
+  <data name="Settings.Adv.Confirm.Desc" xml:space="preserve"><value>サービスを停止、再起動、または無効にする前に確認します。実行中の別のサービスが依存している場合は、常に確認します。</value></data>
+  <data name="Settings.Sys.Tray.Desc" xml:space="preserve"><value>ウィンドウを閉じるとシステム トレイに隠し、アプリを実行したままにして、ピン留めしたサービスを見守ります。</value></data>
+  <data name="Settings.Data.Delete.Desc" xml:space="preserve"><value>設定、ピン留め、ログをこのコンピューターから削除します。アプリをアンインストールしても、これらは残ります。</value></data>
+  <data name="Settings.Data.Delete.Confirm.Content" xml:space="preserve"><value>設定、ピン留め、ログをこのコンピューターから削除し、アプリを終了します。アプリは Windows の起動時に開始されなくなります。サービス自体は変更されません。</value></data>
+  <data name="Settings.About.Update.Unavailable" xml:space="preserve"><value>このアプリは自動的に更新できません。GitHub から最新バージョンをダウンロードしてください。</value></data>
+  <data name="Settings.Section.Appearance" xml:space="preserve"><value>外観</value></data>
+  <data name="Settings.Section.Notifications" xml:space="preserve"><value>通知</value></data>
+  <data name="Settings.Section.System" xml:space="preserve"><value>システム</value></data>
+  <data name="Settings.Section.Advanced" xml:space="preserve"><value>詳細設定</value></data>
+  <data name="Settings.Section.Data" xml:space="preserve"><value>データ</value></data>
+  <data name="Settings.Section.About" xml:space="preserve"><value>バージョン情報</value></data>
+  <data name="Settings.Appearance.Language.Title" xml:space="preserve"><value>言語</value></data>
+  <data name="Settings.Appearance.Language.Description" xml:space="preserve"><value>アプリの表示言語を選択してください。</value></data>
+  <data name="Settings.Export.Success.Title" xml:space="preserve"><value>エクスポート成功</value></data>
+  <data name="Settings.Export.Success.ContentFormat" xml:space="preserve"><value>設定を以下にエクスポートしました:
+{0}</value></data>
+  <data name="Settings.Export.Failed.Title" xml:space="preserve"><value>エクスポート失敗</value></data>
+  <data name="Settings.Import.Success.Title" xml:space="preserve"><value>インポート成功</value></data>
+  <data name="Settings.Import.Success.Content" xml:space="preserve"><value>設定を復元しました。</value></data>
+  <data name="Settings.Import.Failed.Title" xml:space="preserve"><value>インポート失敗</value></data>
+  <data name="Settings.WhatsNew.Title" xml:space="preserve"><value>新機能</value></data>
+  <data name="Settings.WhatsNew.FetchFailed" xml:space="preserve"><value>GitHub からリリース ノートを取得できませんでした。インターネット接続を確認するか、プロジェクトのリリース ページでご覧ください。</value></data>
+  <data name="Settings.UpdateError.ContentFormat" xml:space="preserve"><value>アップデートの確認中にエラーが発生しました:
+{0}</value></data>
+  <data name="Settings.UpToDate.Content" xml:space="preserve"><value>既に最新バージョンを実行しています。</value></data>
+  <data name="Settings.Appearance.Theme.Title" xml:space="preserve"><value>アプリのテーマ</value></data>
+  <data name="Settings.Appearance.Theme.Description" xml:space="preserve"><value>ライトまたはダークを選択するか、Windows の設定を使用します。</value></data>
+  <data name="Settings.Appearance.Mica.Title" xml:space="preserve"><value>Mica 効果</value></data>
+  <data name="Settings.Appearance.Mica.Description" xml:space="preserve"><value>半透明の背景素材 Mica を適用します。</value></data>
+  <data name="Settings.Appearance.Oled.Title" xml:space="preserve"><value>OLED モード</value></data>
+  <data name="Settings.Appearance.Oled.Description" xml:space="preserve"><value>OLED ディスプレイで電力を節約するため、背景を純粋な黒にします。ダーク テーマが必要です。</value></data>
+  <data name="Settings.Sys.Startup.Title" xml:space="preserve"><value>Windows の起動時に開始</value></data>
+  <data name="Settings.Sys.Startup.Desc" xml:space="preserve"><value>Windows へのサインイン時にアプリを自動的に起動します。</value></data>
+  <data name="Settings.Sys.Tray.Title" xml:space="preserve"><value>閉じたときにトレイに格納</value></data>
+  <data name="Settings.Sys.Smooth.Title" xml:space="preserve"><value>スムーズ スクロール</value></data>
+  <data name="Settings.Sys.Smooth.Desc" xml:space="preserve"><value>アプリ全体で慣性スクロールを有効にします。</value></data>
+  <data name="Settings.Adv.Logging.Title" xml:space="preserve"><value>アプリのログ記録</value></data>
+  <data name="Settings.Adv.Logging.Desc" xml:space="preserve"><value>トラブルシューティングのため、アプリの動作と発生したエラーをログ ファイルに記録します。クラッシュは常に記録されます。</value></data>
+  <data name="Settings.Adv.SepLogs.Title" xml:space="preserve"><value>ログ ファイルを分ける</value></data>
+  <data name="Settings.Adv.SepLogs.Desc" xml:space="preserve"><value>エラーをメイン ログではなく専用のファイルに記録します。</value></data>
+  <data name="Settings.Adv.OpenLog" xml:space="preserve"><value>アプリ ログ</value></data>
+  <data name="Settings.Adv.ErrorLog" xml:space="preserve"><value>エラー ログ</value></data>
+  <data name="Settings.Adv.CrashLog" xml:space="preserve"><value>クラッシュ ログ</value></data>
+  <data name="Settings.Data.Export.Title" xml:space="preserve"><value>設定のエクスポート</value></data>
+  <data name="Settings.Data.Export.Desc" xml:space="preserve"><value>現在の設定を JSON ファイルに保存します。</value></data>
+  <data name="Settings.Data.ExportBtn" xml:space="preserve"><value>エクスポート...</value></data>
+  <data name="Settings.Data.Import.Title" xml:space="preserve"><value>設定のインポート</value></data>
+  <data name="Settings.Data.Import.Desc" xml:space="preserve"><value>以前エクスポートしたファイルから設定を復元します。</value></data>
+  <data name="Settings.Data.ImportBtn" xml:space="preserve"><value>インポート...</value></data>
+  <data name="Settings.About.Update.Title" xml:space="preserve"><value>アップデートを確認</value></data>
+  <data name="Settings.About.Update.Desc" xml:space="preserve"><value>新しいバージョンが利用可能か確認します。</value></data>
+  <data name="Settings.About.CheckBtn" xml:space="preserve"><value>確認</value></data>
+  <data name="Settings.About.Onboard.Title" xml:space="preserve"><value>ウェルカム ツアー</value></data>
+  <data name="Settings.About.Onboard.Desc" xml:space="preserve"><value>初回起動時のツアーをもう一度表示します。</value></data>
+  <data name="Settings.About.VersionFormat" xml:space="preserve"><value>バージョン {0}</value></data>
+  <data name="Settings.Theme.Light" xml:space="preserve"><value>ライト</value></data>
+  <data name="Settings.Theme.Dark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Settings.Theme.System" xml:space="preserve"><value>Windows の設定を使用</value></data>
+  <data name="Settings.UpdateApplyFailed.Content" xml:space="preserve"><value>アップデートをインストールできませんでした。詳細はログを確認するか、後でもう一度お試しください。</value></data>
+  <data name="Settings.Appearance.Language.Windows" xml:space="preserve"><value>Windows の言語を使用</value></data>
+  <data name="Settings.Sys.Startup.Failed" xml:space="preserve"><value>Windows が変更を受け付けませんでした。スタートアップの設定は組織によって管理されている可能性があります。</value></data>
+  <data name="Settings.Sys.MinimizeToTray.Title" xml:space="preserve"><value>最小化したときもトレイに格納</value></data>
+  <data name="Settings.Sys.MinimizeToTray.Desc" xml:space="preserve"><value>ウィンドウを最小化したときもシステム トレイに隠します。</value></data>
+  <data name="Settings.Adv.OpenLogDesc" xml:space="preserve"><value>アプリの動作と警告の記録です。</value></data>
+  <data name="Settings.Adv.ErrorLogDesc" xml:space="preserve"><value>失敗した処理の記録です。</value></data>
+  <data name="Settings.Adv.CrashLogDesc" xml:space="preserve"><value>アプリが処理できなかった予期しないエラーの記録です。</value></data>
+  <data name="Settings.Adv.DataFolder.Title" xml:space="preserve"><value>データ フォルダー</value></data>
+  <data name="Settings.Adv.DataFolder.Desc" xml:space="preserve"><value>アプリの設定、ログ ファイル、その他のデータがあるフォルダーを開きます。</value></data>
+  <data name="Settings.Adv.Logs.Empty" xml:space="preserve"><value>このログにはまだ何も記録されていません。</value></data>
+  <data name="Settings.Data.FileType" xml:space="preserve"><value>設定ファイル</value></data>
+  <data name="Settings.Export.Failed.ContentFormat" xml:space="preserve"><value>設定を次の場所に書き込めませんでした:
+{0}
+
+{1}</value></data>
+  <data name="Settings.Import.Failed.ContentFormat" xml:space="preserve"><value>ファイルを読み取れませんでした:
+{0}
+
+{1}</value></data>
+  <data name="Settings.Import.Failed.NotSettingsFormat" xml:space="preserve"><value>このファイルには FluentServices の設定が含まれていません:
+{0}</value></data>
+  <data name="Settings.OpenFailedFormat" xml:space="preserve"><value>Windows で次の項目を開けませんでした:
+{0}</value></data>
+  <data name="Settings.About.ReleaseNotes.Desc" xml:space="preserve"><value>このバージョンの変更点を表示します。</value></data>
+  <data name="Settings.About.Update.Checking" xml:space="preserve"><value>アップデートを確認しています...</value></data>
+  <data name="Settings.About.Update.ReadyFormat" xml:space="preserve"><value>バージョン {0} をダウンロードしました。アプリの再起動に同意するとインストールされます。後回しにした場合は、次回の起動時にもう一度確認します。</value></data>
+  <data name="Settings.About.Repository.Title" xml:space="preserve"><value>GitHub のソース コード</value></data>
+  <data name="Settings.About.Repository.Desc" xml:space="preserve"><value>FluentServices はオープン ソースです。ソース コードを確認したり、新しいリリースを入手したりできます。</value></data>
+  <data name="Settings.About.Issue.Title" xml:space="preserve"><value>問題を報告</value></data>
+  <data name="Settings.About.Issue.Desc" xml:space="preserve"><value>不具合の報告や改善の提案ができます。</value></data>
+  <data name="Settings.Data.Delete.Title" xml:space="preserve"><value>アプリ データの削除</value></data>
+  <data name="Settings.Data.DeleteBtn" xml:space="preserve"><value>削除...</value></data>
+  <data name="Settings.Data.Delete.Confirm.Title" xml:space="preserve"><value>アプリのデータを削除しますか?</value></data>
+</root>
