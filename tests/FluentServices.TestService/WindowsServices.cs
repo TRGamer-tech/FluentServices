@@ -88,6 +88,17 @@ public sealed partial class WindowsServices : IDisposable
     /// <summary>What Windows does when it fails, as sc.exe prints that, e.g. "RESTART -- Delay = 60000 milliseconds."</summary>
     public static string RecoveryOf(string name) => Require(["qfailure", name]) + Require(["qfailureflag", name]);
 
+    /// <summary>
+    /// Sets what Windows does when the service fails: restart it after the first failure and the
+    /// second, run a program after every later one, and count anew after a day.
+    /// </summary>
+    public static void SetRecovery(string name)
+    {
+        // The program is one that ends at once: a service that a test lets crash three times runs it for real.
+        Require(["failure", name, "reset=", "86400", "actions=", "restart/60000/restart/60000/run/0", "command=", @"C:\Windows\System32\cmd.exe /c exit 0"]);
+        Require(["failureflag", name, "1"]);
+    }
+
     /// <summary>Starts the service from outside the code under test, and waits until it runs.</summary>
     /// <param name="told">What it is to do this one time, see <see cref="Does"/>.</param>
     public static void Start(string name, params string[] told)
