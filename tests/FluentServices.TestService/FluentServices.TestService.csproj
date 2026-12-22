@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- A service for the tests, and what installs it. Both test projects refer to this one, so they have the program next to them. -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <RootNamespace>FluentServices.TestService</RootNamespace>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <IsPackable>false</IsPackable>
+        <!-- What the app shows as the maker of the program. -->
+        <Company>TRGamer-tech</Company>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.15" />
+    </ItemGroup>
+
+</Project>

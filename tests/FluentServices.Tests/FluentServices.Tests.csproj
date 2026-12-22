@@ -23,6 +23,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\src\FluentServices.Core\FluentServices.Core.csproj" />
+        <ProjectReference Include="..\FluentServices.TestService\FluentServices.TestService.csproj" />
     </ItemGroup>
 
     <!-- The Setup's helper is a program for the .NET Framework. Its logic is tested here as source. -->
