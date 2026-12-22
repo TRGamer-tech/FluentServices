@@ -194,7 +194,7 @@ public sealed class ServiceTests : IDisposable
         Assert.Equal("Automatic", app.Require("DetailsStartup").Name);
         Assert.Equal("Local System", app.Require("DetailsAccount").Name);
         Assert.Equal(WindowsServices.ProgramFile, app.Require("DetailsProgram").Name, ignoreCase: true);
-        Assert.True(app.FindByName("Comes first", ControlType.Text) != null, "The details do not name the service that this one depends on.");
+        Assert.True(app.FindByName("Comes first (Running)", ControlType.Text) != null, "The details do not name the service that this one depends on, with what it is doing.");
         Assert.True(app.Find("DetailsStopButton", 500) is null, "The details offer to stop a service that does not run.");
 
         // The log is a moment behind what happens.

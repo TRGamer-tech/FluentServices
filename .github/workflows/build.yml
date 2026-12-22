@@ -115,14 +115,14 @@ jobs:
             Set-ItemProperty -Path $setting.Key -Name $setting.Name -Value $setting.Value -Type DWord
           }
 
-      # The tests that run the app without administrator rights have it ask for them. Nobody is there
-      # to answer, so Windows is told to grant them at once, which a build machine can afford.
+      # Some tests run the app as an administrator whose programs have to ask for the rights. Nobody is
+      # there to answer, so Windows is told to grant them at once, which a build machine can afford.
       - name: Let Windows grant administrator rights without asking
         shell: pwsh
         run: |
           $policies = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
           Set-ItemProperty -Path $policies -Name ConsentPromptBehaviorAdmin -Value 0 -Type DWord
-          Get-ItemProperty -Path $policies | Format-List EnableLUA, ConsentPromptBehaviorAdmin, FilterAdministratorToken
+          Get-ItemProperty -Path $policies | Format-List EnableLUA, ConsentPromptBehaviorAdmin
 
       - name: Run UI tests
         env:
@@ -130,6 +130,8 @@ jobs:
           FS_UI_ARTIFACTS: ${{ github.workspace }}\ui-artifacts
           # A fresh runner can show Windows' first sign-in screens on top of everything.
           FS_UI_CLOSE_COVERING_WINDOWS: 1
+          # The account of the runner is the one that has administrator rights all the time, so some tests make another.
+          FS_UI_MAKE_ACCOUNT: 1
           # The pictures of the README need more room than the screen of the ARM64 runner has.
           FS_README_SCREENSHOTS: ${{ matrix.platform == 'x64' && '1' || '0' }}
           # The tests that change the display scaling need the room of the larger screen, which only the x64 runner has.

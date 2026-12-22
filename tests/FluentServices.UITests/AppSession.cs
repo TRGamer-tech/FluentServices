@@ -97,14 +97,20 @@ public sealed class AppSession : IDisposable
     /// </summary>
     /// <param name="scenario">Names the folder the screenshots go to.</param>
     /// <param name="settingsJson">Content of settings.json to start with; by default <see cref="FirstRunDone"/>, which skips the first-run dialogs.</param>
-    public static AppSession Launch(string scenario, string? settingsJson = null) =>
-        Launch(scenario, settingsJson, data => Application.Launch(StartInfo(data)));
+    public static AppSession Launch(string scenario, string? settingsJson = null)
+    {
+        string data = NewDataFolder(settingsJson ?? FirstRunDone());
+        return Launch(scenario, data, () => Application.Launch(StartInfo(data)));
+    }
 
-    /// <summary>The same without administrator rights, see <see cref="LimitedRights"/>.</summary>
-    public static AppSession LaunchWithLimitedRights(string scenario, string? settingsJson = null) =>
-        Launch(scenario, settingsJson, data => Application.Attach(LimitedRights.StartApp(ExePath, DataFolderVariable, data)));
+    /// <summary>The same as another user and without administrator rights.</summary>
+    internal static AppSession LaunchAs(LimitedRights user, string scenario)
+    {
+        string data = LimitedRights.NewDataFolder(FirstRunDone());
+        return Launch(scenario, data, () => Application.Attach(user.StartApp(ExePath, DataFolderVariable, data)));
+    }
 
-    private static AppSession Launch(string scenario, string? settingsJson, Func<string, Application> start)
+    private static AppSession Launch(string scenario, string data, Func<Application> start)
     {
         string artifacts = Path.Combine(
             Environment.GetEnvironmentVariable("FS_UI_ARTIFACTS") ?? Path.Combine(AppContext.BaseDirectory, "artifacts"),
@@ -115,9 +121,7 @@ public sealed class AppSession : IDisposable
         // crashed and is still being written to a dump, would answer this start instead.
         EndRunningCopies();
 
-        string data = NewDataFolder(settingsJson ?? FirstRunDone());
-
-        Application app = start(data);
+        Application app = start();
         var automation = new UIA3Automation();
         try
         {

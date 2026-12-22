@@ -51,6 +51,7 @@ public static class AutomationExtensions
     {
         if (element.Patterns.Invoke.IsSupported) element.Patterns.Invoke.Pattern.Invoke();
         else if (element.Patterns.SelectionItem.IsSupported) element.Patterns.SelectionItem.Pattern.Select();
+        else if (element.Patterns.Toggle.IsSupported) element.Patterns.Toggle.Pattern.Toggle(); // a menu item with a mark
         else element.Click();
     }
 

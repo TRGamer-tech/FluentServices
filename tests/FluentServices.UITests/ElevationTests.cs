@@ -20,11 +20,11 @@ public sealed class ElevationTests : IDisposable
     [SkippableFact]
     public void AChange_IsCarriedOutWithTheRightsForIt_AndTheAppGetsToKnowHowItWent()
     {
-        LimitedRights.SkipUnlessWindowsGrantsMoreWithoutAsking();
+        using var user = new LimitedRights();
         string name = _windows.Create("Needs an administrator");
         string dependent = _windows.Create(new ServiceSetup("Depends on the administrator") { DependsOn = [name] });
         _windows.Create(new ServiceSetup("Fails for everybody") { Told = [Does.FailToStart(error: 2)] });
-        using var app = AppSession.LaunchWithLimitedRights("limited-rights");
+        using var app = AppSession.LaunchAs(user, "limited-rights");
         app.Require("MoreButton").Press();
         Assert.True(app.Find("RestartElevatedButton", 10000) != null, "The app does not offer to restart as administrator, so it seems to run as one.");
         app.Snapshot("menu");
@@ -65,17 +65,17 @@ public sealed class ElevationTests : IDisposable
     [SkippableFact]
     public void TheCommandLine_ReadsEverythingWithoutTheRights_AndSaysWhenItNeedsThem()
     {
-        LimitedRights.SkipUnlessWindowsGrantsMoreWithoutAsking();
+        using var user = new LimitedRights();
         string name = _windows.Create("Is only looked at");
 
-        var (listed, services) = LimitedRights.RunCommand(AppSession.ExePath, "--list");
+        var (listed, services) = user.RunCommand(AppSession.ExePath, "--list");
         Assert.Equal(0, listed);
         using var json = System.Text.Json.JsonDocument.Parse(services);
         Assert.True(json.RootElement.GetArrayLength() > 50, "Windows has more services than that: " + services);
         System.Text.Json.JsonElement service = json.RootElement.EnumerateArray().Single(service => service.GetProperty("Name").GetString() == name);
         Assert.Equal("Manual", service.GetProperty("StartupType").GetString());
 
-        var (started, answer) = LimitedRights.RunCommand(AppSession.ExePath, "--start", name);
+        var (started, answer) = user.RunCommand(AppSession.ExePath, "--start", name);
         Assert.Equal(1, started);
         Assert.Contains($"Access denied: {name}. Run the command as administrator.", answer);
         Assert.Equal("STOPPED", WindowsServices.StateOf(name));
