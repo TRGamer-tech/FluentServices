@@ -56,7 +56,7 @@ public sealed class DisplayScalingTests : IDisposable
         SetOrSkip(scaling, 100);
         using var windows = new WindowsServices();
         var down = new System.Text.Json.Nodes.JsonArray();
-        for (int number = 1; number <= 10; number++) down.Add(windows.Create(new ServiceSetup($"Is down {number}") { Start = "auto" }));
+        for (int number = 1; number <= 10; number++) down.Add(windows.Create(new ServiceSetup($"Is down {number}") { Start = "auto", HasRun = true }));
         using var app = AppSession.Launch("scaling-icon", AppSession.FirstRunDone(("ShowNotifications", false), ("HasSeenTrayHint", true), ("PinnedServices", down)));
         app.Window.Close();
         Assert.True(AppSession.Eventually(() => !app.IsWindowVisible), "Closing did not hide the window.");

@@ -24,6 +24,12 @@ public sealed record ServiceStatus(string Name, string DisplayName, ServiceState
     public int OwnExitCode { get; init; }
 
     /// <summary>
+    /// True for a service that nothing has tried to start yet while Windows itself has only just
+    /// started. It may still get round to it: the delayed ones come minutes after all the others.
+    /// </summary>
+    public bool IsYetToStart { get; init; }
+
+    /// <summary>
     /// True for the copy of a service that Windows makes for each user who signs in. Its name ends
     /// in an underscore and a number that is another one after the next sign-in.
     /// </summary>

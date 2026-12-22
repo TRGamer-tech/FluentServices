@@ -45,11 +45,11 @@ public sealed class FakeServiceStore : IServiceStore
 
     public FakeServiceStore Add(string name, ServiceState state = ServiceState.Running, StartupType startup = StartupType.Automatic, string? displayName = null,
         string[]? dependsOn = null, bool hasTriggers = false, bool canStop = true, bool canPause = false, bool isPerUser = false, string account = "LocalSystem",
-        string description = "", string? commandLine = null)
+        string description = "", string? commandLine = null, bool isYetToStart = false)
     {
         lock (_gate)
         {
-            var status = new ServiceStatus(name, displayName ?? name + " service", state) { IsPerUser = isPerUser };
+            var status = new ServiceStatus(name, displayName ?? name + " service", state) { IsPerUser = isPerUser, IsYetToStart = isYetToStart };
             _services[name] = new Entry
             {
                 Status = Settled(status, state, canStop, canPause),

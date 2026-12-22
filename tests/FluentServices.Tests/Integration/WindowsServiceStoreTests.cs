@@ -63,7 +63,8 @@ public sealed class WindowsServiceStoreTests : IDisposable
         ServiceStatus status = _store.GetStatus(name);
         ServiceConfiguration setup = _store.GetConfiguration(name);
 
-        Assert.Equal(new ServiceStatus(name, "Made elsewhere", ServiceState.Stopped) { ExitCode = 1077 }, status);
+        // Whether Windows has only just started itself is up to the machine.
+        Assert.Equal(new ServiceStatus(name, "Made elsewhere", ServiceState.Stopped) { ExitCode = ServiceErrors.NeverStarted }, status with { IsYetToStart = false });
         Assert.Equal(new ServiceConfiguration
         {
             Startup = StartupType.AutomaticDelayed,
@@ -74,7 +75,7 @@ public sealed class WindowsServiceStoreTests : IDisposable
         }, setup);
         Assert.Equal([name], _store.GetDependents(needed, runningOnly: false).Select(dependent => dependent.Name));
         Assert.Empty(_store.GetDependents(needed, runningOnly: true));
-        Assert.Contains(_store.GetStatuses(), service => service == status);
+        Assert.Contains(_store.GetStatuses(), service => service with { IsYetToStart = false } == status with { IsYetToStart = false });
     }
 
     [SkippableFact]

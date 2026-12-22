@@ -37,12 +37,10 @@ public static class ServiceText
         ? ""
         : status.ExitCode switch
         {
-            0 or NeverStarted => "",
+            0 or ServiceErrors.NeverStarted => "",
             ServiceErrors.OwnError => Loc.Format("Services.OwnErrorFormat", Number(status.OwnExitCode)),
             var code => $"{ServiceErrors.TextOf(code)} ({Number(code)})"
         };
-
-    private const int NeverStarted = 1077;
 
     /// <summary>Why a command failed for a service, as a sentence that names it.</summary>
     /// <param name="service">The name people know it by.</param>

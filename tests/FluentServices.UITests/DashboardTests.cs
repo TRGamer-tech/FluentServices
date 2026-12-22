@@ -57,8 +57,8 @@ public sealed class DashboardTests : IDisposable
     [Fact]
     public void AServiceOfTheLists_IsShownInTheList_WhateverThatWasAboutLast()
     {
-        string pinned = _windows.Create(new ServiceSetup("Is pinned here") { Start = "auto" });
-        _windows.Create(new ServiceSetup("Aaa should be running") { Start = "auto" });
+        string pinned = _windows.Create(new ServiceSetup("Is pinned here") { Start = "auto", HasRun = true });
+        _windows.Create(new ServiceSetup("Aaa should be running") { Start = "auto", HasRun = true });
         using var app = AppSession.Launch("dashboard-lists", AppSession.FirstRunDone(("PinnedServices", new JsonArray(pinned)), ("LastView", "Pinned")));
         Assert.True(app.Find(AppSession.IsRowOf("Is pinned here"), 20000) != null, "The list does not begin with the pinned services.");
 

@@ -15,6 +15,12 @@ public sealed record ServiceSetup(string DisplayName)
     /// <summary>When it starts, in the words of sc.exe: auto, delayed-auto, demand or disabled.</summary>
     public string Start { get; init; } = "demand";
 
+    /// <summary>
+    /// It has been started and stopped again. Of an automatic service that has not, on a machine that
+    /// has only just started, the app takes it that Windows is yet to start it.
+    /// </summary>
+    public bool HasRun { get; init; }
+
     /// <summary>What it does beyond running, see <see cref="Does"/>.</summary>
     public string[] Told { get; init; } = [];
 
@@ -72,6 +78,11 @@ public sealed partial class WindowsServices : IDisposable
 
         _made.Add(name);
         if (setup.Description.Length > 0) Require(["description", name, setup.Description]);
+        if (setup.HasRun)
+        {
+            Start(name);
+            Stop(name);
+        }
         return name;
     }
 

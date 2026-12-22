@@ -88,8 +88,10 @@ public sealed class PinnedServicesTests : IDisposable
     public async Task NotRunning_AreThoseThatStartWithWindows_AndAreStoppedWithoutAReason()
     {
         _store.Add("Up").Add("Down", ServiceState.Stopped).Add("OnDemand", ServiceState.Stopped, StartupType.Manual)
-            .Add("Off", ServiceState.Stopped, StartupType.Disabled).Add("Triggered", ServiceState.Stopped, hasTriggers: true).Add("NotPinned", ServiceState.Stopped);
-        Pin("Up", "Down", "OnDemand", "Off", "Triggered");
+            .Add("Off", ServiceState.Stopped, StartupType.Disabled).Add("Triggered", ServiceState.Stopped, hasTriggers: true).Add("NotPinned", ServiceState.Stopped)
+            // Right after Windows started, which is when an app that starts with it looks for the first time.
+            .Add("NotYet", ServiceState.Stopped, StartupType.AutomaticDelayed, isYetToStart: true);
+        Pin("Up", "Down", "OnDemand", "Off", "Triggered", "NotYet");
 
         await LooksAsync();
 

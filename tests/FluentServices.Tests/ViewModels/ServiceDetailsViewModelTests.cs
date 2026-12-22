@@ -48,6 +48,20 @@ public sealed class ServiceDetailsViewModelTests : IDisposable
     }
 
     [Theory]
+    [InlineData("\"C:\\Tools\\tool.exe\"", "")]
+    [InlineData(@"C:\Tools\tool.exe", "")]
+    [InlineData("\"C:\\Tools\\tool.exe\" --service", "\"C:\\Tools\\tool.exe\" --service")]
+    public async Task TheCommandLine_IsOnlyShownWhenItSaysMoreThanTheProgram(string commandLine, string shown)
+    {
+        _store.Add("Tool", commandLine: commandLine);
+
+        using ServiceDetailsViewModel details = await OpenAsync("Tool");
+
+        Assert.Equal(@"C:\Tools\tool.exe", details.ProgramFile);
+        Assert.Equal(shown, details.CommandLine);
+    }
+
+    [Theory]
     [InlineData(HistoryPeriod.Today, 1)]
     [InlineData(HistoryPeriod.LastSevenDays, 2)]
     [InlineData(HistoryPeriod.LastThirtyDays, 3)]

@@ -117,7 +117,9 @@ public sealed class ServiceEventTests : IDisposable
         ServiceEvent e = Read(7040, ["Background Intelligent Transfer Service", "auto start", "demand start", "BITS"]);
 
         Assert.Equal((ServiceEventKind.StartupChanged, "BITS"), (e.Kind, e.Name));
-        Assert.Equal("auto start → demand start", HistoryText.Detail(e));
+        Assert.Equal("Automatic → Manual", HistoryText.Detail(e));
+        // Another language of Windows has words that people know.
+        Assert.Equal("Automatisch starten → Disabled", HistoryText.Detail(Read(7040, ["BITS", "Automatisch starten", "disabled", "BITS"])));
     }
 
     [Fact]

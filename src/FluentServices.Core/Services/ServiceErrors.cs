@@ -38,6 +38,9 @@ public static class ServiceErrors
     /// <summary>The account of the service could not be logged on, for a changed password as a rule.</summary>
     public const int LogonFailed = 1069;
 
+    /// <summary>Nothing has tried to start the service since Windows started.</summary>
+    public const int NeverStarted = 1077;
+
     /// <summary>The user said no when Windows asked for administrator rights.</summary>
     public const int Cancelled = 1223;
 

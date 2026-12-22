@@ -66,7 +66,16 @@ public sealed partial class ServiceDetailsViewModel : ObservableObject, IDisposa
 
     public string ProgramFile => Row.Info.Program.File;
     public string Company => Row.Info.Program.Company;
-    public string CommandLine => Row.Info.Configuration.CommandLine;
+
+    /// <summary>What Windows starts for the service. Empty when that is the program and nothing more, as the program is shown already.</summary>
+    public string CommandLine
+    {
+        get
+        {
+            string command = Row.Info.Configuration.CommandLine;
+            return command.Trim().Trim('"').Equals(ProgramFile, StringComparison.OrdinalIgnoreCase) ? "" : command;
+        }
+    }
 
     /// <summary>The services that have to run before this one can, one line each.</summary>
     public IReadOnlyList<string> DependsOn { get; }

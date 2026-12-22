@@ -18,10 +18,12 @@ public sealed record ServiceInfo(ServiceStatus Status, ServiceConfiguration Conf
 
     /// <summary>
     /// True for a service that starts with Windows and yet is stopped, although no trigger explains
-    /// that. Some do so on purpose, because their work is done; often something went wrong.
+    /// that and Windows has had the time to start it. Some do so on purpose, because their work is
+    /// done; often something went wrong.
     /// </summary>
     public bool ShouldBeRunning =>
         State == ServiceState.Stopped
         && Startup is StartupType.Automatic or StartupType.AutomaticDelayed
-        && !Configuration.HasTriggers;
+        && !Configuration.HasTriggers
+        && !Status.IsYetToStart;
 }

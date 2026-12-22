@@ -22,7 +22,7 @@ public static class HistoryText
         ServiceEventKind.DidNotAnswer => int.TryParse(Value(e, 0), NumberStyles.None, CultureInfo.InvariantCulture, out int milliseconds)
             ? Loc.Format("Event.Detail.WaitedFormat", (milliseconds / 1000.0).ToString("0.#", CultureInfo.CurrentCulture))
             : "",
-        ServiceEventKind.StartupChanged => Loc.Format("Event.Detail.ChangedFormat", Value(e, 0), Value(e, 1)),
+        ServiceEventKind.StartupChanged => Loc.Format("Event.Detail.ChangedFormat", Startup(Value(e, 0)), Startup(Value(e, 1))),
         _ => Value(e, 0)
     };
 
@@ -38,6 +38,18 @@ public static class HistoryText
             Label(e),
             Detail(e)
         }));
+
+    /// <summary>
+    /// The events name a startup type in the language of Windows. English is the one whose words for
+    /// it, "demand start" for one, nobody uses otherwise; the other languages say what people know.
+    /// </summary>
+    private static string Startup(string value) => value switch
+    {
+        "auto start" => ServiceText.Startup(StartupType.Automatic),
+        "demand start" => ServiceText.Startup(StartupType.Manual),
+        "disabled" => ServiceText.Startup(StartupType.Disabled),
+        _ => value
+    };
 
     private static string Value(ServiceEvent e, int index) => index < e.Values.Count ? e.Values[index] : "";
 

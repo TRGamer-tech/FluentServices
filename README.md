@@ -62,7 +62,8 @@ Windows asks for administrator rights before the update is installed.
 - All services of the computer, or some of them: those you pinned, those that should be running and
   are not, and those that are not from Microsoft. Drivers are left out.
 - A row shows the service's name, what it is for, what it is doing and when it starts. A yellow
-  triangle marks a service that starts with Windows and is stopped all the same.
+  triangle marks a service that starts with Windows and is stopped all the same. In the first
+  minutes after Windows started, services it has not got round to yet do not count.
 - Start, stop, restart and pin a service with the buttons in its row. A right-click also pauses and
   resumes services that can be paused, changes the startup type and copies the name.
 - Select several services to start, stop, restart or pin them at once, or to change their startup

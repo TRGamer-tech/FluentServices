@@ -6,6 +6,12 @@ namespace FluentServices.Services;
 /// <summary>The services of this computer. The only code in the app that talks to the Service Control Manager.</summary>
 public sealed class WindowsServiceStore : IServiceStore
 {
+    /// <summary>
+    /// How long Windows may take from its own start until it has started all services that start with
+    /// it. The delayed ones begin after two minutes and come one after the other.
+    /// </summary>
+    private static readonly TimeSpan StartOfWindows = TimeSpan.FromMinutes(5);
+
     // The largest answers Windows gives to the questions below, as its documentation has them.
     private const int MostForAllServices = 256 * 1024, MostForDependents = 64 * 1024, MostForOneService = 8 * 1024;
 
@@ -253,6 +259,7 @@ public sealed class WindowsServiceStore : IServiceStore
         AcceptsPause = (status.Accepts & AcceptPauseContinue) != 0,
         ExitCode = status.ExitCode,
         OwnExitCode = status.ServiceExitCode,
+        IsYetToStart = status.State == (int)ServiceState.Stopped && status.ExitCode == ServiceErrors.NeverStarted && Environment.TickCount64 < StartOfWindows.TotalMilliseconds,
         IsPerUser = (status.ServiceType & UserServiceInstance) != 0,
         Progress = status.CheckPoint,
         NextStepWithin = TimeSpan.FromMilliseconds((uint)status.WaitHint)
