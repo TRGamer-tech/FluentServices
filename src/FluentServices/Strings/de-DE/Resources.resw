@@ -150,7 +150,7 @@
   <data name="Details.History.ExportCsv" xml:space="preserve"><value>CSV exportieren</value></data>
   <data name="Details.History.Copy" xml:space="preserve"><value>Kopieren</value></data>
   <data name="Details.History.ExportTitle" xml:space="preserve"><value>Verlauf exportieren</value></data>
-  <data name="Details.History.Empty" xml:space="preserve"><value>In diesem Zeitraum wurde nichts aufgezeichnet.</value></data>
+  <data name="Details.History.Empty" xml:space="preserve"><value>In diesem Zeitraum wurde nichts aufgezeichnet. Windows hält fest, was bei einem Dienst schiefgeht und was an ihm geändert wird. Gewöhnliche Starts und Stopps lassen Windows 10 und 11 meist weg.</value></data>
   <data name="Details.History.Unavailable" xml:space="preserve"><value>Der Verlauf konnte nicht gelesen werden: {0}</value></data>
   <data name="Details.Period.Today" xml:space="preserve"><value>Heute</value></data>
   <data name="Details.Period.LastSevenDays" xml:space="preserve"><value>Letzte 7 Tage</value></data>
@@ -253,7 +253,7 @@ Jetzt neu starten, um das Update zu installieren?</value></data>
   <data name="Tour.Pin.Title" xml:space="preserve"><value>Hefte an, was dir wichtig ist</value></data>
   <data name="Tour.Pin.Body" xml:space="preserve"><value>Hefte die paar Dienste an, auf die es dir ankommt. Solange die App läuft, sagt sie dir, wenn sich einer davon von selbst beendet. Ihr Symbol im Infobereich zeigt, wie viele ausgefallen sind, und dort kannst du sie auch starten und beenden.</value></data>
   <data name="Tour.History.Title" xml:space="preserve"><value>Sieh nach, was passiert ist</value></data>
-  <data name="Tour.History.Body" xml:space="preserve"><value>Wähle einen Dienst aus, um zu sehen, welches Programm dahintersteckt, wovon er abhängt und was Windows über ihn festgehalten hat: Starts, Stopps und Ausfälle. Das Dashboard fasst das für alle Dienste zusammen.</value></data>
+  <data name="Tour.History.Body" xml:space="preserve"><value>Wähle einen Dienst aus, um zu sehen, welches Programm dahintersteckt, wovon er abhängt und was Windows über ihn festgehalten hat, etwa Abstürze, fehlgeschlagene Starts und Änderungen. Das Dashboard fasst das für alle Dienste zusammen.</value></data>
   <data name="Tour.Admin.Title" xml:space="preserve"><value>Administratorrechte nur, wenn es sein muss</value></data>
   <data name="Tour.Admin.Body" xml:space="preserve"><value>Zum Umsehen brauchst du keine besonderen Rechte. Wenn du einen Dienst änderst, fragt Windows für genau diese Änderung nach Administratorrechten. Damit das seltener passiert, wähle im Menü der Symbolleiste „Als Administrator neu starten“.</value></data>
   <data name="Tour.Settings.Title" xml:space="preserve"><value>Richte es dir ein</value></data>
@@ -269,7 +269,7 @@ Jetzt neu starten, um das Update zu installieren?</value></data>
   <data name="Toast.HiddenToTray.Title" xml:space="preserve"><value>FluentServices läuft weiter</value></data>
   <data name="Toast.HiddenToTray.Body" xml:space="preserve"><value>Das Fenster wurde im Infobereich ausgeblendet. Wähle dort das Symbol der App, um es zurückzuholen.</value></data>
   <data name="Toast.ServiceStopped.Title" xml:space="preserve"><value>Dienst beendet: {0}</value></data>
-  <data name="Toast.ServiceStopped.Body" xml:space="preserve"><value>Das ist nicht in dieser App passiert. Die Details des Dienstes zeigen, was Windows dazu festgehalten hat.</value></data>
+  <data name="Toast.ServiceStopped.Body" xml:space="preserve"><value>Das ist nicht in dieser App passiert. Hat Windows einen Grund festgehalten, steht er in den Details des Dienstes.</value></data>
   <data name="Toast.ServiceRunsAgain.Title" xml:space="preserve"><value>Läuft wieder: {0}</value></data>
   <data name="Toast.ServiceRunsAgain.Body" xml:space="preserve"><value>Der Dienst wurde wieder gestartet.</value></data>
   <data name="Shortcuts.Search" xml:space="preserve"><value>Suchen</value></data>

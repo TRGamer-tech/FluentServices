@@ -40,10 +40,16 @@ public sealed class WindowsServiceHistoryTests(ITestOutputHelper output) : IDisp
         Assert.All(events, e => Assert.True(e.Time > DateTimeOffset.Now.AddMinutes(-10)));
     }
 
+    /// <summary>
+    /// Windows Server writes down every start and stop. Windows 11 does not, which was seen on the
+    /// ARM64 build machine; the app says so where a history is empty.
+    /// </summary>
     [SkippableFact]
-    public void StartsAndStops_AreInTheHistory()
+    public void StartsAndStops_AreInTheHistory_WhereWindowsWritesThemDown()
     {
         SkipWithoutRights();
+        using var windows = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion");
+        Skip.IfNot(windows?.GetValue("InstallationType") as string == "Server", "Only Windows Server writes down ordinary starts and stops.");
         string name = _windows.Create("Comes and goes");
         WindowsServices.Start(name);
         WindowsServices.Stop(name);

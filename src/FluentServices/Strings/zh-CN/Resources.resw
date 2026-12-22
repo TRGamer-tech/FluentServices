@@ -151,7 +151,7 @@
   <data name="Details.History.ExportCsv" xml:space="preserve"><value>导出 CSV</value></data>
   <data name="Details.History.Copy" xml:space="preserve"><value>复制</value></data>
   <data name="Details.History.ExportTitle" xml:space="preserve"><value>导出历史记录</value></data>
-  <data name="Details.History.Empty" xml:space="preserve"><value>此时间段内没有记录。</value></data>
+  <data name="Details.History.Empty" xml:space="preserve"><value>此时间段内没有记录。Windows 会记录服务出现的问题和所做的更改。Windows 10 和 11 通常不记录普通的启动和停止。</value></data>
   <data name="Details.History.Unavailable" xml:space="preserve"><value>无法读取历史记录：{0}</value></data>
   <data name="Details.Period.Today" xml:space="preserve"><value>今天</value></data>
   <data name="Details.Period.LastSevenDays" xml:space="preserve"><value>最近 7 天</value></data>
@@ -254,7 +254,7 @@
   <data name="Tour.Pin.Title" xml:space="preserve"><value>固定你关心的服务</value></data>
   <data name="Tour.Pin.Body" xml:space="preserve"><value>固定你关心的少数服务。应用运行时，如果其中某个服务自行停止，会通知你。系统托盘中的图标会显示有多少个已停止，你也可以在那里启动和停止它们。</value></data>
   <data name="Tour.History.Title" xml:space="preserve"><value>查看发生了什么</value></data>
-  <data name="Tour.History.Body" xml:space="preserve"><value>选择一个服务，即可查看它的程序、依赖关系以及 Windows 记录的启动、停止和失败情况。仪表盘会汇总所有服务的情况。</value></data>
+  <data name="Tour.History.Body" xml:space="preserve"><value>选择一个服务，即可查看它的程序、依赖关系以及 Windows 记录的内容，例如崩溃、启动失败和更改。仪表盘会汇总所有服务的情况。</value></data>
   <data name="Tour.Admin.Title" xml:space="preserve"><value>仅在需要时使用管理员权限</value></data>
   <data name="Tour.Admin.Body" xml:space="preserve"><value>浏览不需要特殊权限。更改服务时，Windows 只会为该次更改请求管理员权限。若要减少提示，请在工具栏菜单中选择“以管理员身份重启”。</value></data>
   <data name="Tour.Settings.Title" xml:space="preserve"><value>按你的喜好设置</value></data>
@@ -270,7 +270,7 @@
   <data name="Toast.HiddenToTray.Title" xml:space="preserve"><value>FluentServices 仍在运行</value></data>
   <data name="Toast.HiddenToTray.Body" xml:space="preserve"><value>窗口已隐藏到系统托盘。选择托盘中的应用图标即可恢复窗口。</value></data>
   <data name="Toast.ServiceStopped.Title" xml:space="preserve"><value>服务已停止：{0}</value></data>
-  <data name="Toast.ServiceStopped.Body" xml:space="preserve"><value>这不是在此应用中执行的操作。服务的详细信息会显示 Windows 的相关记录。</value></data>
+  <data name="Toast.ServiceStopped.Body" xml:space="preserve"><value>这不是在此应用中执行的操作。如果 Windows 记录了原因，服务的详细信息会显示它。</value></data>
   <data name="Toast.ServiceRunsAgain.Title" xml:space="preserve"><value>已恢复运行：{0}</value></data>
   <data name="Toast.ServiceRunsAgain.Body" xml:space="preserve"><value>该服务已重新启动。</value></data>
   <data name="Shortcuts.Search" xml:space="preserve"><value>搜索</value></data>

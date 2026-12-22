@@ -150,7 +150,7 @@
   <data name="Details.History.ExportCsv" xml:space="preserve"><value>Export CSV</value></data>
   <data name="Details.History.Copy" xml:space="preserve"><value>Copy</value></data>
   <data name="Details.History.ExportTitle" xml:space="preserve"><value>Export history</value></data>
-  <data name="Details.History.Empty" xml:space="preserve"><value>Nothing was recorded in this period.</value></data>
+  <data name="Details.History.Empty" xml:space="preserve"><value>Nothing was recorded in this period. Windows writes down what goes wrong with a service and what is changed about it. Windows 10 and 11 usually leave out ordinary starts and stops.</value></data>
   <data name="Details.History.Unavailable" xml:space="preserve"><value>The history could not be read: {0}</value></data>
   <data name="Details.Period.Today" xml:space="preserve"><value>Today</value></data>
   <data name="Details.Period.LastSevenDays" xml:space="preserve"><value>Last 7 days</value></data>
@@ -253,7 +253,7 @@ Restart now to apply the update?</value></data>
   <data name="Tour.Pin.Title" xml:space="preserve"><value>Pin what matters to you</value></data>
   <data name="Tour.Pin.Body" xml:space="preserve"><value>Pin the few services you care about. While the app runs, it tells you when one of them stops by itself. Its icon in the system tray shows how many are down, and you can start and stop them from there.</value></data>
   <data name="Tour.History.Title" xml:space="preserve"><value>See what happened</value></data>
-  <data name="Tour.History.Body" xml:space="preserve"><value>Select a service to see its program, what it depends on, and what Windows wrote down about it: starts, stops and failures. The Dashboard sums this up for all services.</value></data>
+  <data name="Tour.History.Body" xml:space="preserve"><value>Select a service to see its program, what it depends on, and what Windows wrote down about it, such as crashes, failed starts and changes. The Dashboard sums this up for all services.</value></data>
   <data name="Tour.Admin.Title" xml:space="preserve"><value>Administrator rights only when needed</value></data>
   <data name="Tour.Admin.Body" xml:space="preserve"><value>Looking around needs no special rights. When you change a service, Windows asks for administrator rights for that one change. To be asked less often, choose Restart as Administrator in the menu of the toolbar.</value></data>
   <data name="Tour.Settings.Title" xml:space="preserve"><value>Make it yours</value></data>
@@ -269,7 +269,7 @@ Restart now to apply the update?</value></data>
   <data name="Toast.HiddenToTray.Title" xml:space="preserve"><value>FluentServices is still running</value></data>
   <data name="Toast.HiddenToTray.Body" xml:space="preserve"><value>The window was hidden in the system tray. Select the app's icon there to bring it back.</value></data>
   <data name="Toast.ServiceStopped.Title" xml:space="preserve"><value>Service stopped: {0}</value></data>
-  <data name="Toast.ServiceStopped.Body" xml:space="preserve"><value>It was not stopped in this app. Its details show what Windows recorded about it.</value></data>
+  <data name="Toast.ServiceStopped.Body" xml:space="preserve"><value>It was not stopped in this app. If Windows recorded a reason, the details of the service show it.</value></data>
   <data name="Toast.ServiceRunsAgain.Title" xml:space="preserve"><value>Running again: {0}</value></data>
   <data name="Toast.ServiceRunsAgain.Body" xml:space="preserve"><value>The service has been started again.</value></data>
   <data name="Shortcuts.Search" xml:space="preserve"><value>Search</value></data>

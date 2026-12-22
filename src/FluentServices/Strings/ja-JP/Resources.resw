@@ -150,7 +150,7 @@
   <data name="Details.History.ExportCsv" xml:space="preserve"><value>CSV をエクスポート</value></data>
   <data name="Details.History.Copy" xml:space="preserve"><value>コピー</value></data>
   <data name="Details.History.ExportTitle" xml:space="preserve"><value>履歴をエクスポート</value></data>
-  <data name="Details.History.Empty" xml:space="preserve"><value>この期間の記録はありません。</value></data>
+  <data name="Details.History.Empty" xml:space="preserve"><value>この期間の記録はありません。Windows が記録するのは、サービスのエラーや設定の変更です。Windows 10 と 11 では、通常の開始と停止はほとんど記録されません。</value></data>
   <data name="Details.History.Unavailable" xml:space="preserve"><value>履歴を読み取れませんでした: {0}</value></data>
   <data name="Details.Period.Today" xml:space="preserve"><value>今日</value></data>
   <data name="Details.Period.LastSevenDays" xml:space="preserve"><value>過去 7 日間</value></data>
@@ -253,7 +253,7 @@
   <data name="Tour.Pin.Title" xml:space="preserve"><value>大切なサービスをピン留めする</value></data>
   <data name="Tour.Pin.Body" xml:space="preserve"><value>重要なサービスをピン留めしておくと、アプリの実行中に、そのサービスが勝手に停止したときに通知します。システム トレイのアイコンには停止しているサービスの数が表示され、そこから開始や停止もできます。</value></data>
   <data name="Tour.History.Title" xml:space="preserve"><value>何が起きたかを確認する</value></data>
-  <data name="Tour.History.Body" xml:space="preserve"><value>サービスを選択すると、そのプログラム、依存関係、そして Windows が記録した開始、停止、エラーの履歴を確認できます。ダッシュボードでは、すべてのサービスの状況をまとめて確認できます。</value></data>
+  <data name="Tour.History.Body" xml:space="preserve"><value>サービスを選択すると、そのプログラム、依存関係、そしてクラッシュ、開始の失敗、変更など Windows が記録した内容を確認できます。ダッシュボードでは、すべてのサービスの状況をまとめて確認できます。</value></data>
   <data name="Tour.Admin.Title" xml:space="preserve"><value>管理者権限は必要なときだけ</value></data>
   <data name="Tour.Admin.Body" xml:space="preserve"><value>閲覧に特別な権限は必要ありません。サービスを変更するときは、その操作に限って Windows が管理者権限を求めます。確認の回数を減らすには、ツール バーのメニューで「管理者として再起動」を選択してください。</value></data>
   <data name="Tour.Settings.Title" xml:space="preserve"><value>自分好みに設定する</value></data>
@@ -269,7 +269,7 @@
   <data name="Toast.HiddenToTray.Title" xml:space="preserve"><value>FluentServices は引き続き実行中です</value></data>
   <data name="Toast.HiddenToTray.Body" xml:space="preserve"><value>ウィンドウはシステム トレイに隠れています。そこにあるアプリのアイコンを選択すると元に戻ります。</value></data>
   <data name="Toast.ServiceStopped.Title" xml:space="preserve"><value>サービスが停止しました: {0}</value></data>
-  <data name="Toast.ServiceStopped.Body" xml:space="preserve"><value>このアプリからの操作ではありません。Windows の記録は、サービスの詳細で確認できます。</value></data>
+  <data name="Toast.ServiceStopped.Body" xml:space="preserve"><value>このアプリからの操作ではありません。Windows が原因を記録していれば、サービスの詳細で確認できます。</value></data>
   <data name="Toast.ServiceRunsAgain.Title" xml:space="preserve"><value>再び実行中です: {0}</value></data>
   <data name="Toast.ServiceRunsAgain.Body" xml:space="preserve"><value>サービスが再び開始されました。</value></data>
   <data name="Shortcuts.Search" xml:space="preserve"><value>検索</value></data>
