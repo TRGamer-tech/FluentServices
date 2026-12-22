@@ -1,0 +1,35 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+
+# Packaging output: vpk pack, the release workflow
+[Rr]eleases/
+[Dd]ist/
+*.nupkg
+*.msi
+
+# Test output
+TestResults/
+test-results/
+ui-artifacts/
+coverage*.xml
+*.coverage
+*.trx
+*.binlog
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
