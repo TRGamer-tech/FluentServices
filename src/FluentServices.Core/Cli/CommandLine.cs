@@ -37,12 +37,9 @@ public sealed class CommandLine(IServiceStore store, ServiceCommandRunner runner
         ["disabled"] = StartupType.Disabled
     };
 
-    private static readonly JsonSerializerOptions Json = new()
-    {
-        WriteIndented = true,
-        // Names of services in other scripts than Latin stay readable.
-        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-    };
+    // Leave the encoder alone: it escapes everything that is not ASCII. The answer goes out in the
+    // code page of the console, which lacks some letters and is not what a reader of JSON expects.
+    private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
 
     /// <summary>
     /// True when the arguments are meant for the command line. That includes switches it does not

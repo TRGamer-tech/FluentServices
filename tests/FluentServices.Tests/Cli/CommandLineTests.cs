@@ -49,7 +49,20 @@ public sealed class CommandLineTests : IDisposable
         Assert.Equal("Running", alpha.GetProperty("State").GetString());
         Assert.True(alpha.GetProperty("ProcessId").GetInt32() > 0);
         Assert.Equal("AutomaticDelayed", zeta.GetProperty("StartupType").GetString());
-        Assert.Contains("監視", _output.ToString());
+    }
+
+    /// <summary>What is saved to a file arrives in the code page of the console. It has to survive any of them.</summary>
+    [Fact]
+    public void List_IsPlainAscii()
+    {
+        _store.Add("Zeta", displayName: "Überwachung™ & 監視 🔧", commandLine: @"""C:\Programme für alle\zeta.exe"" -k");
+
+        Assert.Equal(CommandLine.Success, Run("--list"));
+
+        Assert.DoesNotContain(_output.ToString(), character => character > 127);
+        using JsonDocument list = JsonDocument.Parse(_output.ToString());
+        Assert.Equal("Überwachung™ & 監視 🔧", list.RootElement[0].GetProperty("DisplayName").GetString());
+        Assert.Equal(@"""C:\Programme für alle\zeta.exe"" -k", list.RootElement[0].GetProperty("CommandLine").GetString());
     }
 
     [Fact]

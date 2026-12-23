@@ -216,11 +216,12 @@ The exit code is 0 on success, 1 when the command failed and 2 when it was not u
 This program is a windowed program as well, and shells do not always wait for those: PowerShell
 waits only when the output goes into a pipeline, and cmd only inside a batch file. Without waiting,
 the answer appears after the next prompt or not at all, and `$LASTEXITCODE` still holds the code of
-the command before. A variable alone is not enough either: `$services = & $fs --list` stays empty. In
-PowerShell, pass the output on:
+the command before. A variable or `>` alone is not enough either: `$services = & $fs --list` stays
+empty, and so does the file of `& $fs --list > services.json`. In PowerShell, pass the output on:
 
 ```powershell
 $services = & $fs --list | ConvertFrom-Json
+& $fs --list | Set-Content services.json
 & $fs --restart Spooler | Out-Host
 if ($LASTEXITCODE -ne 0) { throw "The service was not restarted." }
 ```
