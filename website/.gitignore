@@ -1,0 +1,10 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+
+# Copied from the rest of the repository by scripts/collect.mjs
+lib/generated/
+public/shots/
+public/icon.svg
