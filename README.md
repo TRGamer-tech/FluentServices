@@ -8,6 +8,9 @@ background, also while nobody is signed in. It shows what each of them is doing,
 them, sets when they start and what happens when they fail, and reads in the event log what became
 of them. Built with WinUI 3 and .NET 10.
 
+The website is [fs.schmidtbit.ch](https://fs.schmidtbit.ch), with the downloads, a guide and a fuse box
+to play with.
+
 It is the sibling of [FluentTaskScheduler](https://github.com/TRGamer-tech/FluentTaskScheduler), the
 same kind of app for scheduled tasks. If you know one of them, you know your way around the other.
 
