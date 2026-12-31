@@ -268,7 +268,7 @@
                                 </Border>
                             </Grid>
                             <TextBlock Text="{x:Bind Subtitle, Mode=OneWay}" Style="{StaticResource SecondaryCaptionStyle}" TextWrapping="NoWrap"
-                                       ToolTipService.ToolTip="{x:Bind Description, Mode=OneWay}"/>
+                                       ToolTipService.ToolTip="{x:Bind local:ServicesPage.TooltipOf(Description), Mode=OneWay}"/>
                         </StackPanel>
 
                         <StackPanel Grid.Column="3" Spacing="2" VerticalAlignment="Center">

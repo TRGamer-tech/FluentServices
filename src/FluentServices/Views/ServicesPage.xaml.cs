@@ -67,6 +67,9 @@ public sealed partial class ServicesPage : Page
     /// <summary>For x:Bind: a filled pin for a service that is pinned, so that not only the colour says so.</summary>
     public static string PinGlyph(bool isPinned) => isPinned ? "\uE842" : "\uE718";
 
+    /// <summary>For x:Bind: without a text there is no tooltip. An empty text would show as an empty one.</summary>
+    public static string? TooltipOf(string text) => text.Length > 0 ? text : null;
+
     /// <summary>For x:Bind: what a screen reader calls a control of a row, with the name of the service, e.g. "Start Print Spooler".</summary>
     public static string Named(string format, string service) => Loc.Format(format, service);
 

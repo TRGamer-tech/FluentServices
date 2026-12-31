@@ -141,4 +141,16 @@ public sealed class ServiceDetailsViewModelTests : IDisposable
         details.CopyCommand.Execute(null);
         Assert.Equal("Clipboard.Busy", details.Problem);
     }
+
+    [Fact]
+    public async Task CopyingAnEmptyHistory_LeavesTheClipboardAlone()
+    {
+        _store.Add("Spooler");
+        using ServiceDetailsViewModel details = await OpenAsync("Spooler");
+        _clipboard.SetText("copied before");
+
+        details.CopyCommand.Execute(null);
+
+        Assert.Equal("copied before", _clipboard.Text);
+    }
 }

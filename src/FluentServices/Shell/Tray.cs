@@ -132,9 +132,11 @@ internal sealed class Tray(WindowManager windows, ISettingsStore settings, Pinne
         CommandOutcome outcome = await commands.ExecuteAsync(new ServiceCommand(verb, [service.Name]));
         if (outcome.Failures.Count == 0) return;
 
+        // The error the service ended with is in what it is now, not in what the menu was made from.
+        ServiceInfo now = pinned.Services.FirstOrDefault(other => other.Name == service.Name) ?? service;
         windows.ShowMainWindow();
         if (windows.MainShell is { } shell)
-            await shell.ShowErrorAsync(ServiceText.Failure(service.DisplayName, verb, outcome.Failures[0].Code, service.Status, isElevated: true));
+            await shell.ShowErrorAsync(ServiceText.Failure(service.DisplayName, verb, outcome.Failures[0].Code, now.Status, isElevated: true));
     }
 
     private void Redraw()

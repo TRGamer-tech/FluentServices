@@ -137,12 +137,15 @@ public sealed class ServicesViewModelTests : IDisposable
     [Fact]
     public async Task TheNumberOfAProcess_FindsTheServicesInIt()
     {
-        _store.Add("A").Add("B");
+        _store.Add("A").Add("B").Add("Stopped", ServiceState.Stopped);
         ServicesViewModel list = await LoadedListAsync();
 
         list.SearchText = list.Find("B")!.Info.Status.ProcessId.ToString();
-
         Assert.Equal(["B"], Names(list));
+
+        // What does not run has no process, and so none that anybody could look for.
+        list.SearchText = "0";
+        Assert.Empty(list.Services);
     }
 
     [Theory]
@@ -556,6 +559,19 @@ public sealed class ServicesViewModelTests : IDisposable
 
         Assert.True(list.HasLoadError);
         Assert.Equal(["A"], Names(list));
+        Assert.False(list.IsLoading);
+    }
+
+    [Fact]
+    public async Task WhenTheServicesCouldNeverBeRead_ReloadingInVain_EndsAsWell()
+    {
+        _store.ListingFails = 1722;
+        await _catalog.LookAsync();
+        ServicesViewModel list = NewList();
+
+        await list.ReloadAsync();
+
+        Assert.True(list.HasLoadError);
         Assert.False(list.IsLoading);
     }
 

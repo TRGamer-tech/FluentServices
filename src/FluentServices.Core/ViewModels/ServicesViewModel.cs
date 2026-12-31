@@ -224,7 +224,7 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
         }
         finally
         {
-            IsLoading = --_reloads > 0 || _shown is not { Count: > 0 };
+            IsLoading = --_reloads > 0 || _shown is not { Count: > 0 } && LoadError is null;
         }
     }
 
@@ -414,8 +414,8 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
 
         string search = SearchText.Trim();
         return search.Length == 0 || Has(row.DisplayName) || Has(row.Name) || Has(row.Description) || IsInProgram(row.Info)
-            // The number of a process, as Task Manager shows it, finds the services in it.
-            || row.Info.Status.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture) == search;
+            // The number of a process, as Task Manager shows it, finds the services in it. A service without a process has the number 0.
+            || row.Info.Status.ProcessId is > 0 and var process && process.ToString(System.Globalization.CultureInfo.InvariantCulture) == search;
 
         // What can be seen of a service is what counts. Folders and arguments do so only for somebody who
         // types a path: "windows" would find nearly every service otherwise, and "network" all that share
