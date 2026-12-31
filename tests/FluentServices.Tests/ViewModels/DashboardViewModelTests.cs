@@ -113,6 +113,17 @@ public sealed class DashboardViewModelTests : IDisposable
         Assert.Equal([ServiceEventKind.Crashed, ServiceEventKind.Started], _dashboard.Log.Select(entry => entry.Kind));
     }
 
+    /// <summary>Somebody who travels expects the times of where they are, not of where the app was started.</summary>
+    [Fact]
+    public async Task EveryReadOfTheLog_AsksForTheTimeZoneAgain()
+    {
+        TimeZoneInfo before = TimeZoneInfo.Local;
+
+        await _dashboard.ShowAsync();
+
+        Assert.NotSame(before, TimeZoneInfo.Local);
+    }
+
     [Fact]
     public async Task OffScreen_TheLogIsLeftAlone()
     {

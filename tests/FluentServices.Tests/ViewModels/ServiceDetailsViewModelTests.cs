@@ -79,6 +79,19 @@ public sealed class ServiceDetailsViewModelTests : IDisposable
         Assert.Equal("Event.Started", details.Entries[0].Label);
     }
 
+    /// <summary>Somebody who travels expects the times of where they are, not of where the app was started.</summary>
+    [Fact]
+    public async Task EveryReadOfTheHistory_AsksForTheTimeZoneAgain()
+    {
+        _store.Add("Spooler");
+        using ServiceDetailsViewModel details = await OpenAsync("Spooler");
+        TimeZoneInfo before = TimeZoneInfo.Local;
+
+        await details.LoadHistoryAsync();
+
+        Assert.NotSame(before, TimeZoneInfo.Local);
+    }
+
     [Fact]
     public async Task AListThatLosesItsSelection_KeepsThePeriod()
     {

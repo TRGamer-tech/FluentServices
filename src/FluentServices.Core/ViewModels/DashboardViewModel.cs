@@ -177,6 +177,10 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
     /// <summary>Reads the events since the newest one it has, or of the whole period if it has none. Never throws.</summary>
     private Task ReadEventsAsync() => _reads.Enqueue(async () =>
     {
+        // The times in the log are those of the time zone Windows uses now. .NET keeps the zone it
+        // read first until its cache is cleared.
+        TimeZoneInfo.ClearCachedData();
+
         DateTimeOffset start = _time.GetUtcNow() - Period;
         IReadOnlyList<ServiceEvent> had = _events;
         IsLoading = had.Count == 0;
