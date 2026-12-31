@@ -1,3 +1,4 @@
+using FluentServices.Controls;
 using FluentServices.Dialogs;
 using FluentServices.Localization;
 using FluentServices.Services;
@@ -23,6 +24,7 @@ public sealed partial class ServicesPage : Page
         _details = details;
         _dialogs = dialogs;
         InitializeComponent();
+        ViewModel.ListControl = new ListViewControl(ServiceList);
 
         var search = new KeyboardAccelerator { Key = Windows.System.VirtualKey.F, Modifiers = Windows.System.VirtualKeyModifiers.Control };
         search.Invoked += (_, args) => args.Handled = SearchBox.Focus(FocusState.Keyboard);

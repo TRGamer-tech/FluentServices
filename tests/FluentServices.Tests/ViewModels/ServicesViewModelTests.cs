@@ -207,6 +207,39 @@ public sealed class ServicesViewModelTests : IDisposable
         Assert.Equal(["A", "B", "C", "D"], Names(list));
     }
 
+    /// <summary>Sorted by status, a service that starts or stops goes past others, and what is selected must not change by that.</summary>
+    [Fact]
+    public async Task ServicesThatChangePlace_LeaveTheSelectionAsItIs()
+    {
+        foreach (string name in new[] { "A", "B", "C", "D", "E" }) _store.Add(name, ServiceState.Stopped, StartupType.Manual);
+        _store.Add("F").Add("G");
+        ServicesViewModel list = await LoadedListAsync();
+        list.SortByCommand.Execute(ServiceSort.State);
+        var control = new FakeListControl(list.Services);
+        control.SelectionChanged += rows => list.Select([.. rows.Cast<ServiceRow>()]);
+        list.ListControl = control;
+        foreach (string name in new[] { "C", "D" }) control.SelectedItems.Add(list.Find(name)!);
+        control.FocusedItem = list.Find("D");
+
+        // Another program starts one that is not selected.
+        _store.Set("E", ServiceState.Running);
+        await _catalog.LookAsync();
+        Assert.Equal(["E", "F", "G", "A", "B", "C", "D"], Names(list));
+        Assert.Equal(["C", "D"], SelectedNames());
+
+        await list.StartCommand.ExecuteAsync(null);
+        Assert.Equal(["C", "D", "E", "F", "G", "A", "B"], Names(list));
+        Assert.Equal(["C", "D"], SelectedNames());
+        Assert.Same(list.Find("D"), control.FocusedItem);
+        Assert.Equal(["C", "D"], list.Services.Where(row => row.IsSelected).Select(row => row.Name));
+
+        list.SortByCommand.Execute(ServiceSort.State);
+        Assert.Equal(["A", "B", "C", "D", "E", "F", "G"], Names(list));
+        Assert.Equal(["C", "D"], SelectedNames());
+
+        string[] SelectedNames() => [.. control.SelectedItems.Cast<ServiceRow>().Select(row => row.Name).Order()];
+    }
+
     [Fact]
     public async Task ACommand_IsForTheGivenService_OrElseForTheSelectedOnesItMakesSenseFor()
     {

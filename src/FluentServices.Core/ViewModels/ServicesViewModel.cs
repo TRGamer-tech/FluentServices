@@ -87,6 +87,9 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
     /// <summary>The services to show, in the order to show them.</summary>
     public ObservableCollection<ServiceRow> Services { get; } = [];
 
+    /// <summary>The control that shows <see cref="Services"/>, for as long as there is one.</summary>
+    public IListControl? ListControl { get; set; }
+
     /// <summary>True until the services have been read for the first time, and while the user has them read again.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowsNothing))]
@@ -366,7 +369,7 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
     /// <summary>Brings <see cref="Services"/> in line with the filters and the sort order, moving as few rows as possible.</summary>
     private void Refilter()
     {
-        Services.SyncWith([.. Ordered(_all.Values.Where(Matches))]);
+        Services.SyncWith([.. Ordered(_all.Values.Where(Matches))], ListControl);
         OnPropertyChanged(nameof(CountText));
         OnPropertyChanged(nameof(ShowsNothing));
     }
