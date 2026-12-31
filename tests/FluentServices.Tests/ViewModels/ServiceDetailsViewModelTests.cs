@@ -143,6 +143,28 @@ public sealed class ServiceDetailsViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task WhatCouldNotBeSavedOrCopied_IsNoLongerReported_OnceItWorked()
+    {
+        _store.Add("Spooler");
+        _history.Events.Add(Event(ServiceEventKind.Stopped, 1));
+        using ServiceDetailsViewModel details = await OpenAsync("Spooler");
+
+        _files.Choice = _folder.Path; // a folder, which no file can be written to
+        await details.ExportCsvCommand.ExecuteAsync(null);
+        Assert.NotNull(details.Problem);
+        _files.Choice = _folder.File("history.csv");
+        await details.ExportCsvCommand.ExecuteAsync(null);
+        Assert.Null(details.Problem);
+
+        _clipboard.IsBusy = true;
+        details.CopyCommand.Execute(null);
+        Assert.NotNull(details.Problem);
+        _clipboard.IsBusy = false;
+        details.CopyCommand.Execute(null);
+        Assert.Null(details.Problem);
+    }
+
+    [Fact]
     public async Task CopyingAnEmptyHistory_LeavesTheClipboardAlone()
     {
         _store.Add("Spooler");

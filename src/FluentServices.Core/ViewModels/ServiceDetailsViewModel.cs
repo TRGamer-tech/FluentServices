@@ -212,6 +212,7 @@ public sealed partial class ServiceDetailsViewModel : ObservableObject, IDisposa
         try
         {
             await File.WriteAllBytesAsync(file, HistoryText.ToCsv(Entries.Select(entry => entry.Event), Row.Name, _time.LocalTimeZone));
+            ForgetProblem();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -226,6 +227,14 @@ public sealed partial class ServiceDetailsViewModel : ObservableObject, IDisposa
         if (Entries.Count == 0) return;
         if (!_clipboard.SetText(string.Join(Environment.NewLine, Entries.Select(entry => $"{entry.Time}\t{entry.Label}\t{entry.Details}"))))
             Problem = Loc.Get("Clipboard.Busy");
+        else
+            ForgetProblem();
+    }
+
+    // What could not be saved or copied before has worked now. That the log could not be read is still so.
+    private void ForgetProblem()
+    {
+        if (!_isUnknown) Problem = null;
     }
 
     public void Dispose() => _loading?.Cancel();
