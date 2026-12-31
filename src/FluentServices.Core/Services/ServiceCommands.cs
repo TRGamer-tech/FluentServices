@@ -52,7 +52,14 @@ public sealed class ServiceCommands(ServiceCommandRunner runner, IElevation elev
     {
         // An administrator can allow somebody to control a service, and an app that already runs as
         // administrator need not ask. So it is tried first, and only what Windows refuses is asked for.
-        IReadOnlyList<ServiceFailure> failures = await Task.Run(() => runner.Run(command));
+        IReadOnlyList<ServiceFailure> failures = await Task.Run(() =>
+        {
+            // The app may end while a service is being restarted, and a process ends without waiting for
+            // its background threads, as those of the pool are: the service would stay stopped. The
+            // pool makes the thread a background thread again after this.
+            Thread.CurrentThread.IsBackground = false;
+            return runner.Run(command);
+        });
         string[] refused = [.. failures.Where(failure => failure.Code == ServiceErrors.AccessDenied).Select(failure => failure.Service)];
         if (refused.Length == 0 || app.IsElevated) return new CommandOutcome(failures);
 

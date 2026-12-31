@@ -85,6 +85,23 @@ public sealed class ServiceCommandsTests : IDisposable
         Assert.Equal([new("Off", ServiceErrors.Disabled), new("Theirs", ServiceErrors.LogonFailed)], outcome.Failures);
     }
 
+    /// <summary>The user closes the app while a service is on its way down: the restart goes on, or the service would stay stopped.</summary>
+    [Fact]
+    public async Task ARestart_KeepsTheProcessFromEndingHalfWay()
+    {
+        _store.Add("Spooler");
+        bool? endsWithTheApp = null;
+        _store.OnStop("Spooler", before =>
+        {
+            endsWithTheApp = Thread.CurrentThread.IsBackground;
+            return before with { State = ServiceState.Stopped };
+        });
+
+        await _commands.ExecuteAsync(new ServiceCommand(ServiceVerb.Restart, ["Spooler"]));
+
+        Assert.False(endsWithTheApp);
+    }
+
     [Fact]
     public async Task TheCatalogKnowsTheOutcome_BeforeTheCommandCountsAsOver()
     {
