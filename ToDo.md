@@ -12,7 +12,7 @@
 
 # Changelog:
 
-## [V1.0.1] - not published yet
+## [V1.0.1] - 2026-12-31
 
 ### Updates and installation
 - After an update of an app that is installed for all users, only administrators can change its
