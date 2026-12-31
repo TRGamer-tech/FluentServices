@@ -695,6 +695,7 @@ jobs:
             throw 'The app is still there after uninstalling.'
           }
           if (-not (Test-Path (Join-Path $env:FS_DATA 'settings.json'))) { throw "Uninstalling removed settings.json from $env:FS_DATA, which nobody asked for." }
+          if (Test-Path $env:FS_DOWNLOADED) { throw "Uninstalling left the downloaded update behind: $env:FS_DOWNLOADED" }
           if (Test-Path $env:FS_ROOT) {
             "Uninstalling left this behind in ${env:FS_ROOT}:"
             Get-ChildItem $env:FS_ROOT -Recurse -Depth 1 | Select-Object -ExpandProperty FullName
