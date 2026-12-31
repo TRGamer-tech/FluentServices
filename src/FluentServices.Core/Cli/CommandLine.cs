@@ -94,7 +94,7 @@ public sealed class CommandLine(IServiceStore store, ServiceCommandRunner runner
     {
         output.WriteLine(JsonSerializer.Serialize(store.GetStatuses().OrderBy(service => service.Name, StringComparer.OrdinalIgnoreCase).Select(service =>
         {
-            ServiceConfiguration configuration = store.GetConfiguration(service.Name);
+            ServiceConfiguration configuration = ConfigurationOf(service.Name);
             return new
             {
                 service.Name,
@@ -110,29 +110,53 @@ public sealed class CommandLine(IServiceStore store, ServiceCommandRunner runner
         return Success;
     }
 
+    private ServiceConfiguration ConfigurationOf(string service)
+    {
+        try
+        {
+            return store.GetConfiguration(service);
+        }
+        catch (ServiceException)
+        {
+            // Removed since it was listed, or in a state Windows finds no words for. The others are listed all the same.
+            return ServiceConfiguration.Unreadable;
+        }
+    }
+
     private int Control(ServiceVerb verb, string[] names, string done, bool withDependents = true)
     {
-        int result = Success;
-        foreach (string name in names)
+        ServiceStatus?[] services = [.. names.Select(Find)];
+        string[] named = [.. services.OfType<ServiceStatus>().Select(service => service.Name).Distinct(StringComparer.OrdinalIgnoreCase)];
+
+        // What kept a service from being started, stopped and so on. One it happens to does not keep the others from having their turn.
+        var problems = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (string service in withDependents ? [] : named)
         {
-            if (Find(name) is not { } service)
+            try
             {
-                output.WriteLine($"Service not found: {name}");
-                result = Failed;
-                continue;
+                // One that is named as well is no surprise.
+                string[] others = [.. store.GetDependents(service, runningOnly: true).Select(dependent => dependent.Name).Except(named, StringComparer.OrdinalIgnoreCase)];
+                if (others.Length > 0)
+                    problems[service] = $"Not {done.ToLowerInvariant()}: {service}. Running services depend on it: {string.Join(", ", others)}. Add {WithDependents} to include them.";
             }
-
-            if (!withDependents && store.GetDependents(service.Name, runningOnly: true) is { Count: > 0 } dependents)
+            catch (ServiceException ex)
             {
-                output.WriteLine($"Not {done.ToLowerInvariant()}: {service.Name}. Running services depend on it: {string.Join(", ", dependents.Select(dependent => dependent.Name))}. Add {WithDependents} to include them.");
-                result = Failed;
-                continue;
+                problems[service] = Describe(new ServiceFailure(service, ex.Code));
             }
-
-            if (Report(service, runner.Run(new ServiceCommand(verb, [service.Name])))) output.WriteLine($"{done}: {service.Name}");
-            else result = Failed;
         }
-        return result;
+
+        // All in one command: what is restarted on account of another one is then not restarted once more for itself.
+        string[] rest = [.. named.Where(service => !problems.ContainsKey(service))];
+        if (rest.Length > 0)
+            foreach (ServiceFailure failure in runner.Run(new ServiceCommand(verb, rest))) problems[failure.Service] = Describe(failure);
+
+        for (int i = 0; i < names.Length; i++)
+        {
+            output.WriteLine(services[i] is not { } service ? $"Service not found: {names[i]}"
+                : problems.TryGetValue(service.Name, out string? problem) ? problem
+                : $"{done}: {service.Name}");
+        }
+        return problems.Count == 0 && !services.Contains(null) ? Success : Failed;
     }
 
     private int SetStartup(string name, StartupType startup)
@@ -142,22 +166,18 @@ public sealed class CommandLine(IServiceStore store, ServiceCommandRunner runner
             output.WriteLine($"Service not found: {name}");
             return Failed;
         }
-        if (!Report(service, runner.Run(new ServiceCommand(ServiceVerb.Configure, [service.Name]) { Startup = startup }))) return Failed;
+        if (runner.Run(new ServiceCommand(ServiceVerb.Configure, [service.Name]) { Startup = startup }) is [{ } failure, ..])
+        {
+            output.WriteLine(Describe(failure));
+            return Failed;
+        }
         output.WriteLine($"Startup type of {service.Name}: {startup}");
         return Success;
     }
 
-    /// <returns>True when nothing failed.</returns>
-    private bool Report(ServiceStatus service, IReadOnlyList<ServiceFailure> failures)
-    {
-        foreach (ServiceFailure failure in failures)
-        {
-            output.WriteLine(failure.Code == ServiceErrors.AccessDenied
-                ? $"Access denied: {service.Name}. Run the command as administrator."
-                : $"Failed: {service.Name}. {ServiceErrors.TextOf(failure.Code)} ({failure.Code})");
-        }
-        return failures.Count == 0;
-    }
+    private static string Describe(ServiceFailure failure) => failure.Code == ServiceErrors.AccessDenied
+        ? $"Access denied: {failure.Service}. Run the command as administrator."
+        : $"Failed: {failure.Service}. {ServiceErrors.TextOf(failure.Code)} ({failure.Code})";
 
     private int ExportHistory(string name, string file)
     {

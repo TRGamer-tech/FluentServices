@@ -195,7 +195,7 @@ $fs = "$env:LOCALAPPDATA\FluentServices\current\FluentServices.exe"
 & $fs --restart Spooler
 
 # Stop or restart a service together with the running services that depend on it.
-# Without this, the command names them and does nothing.
+# Without this, the command names those you did not name yourself and does nothing.
 & $fs --restart Spooler --with-dependents
 
 # Pause a service that can be paused, and let it run on

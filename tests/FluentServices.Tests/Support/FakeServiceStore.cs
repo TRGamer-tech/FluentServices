@@ -99,7 +99,7 @@ public sealed class FakeServiceStore : IServiceStore
         lock (_gate) _services[name].OnStop = before => steps.Select(step => step(before));
     }
 
-    /// <summary>Makes a request fail with an error, e.g. ("Start", 1069).</summary>
+    /// <summary>Makes a request fail with an error, e.g. ("Start", 1069), or one of the questions "GetConfiguration" and "GetDependents".</summary>
     public void Fail(string name, string request, int code)
     {
         lock (_gate) _services[name].Fails[request] = code;
@@ -168,7 +168,7 @@ public sealed class FakeServiceStore : IServiceStore
         lock (_gate)
         {
             ConfigurationsRead++;
-            Entry entry = Find(service);
+            Entry entry = Request("GetConfiguration", service, 0);
             return entry.IsUnreadable ? ServiceConfiguration.Unreadable : entry.Configuration;
         }
     }
@@ -188,7 +188,7 @@ public sealed class FakeServiceStore : IServiceStore
         {
             // Whoever needs a dependent has to be stopped before it.
             var found = new List<ServiceStatus>();
-            Collect(Find(service).Status.Name);
+            Collect(Request("GetDependents", service, 0).Status.Name);
             return [.. found.Where(dependent => !runningOnly || dependent.State != ServiceState.Stopped)];
 
             void Collect(string name)

@@ -18,6 +18,8 @@ public sealed class CommandLineTests : IDisposable
     private int Run(params string[] arguments) =>
         new CommandLine(_store, new ServiceCommandRunner(_store, wait: _ => { }), new ServiceHistory(_log), _output).Run(arguments);
 
+    private string[] Lines() => _output.ToString().Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+
     [Theory]
     [InlineData("--list", true)]
     [InlineData("--LIST", true)]
@@ -66,6 +68,18 @@ public sealed class CommandLineTests : IDisposable
     }
 
     [Fact]
+    public void List_IsNotSpoiledByAServiceThatIsRemovedMeanwhile()
+    {
+        _store.Add("A").Add("B").Add("C");
+        _store.Fail("B", "GetConfiguration", ServiceErrors.NotFound);
+
+        Assert.Equal(CommandLine.Success, Run("--list"));
+
+        using JsonDocument list = JsonDocument.Parse(_output.ToString());
+        Assert.Equal(["Automatic", "Unknown", "Automatic"], list.RootElement.EnumerateArray().Select(service => service.GetProperty("StartupType").GetString()));
+    }
+
+    [Fact]
     public void SeveralServices_AreStartedInOneGo_ByEitherName()
     {
         _store.Add("Spooler", ServiceState.Stopped, displayName: "Print Spooler").Add("Audiosrv", ServiceState.Stopped);
@@ -84,7 +98,44 @@ public sealed class CommandLineTests : IDisposable
         Assert.Equal(CommandLine.Failed, Run("--start", "A", "Gone", "B"));
 
         Assert.Equal(["Start A", "Start B"], _store.Calls);
-        Assert.Contains("Service not found: Gone", _output.ToString());
+        Assert.Equal(["Started: A", "Service not found: Gone", "Started: B"], Lines());
+    }
+
+    [Fact]
+    public void AServiceThatCannotBeAskedWhatNeedsIt_IsLeftAlone_AndTheOthersAreNot()
+    {
+        _store.Add("A").Add("B");
+        _store.Fail("A", "GetDependents", ServiceErrors.AccessDenied);
+
+        Assert.Equal(CommandLine.Failed, Run("--stop", "A", "B"));
+
+        Assert.Equal(["Stop B"], _store.Calls);
+        Assert.Equal(["Access denied: A. Run the command as administrator.", "Stopped: B"], Lines());
+    }
+
+    /// <summary>Whoever names both knows that the one stops with the other. "Leaf" is still a surprise.</summary>
+    [Fact]
+    public void ServicesThatAreNamedTogether_DoNotKeepEachOtherFromBeingStopped()
+    {
+        _store.Add("Base").Add("Top", dependsOn: ["Base"]).Add("Other").Add("Leaf", dependsOn: ["Other"]);
+
+        Assert.Equal(CommandLine.Failed, Run("--stop", "Base", "Other", "top"));
+
+        Assert.Equal(["Stop Top", "Stop Base"], _store.Calls);
+        Assert.Equal(["Stopped: Base", "Not stopped: Other. Running services depend on it: Leaf. Add --with-dependents to include them.", "Stopped: Top"], Lines());
+    }
+
+    [Theory]
+    [InlineData("--with-dependents")]
+    [InlineData]
+    public void ServicesThatNeedEachOther_AreRestartedOnce(params string[] option)
+    {
+        _store.Add("Base").Add("Top", dependsOn: ["Base"]);
+
+        Assert.Equal(CommandLine.Success, Run(["--restart", "Base", "Top", .. option]));
+
+        Assert.Equal(["Stop Top", "Stop Base", "Start Base", "Start Top"], _store.Calls);
+        Assert.Equal(["Restarted: Base", "Restarted: Top"], Lines());
     }
 
     [Theory]
