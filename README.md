@@ -56,8 +56,9 @@ that the app's updater reads.
   the `current` folder next to it. Keep the whole folder.
 
 Both look for a new release each time the app starts, download it and ask whether to restart to
-install it. Settings, About has a button for the same check. If the app is installed for all users,
-Windows asks for administrator rights before the update is installed.
+install it. If that fails, for example because the computer is not online yet, they try again after a
+minute, ten minutes and an hour. Settings, About has a button for the same check. If the app is
+installed for all users, Windows asks for administrator rights before the update is installed.
 
 ## What it does
 
