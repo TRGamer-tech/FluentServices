@@ -350,6 +350,28 @@ public sealed class ServicesViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task ThePinButton_SaysWhatItDoesToTheSelection()
+    {
+        _store.Add("A").Add("B");
+        ServicesViewModel list = await LoadedListAsync();
+        var told = new List<string?>();
+        list.PropertyChanged += (_, e) => told.Add(e.PropertyName);
+
+        Select(list, "A", "B");
+        Assert.Equal("Service.Pin", list.PinText);
+        list.TogglePinCommand.Execute(list.Find("A"));
+        Assert.Equal("Service.Pin", list.PinText);
+
+        told.Clear();
+        list.TogglePinCommand.Execute(null);
+        Assert.Equal("Service.Unpin", list.PinText);
+        Assert.Contains(nameof(ServicesViewModel.PinText), told);
+
+        list.TogglePinCommand.Execute(null);
+        Assert.Equal("Service.Pin", list.PinText);
+    }
+
+    [Fact]
     public async Task DisablingAService_IsAskedFirst()
     {
         _store.Add("A");

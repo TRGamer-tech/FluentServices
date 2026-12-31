@@ -143,6 +143,9 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
     public bool HasSeveralSelected => _selection.Count > 1;
     public string SelectionText => Loc.Format("Main.Batch.SelectedCountFormat", _selection.Count);
 
+    /// <summary>What <see cref="TogglePinCommand"/> does to the selected services: the pins come off once all of them have one.</summary>
+    public string PinText => Loc.Get(HasSelection && _selection.All(row => row.IsPinned) ? "Service.Unpin" : "Service.Pin");
+
     partial void OnSearchTextChanged(string value) => Refilter();
     partial void OnStateFilterIndexChanged(int value) => Refilter();
     partial void OnStartupFilterIndexChanged(int value) => Refilter();
@@ -166,6 +169,7 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(HasSelection));
         OnPropertyChanged(nameof(HasSeveralSelected));
         OnPropertyChanged(nameof(SelectionText));
+        OnPropertyChanged(nameof(PinText));
     }
 
     /// <summary>The row of the service of that name, if there is one.</summary>
@@ -327,6 +331,7 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
         {
             if (_disposed) return;
             foreach (ServiceRow row in _all.Values) row.IsPinned = _pinned.IsPinned(row.Info);
+            OnPropertyChanged(nameof(PinText));
             if (View == ServiceView.Pinned) Refilter();
         });
     }

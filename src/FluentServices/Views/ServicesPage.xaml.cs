@@ -58,6 +58,9 @@ public sealed partial class ServicesPage : Page
     /// <summary>For x:Bind: what a screen reader calls a control of a row, with the name of the service, e.g. "Start Print Spooler".</summary>
     public static string Named(string format, string service) => Loc.Format(format, service);
 
+    /// <summary>For x:Bind: what a screen reader calls the list. It says what the heading of the page says.</summary>
+    public static string NameOf(ServiceView view) => Loc.Get("View." + view);
+
     /// <summary>For x:Bind: what to say in place of an empty list. Without pinned services it is how to pin one.</summary>
     public static string WhyEmpty(ServiceView view) => Loc.Get(view switch
     {

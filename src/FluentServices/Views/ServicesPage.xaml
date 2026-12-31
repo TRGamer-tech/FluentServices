@@ -165,7 +165,7 @@
                         </MenuFlyout>
                     </AppBarButton.Flyout>
                 </AppBarButton>
-                <AppBarButton x:Name="BatchPinButton" Icon="Pin" Label="{x:Bind l:Loc.Get('Service.Pin')}" Command="{x:Bind ViewModel.TogglePinCommand}"/>
+                <AppBarButton x:Name="BatchPinButton" Icon="Pin" Label="{x:Bind ViewModel.PinText, Mode=OneWay}" Command="{x:Bind ViewModel.TogglePinCommand}"/>
                 <AppBarButton x:Name="ClearSelectionButton" Icon="ClearSelection" Label="{x:Bind l:Loc.Get('Main.Batch.ClearSelectionTooltip')}" Click="ClearSelection_Click"/>
             </CommandBar>
         </Grid>
@@ -182,7 +182,7 @@
                   ItemsSource="{x:Bind ViewModel.Services}"
                   KeyboardAcceleratorPlacementMode="Hidden"
                   ItemClick="ServiceList_ItemClick" SelectionChanged="ServiceList_SelectionChanged"
-                  AutomationProperties.Name="{x:Bind l:Loc.Get('View.All')}">
+                  AutomationProperties.Name="{x:Bind local:ServicesPage.NameOf(ViewModel.View), Mode=OneWay}">
             <ListView.Resources>
                 <!-- A pin that is set shows as a filled pin in the accent colour. The way WinUI marks a
                      button that is switched on, a list of pinned services is a column of coloured boxes.
