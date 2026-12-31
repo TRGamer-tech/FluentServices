@@ -34,19 +34,29 @@ public sealed partial class ServicesPage : Page
 
     public ServicesViewModel ViewModel { get; }
 
-    /// <summary>Selects a service of the list and brings it into view.</summary>
+    /// <summary>Selects a service of the list, brings it into view and gives it the keyboard, so that the keys of the list are for it.</summary>
     public void ScrollTo(ServiceRow row)
     {
         ServiceList.SelectedItem = row;
 
         // A list that has just been put on screen has no rows yet that it could scroll to.
-        if (ServiceList.IsLoaded) ServiceList.ScrollIntoView(row, ScrollIntoViewAlignment.Leading);
+        if (ServiceList.IsLoaded) Scroll();
         else ServiceList.Loaded += ScrollOnce;
 
         void ScrollOnce(object sender, RoutedEventArgs e)
         {
             ServiceList.Loaded -= ScrollOnce;
+            Scroll();
+        }
+
+        void Scroll()
+        {
             ServiceList.ScrollIntoView(row, ScrollIntoViewAlignment.Leading);
+            if (_dialogs.IsDialogOpen) return;
+
+            // Only the layout makes the row that can have the keyboard.
+            ServiceList.UpdateLayout();
+            (ServiceList.ContainerFromItem(row) as Control)?.Focus(FocusState.Programmatic);
         }
     }
 
