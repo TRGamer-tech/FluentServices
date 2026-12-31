@@ -49,9 +49,13 @@ public sealed class FakeServiceHistory : IServiceHistory
     /// <summary>What each read asked for.</summary>
     public List<(DateTimeOffset? Since, string? Service)> Requests { get; } = [];
 
+    /// <summary>Called while a read is under way, on the thread that reads.</summary>
+    public Action? Reading { get; set; }
+
     public IReadOnlyList<ServiceEvent> GetEvents(int most, DateTimeOffset? since = null, ServiceInfo? service = null, CancellationToken cancellation = default)
     {
         lock (Requests) Requests.Add((since, service?.Name));
+        Reading?.Invoke();
         if (Unreadable) throw new HistoryUnavailableException(ServiceEvent.Log, new UnauthorizedAccessException("Access is denied."));
         return [.. Events.Where(e => (since is null || e.Time >= since) && (service is null || e.IsAbout(service))).OrderByDescending(e => e.Time).Take(most)];
     }

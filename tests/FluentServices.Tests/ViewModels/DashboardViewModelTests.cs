@@ -61,7 +61,7 @@ public sealed class DashboardViewModelTests : IDisposable
 
         await _dashboard.ShowAsync();
 
-        Assert.Equal((4, 1, 2), (_dashboard.Total, _dashboard.NotRunningCount, _dashboard.ProblemCount));
+        Assert.Equal((4, 1, "2"), (_dashboard.Total, _dashboard.NotRunningCount, _dashboard.ProblemText));
         Assert.Equal(["Fallen"], _dashboard.NotRunning.Select(line => line.Name));
         Assert.Equal(["Fallen", "Up"], _dashboard.Pinned.Select(line => line.Name));
         Assert.Equal("Dashboard.Pinned.SomeStopped", _dashboard.PinnedNote);
@@ -166,9 +166,39 @@ public sealed class DashboardViewModelTests : IDisposable
         await _dashboard.ShowAsync();
         Assert.Equal("Details.History.Unavailable", _dashboard.Problem);
         Assert.Equal(1, _dashboard.Total);
+        Assert.Equal(("-", ""), (_dashboard.ProblemText, _dashboard.ProblemNote));
+        Assert.False(_dashboard.LogIsEmpty);
 
         _history.Unreadable = false;
         await _dashboard.LoadAsync();
         Assert.False(_dashboard.HasProblem);
+        Assert.Equal("0", _dashboard.ProblemText);
+        Assert.True(_dashboard.LogIsEmpty);
+
+        _history.Unreadable = true;
+        await _dashboard.LoadAsync();
+        Assert.False(_dashboard.LogIsEmpty);
+    }
+
+    [Fact]
+    public async Task WhileTheLogIsRead_NothingIsSaidAboutIt_AndWhatWasThereStays()
+    {
+        _store.Add("Spooler");
+        await _catalog.LookAsync();
+        _history.Events.Add(Event(ServiceEventKind.Crashed, 1));
+        var shown = new List<(string Problems, bool SaysEmpty, int Entries)>();
+        _history.Reading = () =>
+        {
+            // Whatever makes the page show itself meanwhile.
+            _dashboard.Filter = LogFilter.Problems;
+            _dashboard.Filter = LogFilter.All;
+            shown.Add((_dashboard.ProblemText, _dashboard.LogIsEmpty, _dashboard.Log.Count));
+        };
+
+        await _dashboard.ShowAsync();
+        await _dashboard.LoadAsync();
+
+        Assert.Equal([("-", false, 0), ("1", false, 1)], shown);
+        Assert.Single(_dashboard.Log);
     }
 }

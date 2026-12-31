@@ -115,6 +115,11 @@ public sealed class ServiceDetailsViewModelTests : IDisposable
         Assert.Equal("Details.History.Unavailable", details.Problem);
         Assert.Single(details.NeededBy);
         Assert.False(details.IsLoading);
+        Assert.False(details.ShowsNoHistory);
+
+        _history.Unreadable = false;
+        await details.LoadHistoryAsync();
+        Assert.True(details.ShowsNoHistory);
     }
 
     [Fact]

@@ -64,8 +64,8 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
     private readonly ReadQueue _reads = new();
     private readonly CancellationTokenSource _closing = new();
 
-    // The events of the period, newest first.
-    private IReadOnlyList<ServiceEvent> _events = [];
+    // The events of the period, newest first. Null until they could be read for the first time.
+    private IReadOnlyList<ServiceEvent>? _events;
     private bool _isShown, _refreshPlanned;
 
     public DashboardViewModel(ServiceCatalog catalog, PinnedServices pinned, IServiceHistory history, IShellNavigator navigator, IUiThread ui, TimeProvider time)
@@ -92,7 +92,7 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
     [ObservableProperty] private int _notRunningCount;
     [ObservableProperty] private string _pinnedText = "";
     [ObservableProperty] private string _pinnedNote = "";
-    [ObservableProperty] private int _problemCount;
+    [ObservableProperty] private string _problemText = "";
     [ObservableProperty] private string _problemNote = "";
 
     /// <summary>Why the services or the event log could not be read.</summary>
@@ -112,7 +112,9 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
 
     public bool NothingPinned => Pinned.Count == 0;
     public bool AllRunning => NotRunning.Count == 0;
-    public bool LogIsEmpty => Log.Count == 0 && !IsLoading;
+
+    /// <summary>Windows recorded nothing, which nobody knows before the log could be read.</summary>
+    public bool LogIsEmpty => Log.Count == 0 && _events is not null && HistoryProblem is null;
 
     partial void OnFilterChanged(LogFilter value) => Present();
 
@@ -137,8 +139,7 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
     [RelayCommand]
     public async Task LoadAsync()
     {
-        _events = [];
-        await Task.WhenAll(_catalog.ReloadAsync(), ReadEventsAsync());
+        await Task.WhenAll(_catalog.ReloadAsync(), ReadEventsAsync(anew: true));
         Present();
     }
 
@@ -174,15 +175,16 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
     /// <summary>The read that the last change of a service set off. Tests wait on this instead of on the clock.</summary>
     internal Task PendingRefresh { get; private set; } = Task.CompletedTask;
 
-    /// <summary>Reads the events since the newest one it has, or of the whole period if it has none. Never throws.</summary>
-    private Task ReadEventsAsync() => _reads.Enqueue(async () =>
+    /// <summary>Reads the events since the newest one it has. If it has none, or is to begin <paramref name="anew"/>, those of the whole period. Never throws.</summary>
+    private Task ReadEventsAsync(bool anew = false) => _reads.Enqueue(async () =>
     {
         // The times in the log are those of the time zone Windows uses now. .NET keeps the zone it
         // read first until its cache is cleared.
         TimeZoneInfo.ClearCachedData();
 
         DateTimeOffset start = _time.GetUtcNow() - Period;
-        IReadOnlyList<ServiceEvent> had = _events;
+        // What it has stays on screen until the read is done.
+        IReadOnlyList<ServiceEvent> had = anew ? [] : _events ?? [];
         IsLoading = had.Count == 0;
         try
         {
@@ -232,12 +234,14 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
         PinnedNote = Loc.Get(pinned.Count == 0 ? "Dashboard.Pinned.None" : pinnedRunning == pinned.Count ? "Dashboard.Pinned.AllRunning" : "Dashboard.Pinned.SomeStopped");
         Pinned.SyncWith([.. pinned.Select(service => LineOf(service, ServiceText.State(service.State)))]);
 
-        ProblemCount = _events.Count(e => e.IsProblem);
-        int failing = _events.Where(e => e.IsProblem).Select(e => e.Name.Length > 0 ? e.Name : e.Service).Distinct(StringComparer.OrdinalIgnoreCase).Count();
-        ProblemNote = Loc.Format("Dashboard.Problems.NoteFormat", failing);
+        IReadOnlyList<ServiceEvent> events = _events ?? [];
+        List<ServiceEvent> problems = [.. events.Where(e => e.IsProblem)];
+        int failing = problems.Select(e => e.Name.Length > 0 ? e.Name : e.Service).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+        ProblemText = _events is null ? "-" : problems.Count.ToString(CultureInfo.CurrentCulture);
+        ProblemNote = _events is null ? "" : Loc.Format("Dashboard.Problems.NoteFormat", failing);
 
         ILookup<string, ServiceInfo> byDisplayName = services.Values.ToLookup(service => service.DisplayName, StringComparer.OrdinalIgnoreCase);
-        Log.SyncWith([.. _events.Where(Passes).Take(MostShown).Select(e => EntryOf(e, services, byDisplayName))]);
+        Log.SyncWith([.. events.Where(Passes).Take(MostShown).Select(e => EntryOf(e, services, byDisplayName))]);
 
         OnPropertyChanged(nameof(NothingPinned));
         OnPropertyChanged(nameof(AllRunning));

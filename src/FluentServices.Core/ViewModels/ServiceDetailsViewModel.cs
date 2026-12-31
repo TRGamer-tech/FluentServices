@@ -48,6 +48,9 @@ public sealed partial class ServiceDetailsViewModel : ObservableObject, IDisposa
     private readonly TimeProvider _time;
     private CancellationTokenSource? _loading;
 
+    // Whether the last read of the history failed.
+    private bool _isUnknown;
+
     internal ServiceDetailsViewModel(ServiceRow service, IServiceStore store, ServiceCatalog catalog, IServiceHistory history, IFilePicker files,
         IClipboard clipboard, TimeProvider time)
     {
@@ -100,7 +103,8 @@ public sealed partial class ServiceDetailsViewModel : ObservableObject, IDisposa
 
     public bool HasProblem => Problem is not null;
 
-    public bool ShowsNoHistory => !IsLoading && Entries.Count == 0;
+    /// <summary>Nothing was recorded. After a read that failed, nobody knows that.</summary>
+    public bool ShowsNoHistory => !IsLoading && !_isUnknown && Entries.Count == 0;
 
     /// <summary>Reads what the row does not have. Call once when the details open.</summary>
     public async Task LoadAsync()
@@ -154,6 +158,7 @@ public sealed partial class ServiceDetailsViewModel : ObservableObject, IDisposa
             DateTimeOffset? since = Since((HistoryPeriod)PeriodIndex);
             IReadOnlyList<ServiceEvent> events = await Task.Run(() => _history.GetEvents(MostEvents, since, Row.Info, loading.Token), loading.Token);
             if (loading.IsCancellationRequested) return;
+            _isUnknown = false;
             Present(events);
         }
         catch (OperationCanceledException)
@@ -162,6 +167,7 @@ public sealed partial class ServiceDetailsViewModel : ObservableObject, IDisposa
         }
         catch (HistoryUnavailableException ex)
         {
+            _isUnknown = true;
             Present([]);
             Problem = Loc.Format("Details.History.Unavailable", ex.InnerException?.Message ?? ex.Message);
         }

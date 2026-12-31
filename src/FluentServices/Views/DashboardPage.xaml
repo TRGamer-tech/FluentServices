@@ -118,7 +118,7 @@
                     <Grid x:Name="ProblemsTile" Grid.Column="3" Style="{StaticResource TileStyle}">
                         <StackPanel Spacing="4">
                             <TextBlock Text="{x:Bind l:Loc.Get('Dashboard.Problems.Title')}" Style="{StaticResource FigureNameStyle}" TextWrapping="Wrap"/>
-                            <TextBlock x:Name="ProblemCountFigure" Text="{x:Bind ViewModel.ProblemCount, Mode=OneWay}" Style="{StaticResource TitleTextBlockStyle}"/>
+                            <TextBlock x:Name="ProblemCountFigure" Text="{x:Bind ViewModel.ProblemText, Mode=OneWay}" Style="{StaticResource TitleTextBlockStyle}"/>
                             <TextBlock Text="{x:Bind ViewModel.ProblemNote, Mode=OneWay}" Style="{StaticResource NoteStyle}" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Grid>
