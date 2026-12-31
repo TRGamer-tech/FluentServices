@@ -173,7 +173,7 @@
         <ProgressBar Grid.Row="3" VerticalAlignment="Top" IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}"/>
 
         <TextBlock x:Name="EmptyText" Grid.Row="3" Margin="0,48,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
-                   Text="{x:Bind local:ServicesPage.WhyEmpty(ViewModel.View), Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                   Text="{x:Bind ViewModel.EmptyText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                    Visibility="{x:Bind ViewModel.ShowsNothing, Mode=OneWay}"/>
 
         <!-- Hidden: the keys would otherwise show as a tooltip, "Ctrl+E", wherever the pointer rests on the list. -->

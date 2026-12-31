@@ -63,14 +63,6 @@ public sealed partial class ServicesPage : Page
     /// <summary>For x:Bind: what a screen reader calls the list. It says what the heading of the page says.</summary>
     public static string NameOf(ServiceView view) => Loc.Get("View." + view);
 
-    /// <summary>For x:Bind: what to say in place of an empty list. Without pinned services it is how to pin one.</summary>
-    public static string WhyEmpty(ServiceView view) => Loc.Get(view switch
-    {
-        ServiceView.Pinned => "Services.Empty.Pinned",
-        ServiceView.NotRunning => "Services.Empty.NotRunning",
-        _ => "Services.Empty.Filtered"
-    });
-
     /// <summary>Shows the details of a service. What the user asks for in there is carried out once the dialog has closed.</summary>
     private async Task ShowDetailsAsync(ServiceRow row)
     {

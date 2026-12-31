@@ -190,6 +190,39 @@ public sealed class ServicesViewModelTests : IDisposable
         Assert.Equal(expected, Names(NewList()));
     }
 
+    /// <summary>"All good" and "nothing is pinned yet" must not be said when the search or a filter hides what there is.</summary>
+    [Fact]
+    public async Task AnEmptyList_SaysThatAViewHasNothing_OnlyWhenThatIsSo()
+    {
+        _store.Add("Up").Add("Down", ServiceState.Stopped);
+        ServicesViewModel list = await LoadedListAsync();
+        string shown = "";
+        list.PropertyChanged += (_, e) => shown = e.PropertyName == nameof(list.EmptyText) ? list.EmptyText : shown;
+
+        list.View = ServiceView.Pinned;
+        Assert.Equal("Services.Empty.Pinned", shown);
+        list.SearchText = "nothing like it";
+        Assert.Equal("Services.Empty.Pinned", shown);
+        _pinned.SetPinned(_catalog.Services["Up"], true);
+        Assert.Equal("Services.Empty.Filtered", shown);
+
+        list.View = ServiceView.NotRunning;
+        Assert.Equal("Services.Empty.Filtered", shown);
+        list.SearchText = "";
+        list.StateFilterIndex = (int)ServiceStateFilter.Running;
+        Assert.Equal("Services.Empty.Filtered", shown);
+        _store.Set("Down", ServiceState.Running);
+        await _catalog.LookAsync();
+        list.StateFilterIndex = (int)ServiceStateFilter.All;
+        Assert.Equal("Services.Empty.NotRunning", shown);
+
+        // Nobody knows by now whether all is well.
+        _store.ListingFails = 5;
+        await _catalog.LookAsync();
+        Assert.Equal("Services.Empty.Filtered", shown);
+        Assert.True(list.ShowsNothing);
+    }
+
     [Fact]
     public async Task Sorting_ByTheSameAgain_TurnsItAround_AndEqualServicesStayInAlphabeticalOrder()
     {

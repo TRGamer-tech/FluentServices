@@ -97,13 +97,24 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
 
     /// <summary>Why the services could not be read the last time, if they could not.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasLoadError))]
+    [NotifyPropertyChangedFor(nameof(HasLoadError), nameof(EmptyText))]
     private string? _loadError;
 
     public bool HasLoadError => LoadError is not null;
 
     /// <summary>There are services, but none that what the user chose would show.</summary>
     public bool ShowsNothing => Services.Count == 0 && !IsLoading;
+
+    /// <summary>
+    /// What to say in place of an empty list. Without pinned services that is how to pin one, and without
+    /// any that should be running that all is well: only when there are none, not when the search or a filter hides them.
+    /// </summary>
+    public string EmptyText => Loc.Get(HasLoadError || _all.Values.Any(IsInView) ? "Services.Empty.Filtered" : View switch
+    {
+        ServiceView.Pinned => "Services.Empty.Pinned",
+        ServiceView.NotRunning => "Services.Empty.NotRunning",
+        _ => "Services.Empty.Filtered"
+    });
 
     [ObservableProperty] private string _searchText = "";
 
@@ -372,18 +383,20 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
         Services.SyncWith([.. Ordered(_all.Values.Where(Matches))], ListControl);
         OnPropertyChanged(nameof(CountText));
         OnPropertyChanged(nameof(ShowsNothing));
+        OnPropertyChanged(nameof(EmptyText));
     }
+
+    private bool IsInView(ServiceRow row) => View switch
+    {
+        ServiceView.Pinned => row.IsPinned,
+        ServiceView.NotRunning => row.ShouldBeRunning,
+        ServiceView.NotMicrosoft => !row.Info.Program.IsFromMicrosoft,
+        _ => true
+    };
 
     private bool Matches(ServiceRow row)
     {
-        bool fits = View switch
-        {
-            ServiceView.Pinned => row.IsPinned,
-            ServiceView.NotRunning => row.ShouldBeRunning,
-            ServiceView.NotMicrosoft => !row.Info.Program.IsFromMicrosoft,
-            _ => true
-        };
-        fits = fits && (ServiceStateFilter)StateFilterIndex switch
+        bool fits = IsInView(row) && (ServiceStateFilter)StateFilterIndex switch
         {
             ServiceStateFilter.Running => row.State == ServiceState.Running,
             ServiceStateFilter.Stopped => row.State == ServiceState.Stopped,
