@@ -63,30 +63,43 @@ public sealed class WindowManager(IServiceProvider services, ISettingsStore sett
         RestoreSize(window);
 
         // Only the first window's size is remembered; the others are side views.
-        if (entry.Number == 1) window.AppWindow.Changed += RememberSize;
+        AppWindow frame = window.AppWindow;
+        if (entry.Number == 1) frame.Changed += RememberSize;
+        frame.Closing += Frame_Closing;
+        frame.Changed += Frame_Changed;
+        window.Closed += Window_Closed;
+        window.Activate();
+        TellCatalog();
 
         // While the app has its icon in the notification area, closing a window only hides it,
         // and so does minimizing it if the user asked for that.
-        window.AppWindow.Closing += (_, args) =>
+        void Frame_Closing(AppWindow sender, AppWindowClosingEventArgs args)
         {
             if (entry.ClosesForGood || !settings.Current.EnableTrayIcon) return;
             args.Cancel = true;
             Hide(entry);
-        };
-        window.AppWindow.Changed += (sender, _) =>
+        }
+
+        void Frame_Changed(AppWindow sender, AppWindowChangedEventArgs args)
         {
             if (!entry.IsHidden && settings.Current is { EnableTrayIcon: true, MinimizeToTray: true }
                 && sender.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized }) Hide(entry);
-        };
+        }
 
-        window.Closed += (_, _) =>
+        void Window_Closed(object sender, WindowEventArgs args)
         {
             _windows.Remove(entry);
             entry.Scope?.Dispose();
             TellCatalog();
-        };
-        window.Activate();
-        TellCatalog();
+            if (_windows.Count == 0) return; // the app is about to end, and all of its memory goes
+
+            // A handler stays registered although its window is gone. Through one that is left, the
+            // window would stay in memory with everything it has shown, for as long as the app runs.
+            frame.Changed -= RememberSize;
+            frame.Closing -= Frame_Closing;
+            frame.Changed -= Frame_Changed;
+            window.Closed -= Window_Closed;
+        }
     }
 
     /// <summary>Brings the first window to the front, e.g. when the app is started a second time.</summary>
