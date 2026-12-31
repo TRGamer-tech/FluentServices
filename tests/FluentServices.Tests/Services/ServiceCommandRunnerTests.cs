@@ -30,7 +30,19 @@ public class ServiceCommandRunnerTests
         Assert.Empty(Run(ServiceVerb.Start, "Slow"));
 
         Assert.Equal(ServiceState.Running, _store.StateOf("Slow"));
-        Assert.Equal(TimeSpan.FromMilliseconds(400), _waited);
+        Assert.Equal(3 * ServiceCommandRunner.FirstPause, _waited);
+    }
+
+    [Fact]
+    public void AServiceThatTakesItsTime_IsLookedAtFiveTimesASecond()
+    {
+        _store.Add("Slow", ServiceState.Stopped);
+        _store.OnStart("Slow", [.. Enumerable.Range(1, 104).Select(step => (Func<ServiceStatus, ServiceStatus>)(s => Starting(s, step))), s => s with { State = ServiceState.Running }]);
+
+        Assert.Empty(Run(ServiceVerb.Start, "Slow"));
+
+        // 20, 40, 80 and 160 milliseconds, and from then on 200.
+        Assert.Equal(TimeSpan.FromMilliseconds(300) + 100 * ServiceCommandRunner.LongestPause, _waited);
     }
 
     [Fact]

@@ -14,7 +14,11 @@ public sealed class ServiceCommandRunner
     /// <summary>The most a service gets by asking for more.</summary>
     internal static readonly TimeSpan MostPatience = TimeSpan.FromMinutes(3);
 
-    private static readonly TimeSpan LookEvery = TimeSpan.FromMilliseconds(200);
+    /// <summary>
+    /// The time between two looks at a service. Most are where they were to go within a few
+    /// milliseconds, so the first look comes soon, and every further one after twice the time.
+    /// </summary>
+    internal static readonly TimeSpan FirstPause = TimeSpan.FromMilliseconds(20), LongestPause = TimeSpan.FromMilliseconds(200);
 
     private readonly IServiceStore _store;
     private readonly TimeProvider _time;
@@ -219,6 +223,7 @@ public sealed class ServiceCommandRunner
     {
         (ServiceState State, int Progress)? seen = null;
         long since = _time.GetTimestamp();
+        TimeSpan pause = FirstPause;
         while (true)
         {
             ServiceStatus status = _store.GetStatus(service);
@@ -233,7 +238,8 @@ public sealed class ServiceCommandRunner
             TimeSpan patience = status.NextStepWithin > Patience ? status.NextStepWithin : Patience;
             if (patience > MostPatience) patience = MostPatience;
             if (_time.GetElapsedTime(since) > patience) throw new ServiceException(service, ServiceErrors.TimedOut);
-            _wait(LookEvery);
+            _wait(pause);
+            pause = pause * 2 < LongestPause ? pause * 2 : LongestPause;
         }
     }
 }
