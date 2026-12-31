@@ -56,14 +56,14 @@ public sealed class PinnedServicesTests : IDisposable
         _store.Add("Spooler").Add("Audiosrv");
         await LooksAsync();
 
-        _pinned.SetPinned(_catalog.Services["Spooler"], true);
-        _pinned.SetPinned(_catalog.Services["Spooler"], true);
-        _pinned.SetPinned(_catalog.Services["Audiosrv"], true);
+        _pinned.SetPinned([_catalog.Services["Spooler"]], true);
+        _pinned.SetPinned([_catalog.Services["Spooler"]], true);
+        _pinned.SetPinned([_catalog.Services["Audiosrv"]], true);
 
         Assert.Equal(["Spooler", "Audiosrv"], _settings.Current.PinnedServices);
         Assert.True(_pinned.IsPinned(_catalog.Services["Spooler"]));
 
-        _pinned.SetPinned(_catalog.Services["Spooler"], false);
+        _pinned.SetPinned([_catalog.Services["Spooler"]], false);
 
         Assert.Equal(["Audiosrv"], _settings.Current.PinnedServices);
         Assert.False(_pinned.IsPinned(_catalog.Services["Spooler"]));
@@ -74,7 +74,7 @@ public sealed class PinnedServicesTests : IDisposable
     {
         _store.Add("cbdhsvc_3a4f1", isPerUser: true);
         await LooksAsync();
-        _pinned.SetPinned(_catalog.Services["cbdhsvc_3a4f1"], true);
+        _pinned.SetPinned([_catalog.Services["cbdhsvc_3a4f1"]], true);
 
         _store.Remove("cbdhsvc_3a4f1");
         _store.Add("cbdhsvc_77c02", isPerUser: true);

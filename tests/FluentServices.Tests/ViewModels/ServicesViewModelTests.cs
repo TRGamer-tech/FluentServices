@@ -206,7 +206,7 @@ public sealed class ServicesViewModelTests : IDisposable
         Assert.Equal("Services.Empty.Pinned", shown);
         list.SearchText = "nothing like it";
         Assert.Equal("Services.Empty.Pinned", shown);
-        _pinned.SetPinned(_catalog.Services["Up"], true);
+        _pinned.SetPinned([_catalog.Services["Up"]], true);
         Assert.Equal("Services.Empty.Filtered", shown);
 
         list.View = ServiceView.NotRunning;
@@ -472,16 +472,21 @@ public sealed class ServicesViewModelTests : IDisposable
     [Fact]
     public async Task PinningASelection_PinsAll_UnlessAllArePinnedAlready()
     {
-        _store.Add("A").Add("B");
+        _store.Add("A").Add("B").Add("C").Add("Other");
         ServicesViewModel list = await LoadedListAsync();
         list.Find("A")!.PinSwitch = true;
-        Select(list, "A", "B");
+        Select(list, "A", "B", "C");
+        // Every change of the settings has all rows look for their pin, so many services must not make many changes.
+        int changes = 0;
+        _settings.Changed += (_, _) => changes++;
 
         list.TogglePinCommand.Execute(null);
-        Assert.Equal(["A", "B"], _settings.Current.PinnedServices.Order());
+        Assert.Equal(["A", "B", "C"], _settings.Current.PinnedServices.Order());
+        Assert.Equal(1, changes);
 
         list.TogglePinCommand.Execute(null);
         Assert.Empty(_settings.Current.PinnedServices);
+        Assert.Equal(2, changes);
     }
 
     [Fact]

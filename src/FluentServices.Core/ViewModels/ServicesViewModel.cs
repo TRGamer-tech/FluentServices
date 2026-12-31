@@ -268,7 +268,7 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
     {
         List<ServiceRow> rows = Targets(row, _ => true);
         bool pin = rows.Any(target => !target.IsPinned);
-        foreach (ServiceRow target in rows) _pinned.SetPinned(target.Info, pin);
+        _pinned.SetPinned(rows.Select(target => target.Info), pin);
     }
 
     [RelayCommand]
@@ -367,7 +367,7 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
                 continue;
             }
             row = new ServiceRow(info) { IsPinned = _pinned.IsPinned(info) };
-            row.PinChangeRequested += (changed, pin) => _pinned.SetPinned(changed.Info, pin);
+            row.PinChangeRequested += (changed, pin) => _pinned.SetPinned([changed.Info], pin);
             _all[info.Name] = row;
         }
 

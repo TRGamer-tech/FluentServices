@@ -58,13 +58,14 @@ public sealed class PinnedServices : IDisposable
     public bool IsPinned(ServiceInfo service) =>
         _settings.Current.PinnedServices.Contains(service.LastingName, StringComparer.OrdinalIgnoreCase);
 
-    public void SetPinned(ServiceInfo service, bool pinned)
+    /// <summary>Pins the services or takes the pins off them, all in one change of the settings: every such change has all rows look for their pin again.</summary>
+    public void SetPinned(IEnumerable<ServiceInfo> services, bool pinned)
     {
-        string name = service.LastingName;
+        string[] names = [.. services.Select(service => service.LastingName)];
         _settings.Update(settings =>
         {
-            IEnumerable<string> others = settings.PinnedServices.Where(other => !other.Equals(name, StringComparison.OrdinalIgnoreCase));
-            return settings with { PinnedServices = (pinned ? others.Append(name) : others).ToValueList() };
+            IEnumerable<string> others = settings.PinnedServices.Except(names, StringComparer.OrdinalIgnoreCase);
+            return settings with { PinnedServices = (pinned ? others.Union(names, StringComparer.OrdinalIgnoreCase) : others).ToValueList() };
         });
     }
 
