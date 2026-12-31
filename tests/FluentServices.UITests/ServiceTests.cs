@@ -150,12 +150,12 @@ public sealed class ServiceTests : IDisposable
 
         app.Require("EditorProgram").AsTextBox().Text = program;
         NumberIn(app, "EditorRestartDelay").Text = "3";
-        NumberIn(app, "EditorForgetAfter").Text = "2";
         app.Require("EditorAlsoAfterErrors").AsCheckBox().Toggle();
-        app.Snapshot("filled");
-        app.Require("PrimaryButton").AsButton().Invoke();
 
-        Assert.True(AppSession.Eventually(() => app.Find("EditorStartup", 500) is null), "The editor did not close. " + ProblemShown(app));
+        // Enter saves from every field, and with it what was typed into that field right before.
+        app.Require("EditorForgetAfter").TypeText("2");
+        app.Snapshot("filled");
+        Assert.True(ClosesWithEnter(app), "Enter did not save. " + ProblemShown(app));
         Assert.Contains("AUTO_START  (DELAYED)", WindowsServices.SettingsOf(name));
         string recovery = WindowsServices.RecoveryOf(name);
         Assert.Equal(2, recovery.Split("RESTART -- Delay = 180000 milliseconds").Length - 1);
@@ -267,8 +267,7 @@ public sealed class ServiceTests : IDisposable
         app.Require("SearchBox").TypeText("Together");
         Assert.True(AppSession.Eventually(() => RowsIn(app) == 2), "The list does not show the two services.");
 
-        foreach (string service in new[] { "Together one", "Together two" })
-            (app.FindByName("Select " + service, ControlType.CheckBox) ?? throw new InvalidOperationException($"The row of '{service}' has no check box.")).AsCheckBox().Toggle();
+        foreach (string service in new[] { "Together one", "Together two" }) Tick(app, service);
         Assert.Equal("2 selected", app.Require("SelectionCount").Name);
         app.Snapshot("selected");
 
@@ -281,6 +280,48 @@ public sealed class ServiceTests : IDisposable
         Assert.Contains("Do you want to stop 2 services?", app.OpenDialogText());
         app.Require("PrimaryButton").AsButton().Invoke();
         Assert.True(AppSession.Eventually(() => WindowsServices.StateOf(first) == "STOPPED" && WindowsServices.StateOf(second) == "STOPPED"), "The services were not both stopped. " + app.OpenDialogText());
+    }
+
+    /// <summary>
+    /// Sorted by status, a service that starts goes up past others. The rows it passes stay selected,
+    /// and a row that changes place itself takes the selection and the keyboard along.
+    /// </summary>
+    [Fact]
+    public void SortedByStatus_WhatIsSelected_StaysSelected_WhenServicesChangePlace()
+    {
+        foreach (string service in new[] { "Changes place A", "Changes place B", "Changes place D" }) _windows.Create(service);
+        string startsElsewhere = _windows.Create("Changes place C");
+        using var app = AppSession.Launch("sorted");
+        app.Require("SearchBox").TypeText("Changes place");
+        Assert.True(AppSession.Eventually(() => RowsIn(app) == 4), "The list does not show the four services.");
+        app.ToolbarButton("SortButton").Press();
+        app.Require("SortByStateItem").Press();
+        foreach (string service in new[] { "Changes place A", "Changes place B" }) Tick(app, service);
+        Assert.Equal("2 selected", app.Require("SelectionCount").Name);
+
+        WindowsServices.Start(startsElsewhere);
+        AssertTheOrder("Changes place C, Running", "Changes place A, Stopped", "Changes place B, Stopped", "Changes place D, Stopped");
+        app.Snapshot("another-started");
+        Assert.Equal(["Changes place A, Stopped", "Changes place B, Stopped"], SelectedRows());
+
+        FocusRow(app, "Changes place B");
+        Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, VirtualKeyShort.ENTER);
+        AssertTheOrder("Changes place B, Running", "Changes place C, Running", "Changes place A, Stopped", "Changes place D, Stopped");
+        app.Snapshot("selected-one-started");
+        Assert.Equal(["Changes place B, Running"], SelectedRows());
+        Assert.True(AppSession.Eventually(() => app.Find(AppSession.IsRowOf("Changes place B"))!.Properties.HasKeyboardFocus.Value, 5), "The row lost the keyboard when it changed place.");
+
+        void AssertTheOrder(params string[] expected)
+        {
+            string[] rows = [];
+            bool inOrder = AppSession.Eventually(() => (rows = [.. Rows().Select(row => row.Name)]).SequenceEqual(expected), 30);
+            Assert.True(inOrder, $"The list shows {string.Join("; ", rows)} instead of {string.Join("; ", expected)}. {app.OpenDialogText()}");
+        }
+
+        IEnumerable<AutomationElement> Rows() =>
+            AppSession.Walk(app.Require("ServiceList")).Where(element => element.Is(ControlType.ListItem)).OrderBy(row => row.BoundingRectangle.Top);
+
+        string[] SelectedRows() => [.. Rows().Where(row => row.Patterns.SelectionItem.Pattern.IsSelected.Value).Select(row => row.Name)];
     }
 
     [Fact]
@@ -297,6 +338,16 @@ public sealed class ServiceTests : IDisposable
         FocusRow(app, "Obeys the keyboard");
         Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, VirtualKeyShort.KEY_D);
         Assert.True(AppSession.Eventually(() => app.SavedSetting("PinnedServices")?.Contains(name) == true), "Ctrl+D did not pin the service.");
+
+        // The menu of the row opens for the keyboard as well. This service is pinned by now, which tells that it is the menu of this row.
+        FocusRow(app, "Obeys the keyboard");
+        Keyboard.TypeSimultaneously(VirtualKeyShort.SHIFT, VirtualKeyShort.F10);
+        AutomationElement? pin = app.Find("RowPinItem", 10000);
+        app.Snapshot("menu");
+        Assert.True(pin != null, "Shift+F10 did not open the menu of the row.");
+        Assert.Equal("Unpin", pin.Name);
+        pin.Press();
+        Assert.True(AppSession.Eventually(() => app.SavedSetting("PinnedServices")?.Contains(name) == false), "Unpin in the menu did not take the pin off the service.");
 
         FocusRow(app, "Obeys the keyboard");
         Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, VirtualKeyShort.KEY_E);
@@ -412,6 +463,19 @@ public sealed class ServiceTests : IDisposable
         row.Focus();
         Thread.Sleep(300);
     }
+
+    /// <summary>Selects a row, or lets go of it, with its check box.</summary>
+    private static void Tick(AppSession app, string displayName) =>
+        (app.FindByName("Select " + displayName, ControlType.CheckBox) ?? throw new InvalidOperationException($"The row of '{displayName}' has no check box.")).AsCheckBox().Toggle();
+
+    /// <summary>Presses Enter in the editor, once more if the key got lost on the way, and says whether that closed it.</summary>
+    private static bool ClosesWithEnter(AppSession app) => AppSession.Eventually(() =>
+    {
+        if (app.Find("EditorStartup", 0) is null) return true;
+        app.Window.WaitForTheForeground();
+        Keyboard.Type(VirtualKeyShort.ENTER);
+        return AppSession.Eventually(() => app.Find("EditorStartup", 0) is null, 10);
+    }, seconds: 40);
 
     private static ToggleButton Pin(AppSession app, string displayName) =>
         (app.FindByName("Pin " + displayName, ControlType.Button, 10000) ?? throw new InvalidOperationException($"The row of '{displayName}' has no pin.")).AsToggleButton();

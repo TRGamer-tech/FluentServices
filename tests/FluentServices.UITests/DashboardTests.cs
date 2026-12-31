@@ -83,6 +83,7 @@ public sealed class DashboardTests : IDisposable
         AutomationElement? row = app.Find(AppSession.IsRowOf(displayName), 20000);
         app.Snapshot("service-list");
         Assert.True(row != null && row.Patterns.SelectionItem.Pattern.IsSelected.Value, "The list does not show the service as selected.");
+        Assert.True(AppSession.Eventually(() => row.Properties.HasKeyboardFocus.Value, 5), "The keyboard stayed behind: the keys of the list do nothing for the service it shows.");
     }
 
     /// <summary>
