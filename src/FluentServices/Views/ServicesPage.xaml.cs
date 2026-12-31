@@ -132,6 +132,14 @@ public sealed partial class ServicesPage : Page
         RowPinItem.Text = Loc.Get(row.IsPinned ? "Service.Unpin" : "Service.Pin");
     }
 
+    // The menu hangs on what a row shows, where the mouse finds it. The menu key asks the row itself, which is around that.
+    private void ServiceList_ContextRequested(UIElement sender, ContextRequestedEventArgs args)
+    {
+        if (args.OriginalSource is not ListViewItem { ContentTemplateRoot: FrameworkElement row }) return;
+        args.Handled = true;
+        RowMenu.ShowAt(row);
+    }
+
     private static StartupType StartupOf(object sender) => Enum.Parse<StartupType>((string)((FrameworkElement)sender).Tag);
 
     private async void RowDetails_Click(object sender, RoutedEventArgs e)

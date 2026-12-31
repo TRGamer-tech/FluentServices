@@ -181,7 +181,7 @@
                   SelectionMode="Extended" IsItemClickEnabled="True"
                   ItemsSource="{x:Bind ViewModel.Services}"
                   KeyboardAcceleratorPlacementMode="Hidden"
-                  ItemClick="ServiceList_ItemClick" SelectionChanged="ServiceList_SelectionChanged"
+                  ItemClick="ServiceList_ItemClick" SelectionChanged="ServiceList_SelectionChanged" ContextRequested="ServiceList_ContextRequested"
                   AutomationProperties.Name="{x:Bind local:ServicesPage.NameOf(ViewModel.View), Mode=OneWay}">
             <ListView.Resources>
                 <!-- A pin that is set shows as a filled pin in the accent colour. The way WinUI marks a
