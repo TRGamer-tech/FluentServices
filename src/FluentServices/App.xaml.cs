@@ -86,6 +86,10 @@ public partial class App : Application, IAppLifetime, IDisposable
         notifier.Start();
 
         _services.GetRequiredService<Tray>().Start();
+
+        // In the background, as nothing waits for it.
+        var app = _services.GetRequiredService<AppInfo>();
+        _ = Task.Run(() => VelopackUpdater.DeleteInstalledPackages(app));
     }
 
     private ServiceCollection ConfigureServices()
