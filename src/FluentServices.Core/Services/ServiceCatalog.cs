@@ -56,6 +56,9 @@ public sealed class ServiceCatalog : IDisposable
     /// <summary>Raised on a pool thread after every look that Windows answered, whether or not it found a change, and after <see cref="Changed"/>.</summary>
     public event EventHandler? Looked;
 
+    /// <summary>How many services are asked how they are set up at the same time. The app opens its window meanwhile, so half of the processors are left to that.</summary>
+    internal int SideBySide { get; init; } = Math.Clamp(Environment.ProcessorCount / 2, 1, 4);
+
     /// <summary>Whether a window shows the app. Without one the services are looked at less often.</summary>
     public bool IsWatched
     {
@@ -148,24 +151,39 @@ public sealed class ServiceCatalog : IDisposable
         // that it is to start delayed. So how a new one is set up is read once more at the next look.
         HashSet<string> readAgain = _new;
         _new = new HashSet<string>(before.Count == 0 ? [] : statuses.Select(status => status.Name).Where(name => !before.ContainsKey(name)), StringComparer.OrdinalIgnoreCase);
+        Dictionary<string, ServiceInfo> read = ReadInFull([.. statuses.Where(status =>
+            alsoConfiguration || !before.ContainsKey(status.Name) || readAgain.Contains(status.Name))]);
         foreach (ServiceStatus status in statuses)
         {
             ServiceInfo? known = before.GetValueOrDefault(status.Name);
-            ServiceInfo info;
-            if (known is null || alsoConfiguration || readAgain.Contains(status.Name))
+            if (read.TryGetValue(status.Name, out ServiceInfo? info))
             {
-                ServiceConfiguration configuration = ConfigurationOf(status.Name);
-                info = new ServiceInfo(status, configuration, _programs.Find(status.Name, configuration.CommandLine));
                 if (info == known) info = known;
             }
             else
             {
-                info = known.Status == status ? known : known with { Status = status };
+                info = known!.Status == status ? known : known with { Status = status };
             }
             changed |= !ReferenceEquals(info, known);
             now[status.Name] = info;
         }
         return changed ? now : before;
+    }
+
+    // How one service is set up takes a dozen questions to Windows, and most of that time the app
+    // waits for the answer. The first list shows only once all services have been asked.
+    private Dictionary<string, ServiceInfo> ReadInFull(ServiceStatus[] statuses)
+    {
+        var infos = new ServiceInfo[statuses.Length];
+        Parallel.For(0, statuses.Length, new ParallelOptions { MaxDegreeOfParallelism = SideBySide }, i =>
+        {
+            ServiceConfiguration configuration = ConfigurationOf(statuses[i].Name);
+            infos[i] = new ServiceInfo(statuses[i], configuration, _programs.Find(statuses[i].Name, configuration.CommandLine));
+        });
+
+        var read = new Dictionary<string, ServiceInfo>(infos.Length, StringComparer.OrdinalIgnoreCase);
+        foreach (ServiceInfo info in infos) read[info.Name] = info;
+        return read;
     }
 
     private ServiceConfiguration ConfigurationOf(string service)

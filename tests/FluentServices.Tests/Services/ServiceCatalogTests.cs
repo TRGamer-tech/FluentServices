@@ -48,6 +48,34 @@ public sealed class ServiceCatalogTests : IDisposable
         Assert.Same(spooler, _catalog.Services["SPOOLER"]);
     }
 
+    /// <summary>The list shows nothing before the first look is over, so the services do not wait for each other.</summary>
+    [Fact]
+    public async Task TheFirstLook_AsksAboutSeveralServicesAtATime()
+    {
+        _store.Add("A").Add("B");
+        var programs = new AnswersTwoAtOnce();
+        using var catalog = new ServiceCatalog(_store, programs, _time) { SideBySide = 2 };
+
+        await catalog.LookAsync();
+
+        Assert.True(programs.AskedTogether, "The second service was only asked about once the first one had answered.");
+        Assert.Equal(["A.exe", "B.exe"], new[] { "A", "B" }.Select(name => catalog.Services[name].Program.File));
+    }
+
+    /// <summary>Answers for a service once it is asked about another one as well.</summary>
+    private sealed class AnswersTwoAtOnce : IServicePrograms
+    {
+        private readonly Barrier _bothAsked = new(2);
+
+        public bool AskedTogether { get; private set; }
+
+        public ServiceProgram Find(string service, string commandLine)
+        {
+            if (_bothAsked.SignalAndWait(TimeSpan.FromSeconds(10))) AskedTogether = true;
+            return new ServiceProgram(service + ".exe", "Somebody");
+        }
+    }
+
     [Fact]
     public async Task LaterLooks_AskOnlyWhatTheServicesAreDoing()
     {
