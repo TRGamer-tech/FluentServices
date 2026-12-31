@@ -13,7 +13,7 @@ public class ServiceEditorViewModelTests
             new ServiceStatus("Spooler", "Print Spooler", ServiceState.Running) { IsPerUser = isPerUser },
             new ServiceConfiguration { Startup = startup },
             ServiceProgram.Unknown)),
-        recovery ?? new RecoverySettings(), _commands, new FakeAppLifetime());
+        startup, recovery ?? new RecoverySettings(), _commands, new FakeAppLifetime());
 
     private static RecoverySettings Restarting(double minutes) => new()
     {

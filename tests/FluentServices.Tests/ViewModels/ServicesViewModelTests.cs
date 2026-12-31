@@ -570,6 +570,32 @@ public sealed class ServicesViewModelTests : IDisposable
         Assert.Equal(["Error: Services.Error.Denied"], _prompts.Shown);
     }
 
+    /// <summary>What another program changed about a service shows in the list only after F5, and the editor cannot wait for that.</summary>
+    [Fact]
+    public async Task TheEditor_BeginsWithTheStartupTypeTheServiceHasNow_AndWritesOnlyWhatTheUserChanges()
+    {
+        _store.Add("A");
+        ServicesViewModel list = await LoadedListAsync();
+        ServiceRow row = list.Find("A")!;
+        _store.Configure("A", configuration => configuration with { Startup = StartupType.Disabled });
+
+        ServiceEditorViewModel editor = (await list.EditAsync(row))!;
+        Assert.Equal("Startup.Disabled", editor.StartupNames[editor.StartupIndex]);
+
+        // To the list the service is still an automatic one.
+        editor.StartupIndex = editor.StartupNames.ToList().IndexOf("Startup.Automatic");
+        Assert.True(await editor.SaveAsync());
+        Assert.Equal(StartupType.Automatic, _store.ConfigurationOf("A").Startup);
+
+        // Changed once more, while the editor is open, and the list knows of it.
+        editor = (await list.EditAsync(row))!;
+        _store.Configure("A", configuration => configuration with { Startup = StartupType.Manual });
+        await _catalog.ReloadAsync();
+        editor.AlsoAfterErrors = true;
+        Assert.True(await editor.SaveAsync());
+        Assert.Equal(StartupType.Manual, _store.ConfigurationOf("A").Startup);
+    }
+
     [Fact]
     public async Task ADisposedList_StandsStill()
     {

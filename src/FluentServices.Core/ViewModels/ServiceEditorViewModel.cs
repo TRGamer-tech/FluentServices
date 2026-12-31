@@ -18,14 +18,17 @@ public sealed partial class ServiceEditorViewModel : ObservableObject
     private readonly RecoveryAction[] _actions;
     private readonly IServiceCommands _commands;
     private readonly IAppLifetime _app;
+    private readonly StartupType _startupBefore;
     private readonly RecoverySettings _before;
 
     // What the form says right after it was filled in. Only what differs from that was changed by the user.
     private readonly RecoverySettings _unchanged;
 
-    public ServiceEditorViewModel(ServiceRow service, RecoverySettings recovery, IServiceCommands commands, IAppLifetime app)
+    /// <param name="startup">When Windows starts the service, read as recently as <paramref name="recovery"/>: the row learns only now and then what another program changed.</param>
+    public ServiceEditorViewModel(ServiceRow service, StartupType startup, RecoverySettings recovery, IServiceCommands commands, IAppLifetime app)
     {
         Service = service;
+        _startupBefore = startup;
         _before = recovery;
         _commands = commands;
         _app = app;
@@ -36,7 +39,7 @@ public sealed partial class ServiceEditorViewModel : ObservableObject
         StartupNames = [.. StartupTypes.Select(ServiceText.Startup)];
         ActionNames = [.. _actions.Select(action => Loc.Get("Recovery.Action." + action))];
 
-        _startupIndex = Array.IndexOf(StartupTypes, service.Info.Startup);
+        _startupIndex = Array.IndexOf(StartupTypes, startup);
         _firstIndex = Array.IndexOf(_actions, recovery.ActionAfter(1));
         _secondIndex = Array.IndexOf(_actions, recovery.ActionAfter(2));
         _laterIndex = Array.IndexOf(_actions, recovery.ActionAfter(3));
@@ -107,7 +110,7 @@ public sealed partial class ServiceEditorViewModel : ObservableObject
             return false;
         }
 
-        StartupType? startup = StartupIndex >= 0 && StartupTypes[StartupIndex] != Service.Info.Startup ? StartupTypes[StartupIndex] : null;
+        StartupType? startup = StartupIndex >= 0 && StartupTypes[StartupIndex] != _startupBefore ? StartupTypes[StartupIndex] : null;
         RecoverySettings entered = Entered();
         RecoverySettings? recovery = entered == _unchanged ? null : entered;
         if (startup is null && recovery is null) return true;

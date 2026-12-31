@@ -286,8 +286,8 @@ public sealed partial class ServicesViewModel : ObservableObject, IDisposable
     {
         try
         {
-            RecoverySettings recovery = await Task.Run(() => _store.GetRecovery(row.Name));
-            return new ServiceEditorViewModel(row, recovery, _commands, _app);
+            (StartupType startup, RecoverySettings recovery) = await Task.Run(() => (_store.GetConfiguration(row.Name).Startup, _store.GetRecovery(row.Name)));
+            return new ServiceEditorViewModel(row, startup, recovery, _commands, _app);
         }
         catch (ServiceException ex)
         {
