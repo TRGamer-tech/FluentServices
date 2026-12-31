@@ -2,6 +2,7 @@
     x:Class="FluentServices.Dialogs.ServiceEditorDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:FluentServices.Controls"
     xmlns:l="using:FluentServices.Localization"
     Title="{x:Bind ViewModel.Heading}"
     PrimaryButtonText="{x:Bind l:Loc.Get('Dialog.Common.Save')}"
@@ -47,7 +48,7 @@
                       SelectedIndex="{x:Bind ViewModel.LaterIndex, Mode=TwoWay}"/>
 
             <!-- Only while one of the actions above has a use for them. -->
-            <NumberBox x:Name="EditorRestartDelay" Minimum="0" Maximum="10000" SmallChange="1" SpinButtonPlacementMode="Compact"
+            <NumberBox x:Name="EditorRestartDelay" controls:TypedNumber.CountsOnEnter="True" Minimum="0" Maximum="10000" SmallChange="1" SpinButtonPlacementMode="Compact"
                        Header="{x:Bind l:Loc.Get('Recovery.RestartDelay')}"
                        Value="{x:Bind ViewModel.RestartDelay, Mode=TwoWay}"
                        Visibility="{x:Bind ViewModel.RestartsService, Mode=OneWay}"/>
@@ -57,7 +58,7 @@
                      Text="{x:Bind ViewModel.Program, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      Visibility="{x:Bind ViewModel.RunsProgram, Mode=OneWay}"/>
 
-            <NumberBox x:Name="EditorForgetAfter" Minimum="0" Maximum="20000" SmallChange="1" SpinButtonPlacementMode="Compact"
+            <NumberBox x:Name="EditorForgetAfter" controls:TypedNumber.CountsOnEnter="True" Minimum="0" Maximum="20000" SmallChange="1" SpinButtonPlacementMode="Compact"
                        Header="{x:Bind l:Loc.Get('Recovery.ForgetAfter')}"
                        PlaceholderText="{x:Bind l:Loc.Get('Recovery.Never')}"
                        Value="{x:Bind ViewModel.ForgetAfterDays, Mode=TwoWay}"/>
