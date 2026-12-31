@@ -12,7 +12,7 @@
 
 # Changelog:
 
-## [Unreleased]
+## [V1.0.1] - not published yet
 
 ### Updates and installation
 - After an update of an app that is installed for all users, only administrators can change its
@@ -56,6 +56,16 @@
   1.1 seconds with an x64 processor, and after 0.6 instead of 0.8 with ARM64.
 - A service that starts or stops at once no longer keeps the app waiting for 200 ms.
 - Pinning many services at once no longer makes the window wait.
+
+### Memory and disk space
+- The details of a service leave the memory when you close them. V1.0.0 kept all that were opened,
+  with their history, for as long as the app ran.
+- A second window that is closed for good leaves the memory as well. Each of them left about 30 MB.
+- The package an update came in is deleted once the update is installed. It took over 70 MB of the
+  disk.
+- The app takes 182 MB of the disk instead of 175, and the downloads are up to 2 MB bigger. The
+  faster start needs 17 MB more, and 9 MB of that is saved elsewhere: the app comes without files
+  that only a debugger reads, and without the texts of WinUI in 82 languages that it does not speak.
 
 ## [V1.0.0] - 2026-12-24
 
