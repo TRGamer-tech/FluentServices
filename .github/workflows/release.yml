@@ -500,9 +500,11 @@ jobs:
   # size and hash, and hands the package to Velopack's Update.exe. The download needs a
   # published release, so it cannot be gone through here; everything around it is.
   #
-  # Installed for all users the app is in a folder that only an administrator can change. Here
-  # the updater runs as one from the start. That it asks Windows for the rights when the app
-  # runs without them is Velopack's part, and not gone through.
+  # Installed for all users the app is in a folder that only an administrator can change. It
+  # downloads the update to the user's profile then, and the updater moves the new version over
+  # from there, so this is where it starts from here as well. The updater runs as an administrator
+  # from the start: that it asks Windows for the rights when the app runs without them is
+  # Velopack's part, and not gone through.
   verify-update:
     needs: package
     strategy:
@@ -578,6 +580,13 @@ jobs:
           }
           "Installed: $exe, version $((Get-Item $exe).VersionInfo.ProductVersion)"
 
+          # Who may do what with a folder and with a file, the way the installer leaves them. What
+          # the update leaves is compared with it.
+          foreach ($path in "$folder\current", $exe) {
+            ([regex]::Matches((Get-Acl $path).Sddl, '\(.*?\)').Value | Sort-Object -Unique) -join '' >> rights.txt
+          }
+          Get-Content rights.txt
+
           "FS_OLD_MSI=$msi" >> $env:GITHUB_ENV
           "FS_ROOT=$folder" >> $env:GITHUB_ENV
           "FS_DATA=$(Join-Path $env:LOCALAPPDATA $env:DATA_FOLDER)" >> $env:GITHUB_ENV
@@ -594,13 +603,15 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $updater = Join-Path $env:FS_ROOT 'Update.exe'
           $package = Get-Item "Dist/FluentServices-$env:VERSION-win-x64-full.nupkg"
 
           # What the updater does once its download is complete (Velopack ${{ env.VPK_VERSION }},
           # UpdateManager.DownloadUpdatesAsync): the package lies in "packages", and the
           # Update.exe it carries under the name Squirrel.exe takes the place of the installed one.
-          $packages = Join-Path $env:FS_ROOT 'packages'
+          # If the app may not write to its folder, both are in the user's profile instead.
+          $downloads = $env:INSTALLED -eq 'for all users' ? (Join-Path $env:LOCALAPPDATA 'FluentServices') : $env:FS_ROOT
+          $updater = Join-Path $downloads 'Update.exe'
+          $packages = Join-Path $downloads 'packages'
           New-Item -ItemType Directory -Force $packages | Out-Null
           $downloaded = Join-Path $packages $package.Name
           Copy-Item $package.FullName $downloaded
@@ -619,6 +630,7 @@ jobs:
           Get-Item (Join-Path $env:LOCALAPPDATA 'velopack\*.log') -ErrorAction SilentlyContinue |
             ForEach-Object { "--- $($_.FullName)"; Get-Content $_.FullName -Tail 100 }
           if ($apply.ExitCode -ne 0) { throw "Update.exe ended with exit code $($apply.ExitCode)." }
+          "FS_DOWNLOADED=$downloaded" >> $env:GITHUB_ENV
 
       - name: Check the updated app and the user's files
         shell: pwsh
@@ -644,9 +656,30 @@ jobs:
 
           $settings = Get-Content (Join-Path $env:FS_DATA 'settings.json') -Raw | ConvertFrom-Json
           if ($settings.Theme -ne 'Dark' -or $settings.LastView -ne 'NotMicrosoft') { throw 'The update changed the settings of the user.' }
-          foreach ($own in 'Update.exe', 'FluentServices.exe', '.msi-installed', 'current\sq.version', "packages\FluentServices-$env:VERSION-win-x64-full.nupkg") {
+          foreach ($own in 'Update.exe', 'FluentServices.exe', '.msi-installed', 'current\sq.version') {
             if (-not (Test-Path (Join-Path $env:FS_ROOT $own))) { throw "$own belongs to the installer and is gone from the install folder." }
           }
+          if (-not (Test-Path $env:FS_DOWNLOADED)) { throw "$env:FS_DOWNLOADED belongs to the updater and is gone." }
+
+      # What is moved keeps its access rights, and the new version came out of the user's profile.
+      - name: Check that only administrators can change the app
+        if: matrix.installed == 'for all users'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ofFolder, $ofFile = Get-Content rights.txt
+          $current = Join-Path $env:FS_ROOT 'current'
+          $all = @(Get-Item $current; Get-ChildItem $current -Recurse -Force)
+          $others = @($all | Where-Object {
+            $access = Get-Acl -LiteralPath $_.FullName
+            $rights = ([regex]::Matches($access.Sddl, '\(.*?\)').Value | Sort-Object -Unique) -join ''
+            $rights -ne ($_.PSIsContainer ? $ofFolder : $ofFile) -or $access.Owner -notin 'BUILTIN\Administrators', 'NT AUTHORITY\SYSTEM'
+          })
+          if ($others) {
+            $others | Select-Object -First 3 | ForEach-Object { icacls $_.FullName; "Owner: $((Get-Acl -LiteralPath $_.FullName).Owner)" }
+            throw "$($others.Count) of the app's $($all.Count) files and folders do not have the access rights the installer gives them."
+          }
+          "All $($all.Count) files and folders of the app have the access rights the installer gives them."
 
       - name: Uninstall, which leaves the user's files alone
         shell: pwsh
