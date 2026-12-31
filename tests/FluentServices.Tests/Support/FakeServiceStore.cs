@@ -359,7 +359,11 @@ public sealed class ScriptedCommands : IServiceCommands
 {
     public List<ServiceCommand> Commands { get; } = [];
     public CommandOutcome Outcome { get; set; } = new([]);
-    public bool IsBusy { get; set; }
+
+    /// <summary>The services that a command is under way for.</summary>
+    public HashSet<string> BusyWith { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public bool IsBusyWith(string service) => BusyWith.Contains(service);
 
     /// <summary>When set, a command is not carried out until the test completes this.</summary>
     public TaskCompletionSource? Hold { get; set; }

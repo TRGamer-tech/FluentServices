@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using FluentServices.ViewModels;
 
 namespace FluentServices.Services;
@@ -15,20 +16,38 @@ public interface IServiceCommands
     /// </summary>
     Task<CommandOutcome> ExecuteAsync(ServiceCommand command);
 
-    /// <summary>True while at least one command is under way: what services do then is most likely the user's doing.</summary>
-    bool IsBusy { get; }
+    /// <summary>
+    /// True while a command is under way that starts, stops or pauses the service, or one that it needs.
+    /// When the service stops then, that is most likely the user's doing, or on account of it.
+    /// </summary>
+    bool IsBusyWith(string service);
 }
 
 public sealed class ServiceCommands(ServiceCommandRunner runner, IElevation elevation, IAppLifetime app, ServiceCatalog catalog) : IServiceCommands
 {
-    private int _underWay;
+    private ImmutableList<ServiceCommand> _underWay = [];
 
-    public bool IsBusy => Volatile.Read(ref _underWay) > 0;
+    public bool IsBusyWith(string service)
+    {
+        // Another startup type or recovery setting stops nothing.
+        string[] named = [.. Volatile.Read(ref _underWay).Where(command => command.Verb != ServiceVerb.Configure).SelectMany(command => command.Services)];
+        if (named.Length == 0) return false;
+
+        // What this one needs, through others as well: it has to stop along with any of them.
+        var needed = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { service };
+        var toFollow = new Queue<string>(needed);
+        while (toFollow.TryDequeue(out string? name))
+        {
+            foreach (string next in catalog.Services.GetValueOrDefault(name)?.Configuration.DependsOn ?? [])
+                if (needed.Add(next)) toFollow.Enqueue(next);
+        }
+        return needed.Overlaps(named);
+    }
 
     public async Task<CommandOutcome> ExecuteAsync(ServiceCommand command)
     {
         Serilog.Log.Information("{Verb}: {Services}", command.Verb, command.Services);
-        Interlocked.Increment(ref _underWay);
+        ImmutableInterlocked.Update(ref _underWay, commands => commands.Add(command));
         CommandOutcome outcome;
         try
         {
@@ -40,7 +59,7 @@ public sealed class ServiceCommands(ServiceCommandRunner runner, IElevation elev
         }
         finally
         {
-            Interlocked.Decrement(ref _underWay);
+            ImmutableInterlocked.Update(ref _underWay, commands => commands.Remove(command));
         }
 
         foreach (ServiceFailure failure in outcome.Failures)

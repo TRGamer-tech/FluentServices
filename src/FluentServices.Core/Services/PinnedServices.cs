@@ -105,20 +105,22 @@ public sealed class PinnedServices : IDisposable
         foreach (ServiceInfo service in pinned)
         {
             Watch? seen = _watched.TryGetValue(service.Name, out Watch watch) ? watch : null;
-            if (service.State != ServiceState.Stopped)
+            if (seen == Watch.Reported)
             {
-                if (seen == Watch.Reported)
-                {
-                    // On its way up it may still fail.
-                    if (service.State != ServiceState.Running) continue;
-                    _notifier.PinnedServiceRunsAgain(service.DisplayName);
-                }
+                // On its way up it may still fail.
+                if (service.State != ServiceState.Running) continue;
                 _watched[service.Name] = Watch.Running;
+                _notifier.PinnedServiceRunsAgain(service.DisplayName);
             }
-            else if (_commands.IsBusy)
+            else if (service.State is ServiceState.Stopping or ServiceState.Stopped && _commands.IsBusyWith(service.Name))
             {
                 // Most likely the user's own doing, or on account of it.
                 _watched.Remove(service.Name);
+            }
+            else if (service.State != ServiceState.Stopped)
+            {
+                // One that was stopped here can still be on its way down after the app has given up waiting for it.
+                if (service.State != ServiceState.Stopping || seen is not null) _watched[service.Name] = Watch.Running;
             }
             else if (seen == Watch.Running)
             {

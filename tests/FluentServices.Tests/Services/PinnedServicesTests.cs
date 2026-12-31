@@ -144,15 +144,76 @@ public sealed class PinnedServicesTests : IDisposable
         Pin("Spooler");
         await LooksAsync();
 
-        _commands.IsBusy = true;
+        _commands.BusyWith.Add("Spooler");
         _store.Set("Spooler", ServiceState.Stopping);
         await LooksAsync();
         _store.Set("Spooler", ServiceState.Stopped);
         await LooksAsync();
-        _commands.IsBusy = false;
+        _commands.BusyWith.Clear();
         await LooksAsync(3);
 
         Assert.Empty(_notifier.Shown);
+    }
+
+    /// <summary>The app gives up waiting for a service at some point, and says that it may still get there.</summary>
+    [Fact]
+    public async Task WhatTheUserStopsHere_IsNoNews_AlsoWhenItTakesLongerThanTheAppWaits()
+    {
+        _store.Add("Spooler");
+        Pin("Spooler");
+        await LooksAsync();
+
+        _commands.BusyWith.Add("Spooler");
+        _store.Set("Spooler", ServiceState.Stopping);
+        await LooksAsync();
+        _commands.BusyWith.Clear();
+        await LooksAsync();
+        _store.Set("Spooler", ServiceState.Stopped);
+        await LooksAsync(3);
+        Assert.Empty(_notifier.Shown);
+
+        // From the next start on it is watched again.
+        _store.Set("Spooler", ServiceState.Running);
+        await LooksAsync();
+        _store.Set("Spooler", ServiceState.Stopped);
+        await LooksAsync(3);
+        Assert.Equal(["Stopped Spooler service"], _notifier.Shown);
+    }
+
+    /// <summary>A command can take minutes, above all while Windows asks for administrator rights.</summary>
+    [Fact]
+    public async Task AServiceThatStops_WhileTheUserHasSomethingDoneToAnotherOne_IsReported()
+    {
+        _store.Add("Spooler").Add("Other");
+        Pin("Spooler");
+        await LooksAsync();
+
+        _commands.BusyWith.Add("Other");
+        _store.Set("Spooler", ServiceState.Stopped);
+        await LooksAsync(2);
+        Assert.Equal(["Stopped Spooler service"], _notifier.Shown);
+
+        _commands.BusyWith.Clear();
+        _store.Set("Spooler", ServiceState.Running);
+        await LooksAsync();
+        Assert.Equal(["Stopped Spooler service", "RunsAgain Spooler service"], _notifier.Shown);
+    }
+
+    [Fact]
+    public async Task AReportedService_ThatTheUserStartsHere_IsReportedOnceItRuns_HoweverLongThatTakes()
+    {
+        _store.Add("Spooler");
+        Pin("Spooler");
+        await LooksAsync();
+        _store.Set("Spooler", ServiceState.Stopped);
+        await LooksAsync(2);
+
+        _commands.BusyWith.Add("Spooler");
+        await LooksAsync(2);
+        _store.Set("Spooler", ServiceState.Running);
+        await LooksAsync();
+
+        Assert.Equal(["Stopped Spooler service", "RunsAgain Spooler service"], _notifier.Shown);
     }
 
     [Fact]
