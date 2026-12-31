@@ -139,7 +139,7 @@ public sealed partial class ServiceEditorViewModel : ObservableObject
             TimeSpan delay = chosen[i] switch
             {
                 // One box for all restarts, as in Windows' console.
-                RecoveryAction.RestartService => TimeSpan.FromMinutes(double.IsNaN(RestartDelay) ? 0 : Math.Max(0, RestartDelay)),
+                RecoveryAction.RestartService => Whole(TimeSpan.FromMinutes(double.IsNaN(RestartDelay) ? 0 : Math.Max(0, RestartDelay)), TimeSpan.FromMilliseconds(1)),
                 RecoveryAction.Nothing => TimeSpan.Zero,
                 _ => chosen[i] == before.Action ? before.Delay : UsualDelay
             };
@@ -150,9 +150,13 @@ public sealed partial class ServiceEditorViewModel : ObservableObject
         {
             // Without anything to do there is nothing to keep count for either.
             Steps = chosen.All(action => action == RecoveryAction.Nothing) ? [] : steps,
-            ForgetAfter = double.IsNaN(ForgetAfterDays) ? null : TimeSpan.FromDays(Math.Max(0, ForgetAfterDays)),
+            ForgetAfter = double.IsNaN(ForgetAfterDays) ? null : Whole(TimeSpan.FromDays(Math.Max(0, ForgetAfterDays)), TimeSpan.FromSeconds(1)),
             Program = Program.Trim(),
             AlsoAfterErrors = AlsoAfterErrors
         };
     }
+
+    // A box for numbers rounds to ten digits whenever the focus leaves it. Five seconds are 0.08333333333 minutes then,
+    // which is a little less. Windows counts the delay in milliseconds and the period in seconds.
+    private static TimeSpan Whole(TimeSpan time, TimeSpan unit) => Math.Round(time / unit) * unit;
 }

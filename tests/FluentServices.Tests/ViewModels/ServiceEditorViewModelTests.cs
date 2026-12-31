@@ -46,6 +46,34 @@ public class ServiceEditorViewModelTests
         Assert.Empty(_commands.Commands);
     }
 
+    /// <summary>A box for numbers rounds what it holds to ten digits when the focus leaves it.</summary>
+    [Theory]
+    [InlineData(5, 8 * 60 * 60)]
+    [InlineData(100, 1)]
+    [InlineData(599_999, 1_727_999_999)]
+    public async Task ABoxTheUserOnlyPassedThrough_ChangesNothing(int delaySeconds, int periodSeconds)
+    {
+        TimeSpan delay = TimeSpan.FromSeconds(delaySeconds), period = TimeSpan.FromSeconds(periodSeconds);
+        ServiceEditorViewModel editor = Edit(new RecoverySettings
+        {
+            Steps = [new(RecoveryAction.RestartService, delay), new(RecoveryAction.RestartService, delay * 2)],
+            ForgetAfter = period
+        });
+
+        editor.RestartDelay = Rounded(editor.RestartDelay);
+        editor.ForgetAfterDays = Rounded(editor.ForgetAfterDays);
+        Assert.True(await editor.SaveAsync());
+        Assert.Empty(_commands.Commands);
+
+        editor.AlsoAfterErrors = true;
+        Assert.True(await editor.SaveAsync());
+        RecoverySettings written = Assert.Single(_commands.Commands).Recovery!;
+        Assert.Equal((delay, period), (written.StepAfter(1).Delay, written.ForgetAfter));
+
+        static double Rounded(double value) =>
+            double.Parse(value.ToString("G10", System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture);
+    }
+
     [Fact]
     public async Task OnlyTheHalfThatChanged_IsWritten()
     {
