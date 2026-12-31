@@ -82,8 +82,9 @@ Windows asks for administrator rights before the update is installed.
 - Export what the list shows as a CSV file.
 
 Before a service is stopped, restarted or disabled, the app asks. A setting switches that off, with
-one exception: if other running services depend on the service, the app always asks and names them.
-They have to be stopped as well, and a restart brings them back in the right order.
+one exception: if other running services depend on a service that is stopped or restarted, the app
+always asks and names them. They have to be stopped as well, and a restart brings them back in the
+right order. What you save under [Startup and recovery](#startup-and-recovery) is not asked about again.
 
 Some services have a badge. "Per user" is the copy of a service that Windows makes for each user who
 signs in; what you change about it is gone after the next sign-in. "Unreadable" is a service that

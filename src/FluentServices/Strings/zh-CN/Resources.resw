@@ -293,7 +293,7 @@
   <data name="Settings.Notif.Pinned.Title" xml:space="preserve"><value>已固定的服务</value></data>
   <data name="Settings.Notif.Pinned.Desc" xml:space="preserve"><value>当已固定的服务自行停止以及恢复运行时通知你。</value></data>
   <data name="Settings.Adv.Confirm.Title" xml:space="preserve"><value>停止前确认</value></data>
-  <data name="Settings.Adv.Confirm.Desc" xml:space="preserve"><value>在停止、重新启动或禁用服务之前询问。如果有其他正在运行的服务依赖于它，应用始终会询问。</value></data>
+  <data name="Settings.Adv.Confirm.Desc" xml:space="preserve"><value>在停止、重新启动或禁用服务之前询问。如果必须一并停止其他正在运行的服务，应用始终会询问。</value></data>
   <data name="Settings.Sys.Tray.Desc" xml:space="preserve"><value>关闭窗口时将其隐藏到系统托盘并保持应用运行，以便持续关注已固定的服务。</value></data>
   <data name="Settings.Data.Delete.Desc" xml:space="preserve"><value>从此计算机中删除你的设置、固定的服务和日志。卸载应用时会保留这些数据。</value></data>
   <data name="Settings.Data.Delete.Confirm.Content" xml:space="preserve"><value>此操作会从此计算机中删除你的设置、固定的服务和日志，并关闭应用。应用不再随 Windows 启动。服务本身保持不变。</value></data>

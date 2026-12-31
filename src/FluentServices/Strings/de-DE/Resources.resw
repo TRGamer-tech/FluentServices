@@ -72,7 +72,7 @@
   <data name="State.Paused" xml:space="preserve"><value>Angehalten</value></data>
   <data name="Startup.Unknown" xml:space="preserve"><value>Unbekannt</value></data>
   <data name="Startup.Automatic" xml:space="preserve"><value>Automatisch</value></data>
-  <data name="Startup.AutomaticDelayed" xml:space="preserve"><value>Automatisch (verzögert)</value></data>
+  <data name="Startup.AutomaticDelayed" xml:space="preserve"><value>Automatisch (Verzögerter Start)</value></data>
   <data name="Startup.Manual" xml:space="preserve"><value>Manuell</value></data>
   <data name="Startup.Disabled" xml:space="preserve"><value>Deaktiviert</value></data>
   <data name="Account.LocalSystem" xml:space="preserve"><value>Lokales System</value></data>
@@ -116,7 +116,7 @@
   <data name="Services.Error.TimedOut" xml:space="preserve"><value>'{0}' hat nicht rechtzeitig reagiert. Vielleicht klappt es noch; die Liste zeigt, was daraus wird.</value></data>
   <data name="Services.Error.Disabled" xml:space="preserve"><value>'{0}' kann nicht gestartet werden, weil der Dienst deaktiviert ist. Ändere zuerst den Starttyp.</value></data>
   <data name="Services.Error.DependencyFailed" xml:space="preserve"><value>'{0}' wurde nicht gestartet, weil ein Dienst, von dem er abhängt, nicht gestartet werden konnte.</value></data>
-  <data name="Services.Error.LogonFailed" xml:space="preserve"><value>'{0}': Das Konto des Dienstes konnte sich nicht anmelden. Vielleicht wurde das Passwort geändert.</value></data>
+  <data name="Services.Error.LogonFailed" xml:space="preserve"><value>'{0}': Das Konto des Dienstes konnte sich nicht anmelden. Vielleicht wurde das Kennwort geändert.</value></data>
   <data name="Services.Error.Busy" xml:space="preserve"><value>'{0}' kann das gerade nicht. Versuche es gleich noch einmal.</value></data>
   <data name="Services.Error.EndedAgain" xml:space="preserve"><value>'{0}' wurde gestartet und gleich wieder beendet. Manche Dienste tun das, wenn es nichts zu tun gibt.</value></data>
   <data name="Services.Error.Unspecified" xml:space="preserve"><value>'{0}': Das hat nicht geklappt, und Windows hat keinen Grund genannt.</value></data>
@@ -292,7 +292,7 @@ Jetzt neu starten, um das Update zu installieren?</value></data>
   <data name="Settings.Notif.Pinned.Title" xml:space="preserve"><value>Angeheftete Dienste</value></data>
   <data name="Settings.Notif.Pinned.Desc" xml:space="preserve"><value>Dir sagen, wenn sich ein angehefteter Dienst von selbst beendet und wenn er wieder läuft.</value></data>
   <data name="Settings.Adv.Confirm.Title" xml:space="preserve"><value>Vor dem Beenden bestätigen</value></data>
-  <data name="Settings.Adv.Confirm.Desc" xml:space="preserve"><value>Nachfragen, bevor ein Dienst beendet, neu gestartet oder deaktiviert wird. Hängen andere laufende Dienste davon ab, fragt die App immer.</value></data>
+  <data name="Settings.Adv.Confirm.Desc" xml:space="preserve"><value>Nachfragen, bevor ein Dienst beendet, neu gestartet oder deaktiviert wird. Müssen andere laufende Dienste ebenfalls beendet werden, fragt die App immer.</value></data>
   <data name="Settings.Sys.Tray.Desc" xml:space="preserve"><value>Beim Schliessen wird das Fenster in den Infobereich ausgeblendet und die App läuft weiter, damit sie deine angehefteten Dienste im Blick behält.</value></data>
   <data name="Settings.Data.Delete.Desc" xml:space="preserve"><value>Deine Einstellungen, die angehefteten Dienste und die Protokolle von diesem Computer entfernen. Beim Deinstallieren der App bleiben sie erhalten.</value></data>
   <data name="Settings.Data.Delete.Confirm.Content" xml:space="preserve"><value>Deine Einstellungen, die angehefteten Dienste und die Protokolle werden von diesem Computer entfernt, und die App wird geschlossen. Sie startet nicht mehr mit Windows. Die Dienste selbst bleiben, wie sie sind.</value></data>

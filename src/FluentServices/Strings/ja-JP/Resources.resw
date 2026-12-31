@@ -292,7 +292,7 @@
   <data name="Settings.Notif.Pinned.Title" xml:space="preserve"><value>ピン留めしたサービス</value></data>
   <data name="Settings.Notif.Pinned.Desc" xml:space="preserve"><value>ピン留めしたサービスが勝手に停止したとき、および再び実行されたときに通知します。</value></data>
   <data name="Settings.Adv.Confirm.Title" xml:space="preserve"><value>停止前に確認</value></data>
-  <data name="Settings.Adv.Confirm.Desc" xml:space="preserve"><value>サービスを停止、再起動、または無効にする前に確認します。実行中の別のサービスが依存している場合は、常に確認します。</value></data>
+  <data name="Settings.Adv.Confirm.Desc" xml:space="preserve"><value>サービスを停止、再起動、または無効にする前に確認します。実行中の別のサービスも停止する必要がある場合は、常に確認します。</value></data>
   <data name="Settings.Sys.Tray.Desc" xml:space="preserve"><value>ウィンドウを閉じるとシステム トレイに隠し、アプリを実行したままにして、ピン留めしたサービスを見守ります。</value></data>
   <data name="Settings.Data.Delete.Desc" xml:space="preserve"><value>設定、ピン留め、ログをこのコンピューターから削除します。アプリをアンインストールしても、これらは残ります。</value></data>
   <data name="Settings.Data.Delete.Confirm.Content" xml:space="preserve"><value>設定、ピン留め、ログをこのコンピューターから削除し、アプリを終了します。アプリは Windows の起動時に開始されなくなります。サービス自体は変更されません。</value></data>

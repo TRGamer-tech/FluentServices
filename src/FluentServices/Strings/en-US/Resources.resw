@@ -292,7 +292,7 @@ Restart now to apply the update?</value></data>
   <data name="Settings.Notif.Pinned.Title" xml:space="preserve"><value>Pinned Services</value></data>
   <data name="Settings.Notif.Pinned.Desc" xml:space="preserve"><value>Tell you when a pinned service stops by itself, and when it runs again.</value></data>
   <data name="Settings.Adv.Confirm.Title" xml:space="preserve"><value>Confirm Before Stopping</value></data>
-  <data name="Settings.Adv.Confirm.Desc" xml:space="preserve"><value>Ask before a service is stopped, restarted or disabled. If other running services depend on it, the app always asks.</value></data>
+  <data name="Settings.Adv.Confirm.Desc" xml:space="preserve"><value>Ask before a service is stopped, restarted or disabled. If other running services have to stop with it, the app always asks.</value></data>
   <data name="Settings.Sys.Tray.Desc" xml:space="preserve"><value>Closing the window hides it to the system tray and keeps the app running, so that it can keep an eye on your pinned services.</value></data>
   <data name="Settings.Data.Delete.Desc" xml:space="preserve"><value>Remove your settings, your pins and the logs from this computer. Uninstalling the app keeps them.</value></data>
   <data name="Settings.Data.Delete.Confirm.Content" xml:space="preserve"><value>This removes your settings, your pins and the logs from this computer and closes the app. The app no longer starts with Windows. The services themselves stay as they are.</value></data>
