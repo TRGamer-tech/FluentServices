@@ -38,8 +38,20 @@ public sealed class WindowsServiceStoreTests : IDisposable
         Assert.Equal(ServiceState.Running, log.State);
         Assert.True(log.ProcessId > 0);
 
-        int readable = services.Count(service => _store.GetConfiguration(service.Name).IsReadable);
-        Assert.True(readable > services.Count * 9 / 10, $"Only {readable} of {services.Count} services can be read.");
+        // Other tests make services and take them away again at the same time.
+        int readable = 0, gone = 0;
+        foreach (ServiceStatus service in services)
+        {
+            try
+            {
+                if (_store.GetConfiguration(service.Name).IsReadable) readable++;
+            }
+            catch (ServiceException ex) when (ex.Code == ServiceErrors.NotFound)
+            {
+                gone++;
+            }
+        }
+        Assert.True(readable > (services.Count - gone) * 9 / 10, $"Only {readable} of {services.Count} services can be read, and {gone} went away meanwhile.");
         ServiceConfiguration setup = _store.GetConfiguration("EventLog");
         Assert.Equal(StartupType.Automatic, setup.Startup);
         Assert.Contains("svchost.exe", setup.CommandLine, StringComparison.OrdinalIgnoreCase);
